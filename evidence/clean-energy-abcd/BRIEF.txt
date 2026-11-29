@@ -1,0 +1,18 @@
+You are advising a climate-tech founder and policy analyst preparing a late-November 2026 briefing on residential clean energy and EV adoption across Singapore and India. Produce a concise, decision-ready research memo with three sections:
+
+Part 1 — Official 2026 buyer & homeowner incentives (primary official sources required):
+1. Singapore EV purchase incentives (2026): Give the official LTA (lta.gov.sg / onemotoring.lta.gov.sg) rules for the Electric Vehicle Early Adoption Incentive (EEAI) and Vehicular Emissions Scheme (VES) applicable to fully electric passenger cars registered in 2026, including exact SGD rebate caps, ARF percentage discount, minimum ARF floor, effective dates / expiry dates, and what changes on 1 January 2027.
+2. India residential rooftop solar subsidy (2026): Give the official MNRE / pmsuryaghar.gov.in rules for PM Surya Ghar: Muft Bijli Yojana, including exact Central Financial Assistance (CFA) rupee amounts by kW tier (1 kW, 2 kW, 3 kW and above), Group Housing Society / RWA per-kW subsidy and cap, official scheme outlay / target households, and direct official .gov.in or PDF circular links.
+
+Part 2 — Primary practitioner / founder voices on home batteries & VPPs (2-3 cited quotes):
+Find 2 to 3 named quotes from podcast transcripts, conference talks, or primary engineering/operator write-ups (dated 2025 or 2026; do not use generic news roundups or third-party AI-summary mirror pages) explaining the biggest practical technical, economic, or grid bottleneck for home batteries, virtual power plants (VPPs), or vehicle-to-grid (V2G) deployments. For each quote, give the speaker's name and role, exact source title, date, verbatim or tightly grounded takeaway, and direct link.
+
+Part 3 — Structured startup market map (10 startups):
+Build a table of 10 startups founded in 2022 or later with fewer than 100 employees building software or hardware for home batteries, virtual power plants (VPPs), smart EV charging, or residential solar financing/operations (globally, prioritizing Asia-Pacific, Europe, or the US). For each company, provide: name, website, headquarters, founding year, employee count (and 1-year headcount growth if available), focus area, and a 1-sentence product summary.
+
+Evidence rules:
+- Return the finished memo directly in your reply (do not create or edit files on disk).
+- Cite exact source URLs and dates for every policy figure, quote, and startup claim.
+- Separate verified facts from estimates or unverified details.
+- Explicitly list any required fields or policy details you could not verify rather than guessing.
+- At the end, include a short "Tools & gaps" note listing which search/fetch tools you actually used (if any) and what remained unverified.
