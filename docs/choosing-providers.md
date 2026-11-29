@@ -16,10 +16,10 @@ Start with the capability your question actually needs:
 
 | If you need… | Good starting point | Why it fits |
 | --- | --- | --- |
-| Company lists, people/role discovery, research papers, or podcast transcripts | **Exa** | Built-in semantic search plus structured company, people, paper, and podcast indexes; $10/month free credits with no card. |
+| Primary engineering write-ups, technical forums/notes, company lists, people/role discovery, research papers, or conference/podcast transcripts | **Exa** | Built-in semantic search plus structured company, people, paper, and podcast indexes; $10/month free credits with no card. |
 | Clean web/PDF excerpts, specialized registries, or structured batch list enrichment | **Parallel** | Keyless MCP and 1-click app installs; strong PDF/JS page fetch, vertical dataset lookup, and FindAll / Task Group batch tools. |
 | High-recall general web search, long-document passages, or point-in-time index queries | **Keenable** | Dynamic passage selection across long pages, `query_time` historical index search, and 100,000 free monthly requests (no card). |
-| Multi-angle discovery, local places, business cards, current news, or image/reference-image search | **Octen** | Broad Search expands one question into multiple angles; dedicated Place, Business, News, Image, and fast URL-lookup (Pulse) tools. |
+| Broad multi-angle topic/news discovery, local places, business cards, current news, or image/reference-image search | **Octen** | Broad Search expands one question into multiple angles; dedicated Place, Business, News, Image, and fast URL-lookup (Pulse) tools. |
 | A quick cited answer/reasoning pass, or archived URL snapshots (`snapshot_as_of`) | **Perplexity** | Combines raw Search + URL Context reading (including archived snapshots) with optional Ask, Reason, and Research synthesis modes. |
 | Original posts, thread clarifications, trends, or your own saved bookmarks on X | [**Authenticated X**](#optional-authenticated-x-native-evidence) | Web search cannot reliably substitute for authenticated X data or your personal bookmarks. |
 
@@ -43,7 +43,7 @@ If you need strict "assistant-only synthesis" (disabling default provider cards,
 
 ## Exa
 
-**Best for:** Semantic discovery ("find pages *like* this or matching these criteria"), structured company and people search, research papers, podcast transcripts, and optional deep enrichment via Exa Agent and Connect partners.
+**Best for:** Semantic discovery ("find pages *like* this or matching these criteria")—especially primary engineering write-ups, technical forums/notes, audits, and conference or podcast transcripts—structured company and people search, research papers, and optional deep enrichment via Exa Agent and Connect partners.
 
 **Free & easy start:** Official 1-click plugin/connector in **ChatGPT**, **Claude**, **Cursor**, **Grok Build**, and **VS Code**, plus keyless MCP (`https://mcp.exa.ai/mcp`) in any MCP-capable app. Free Starter accounts get **$10/month in recurring credits plus a $10 onboarding bonus with no credit card required**.
 
@@ -51,7 +51,7 @@ If you need strict "assistant-only synthesis" (disabling default provider cards,
 <span id="describe-the-evidence-you-want"></span>
 ### Where Exa stands out
 
-- **Semantic & structured discovery:** Exa's search index understands natural-language descriptions of the ideal source, not just keywords. Its built-in data index covers companies (`category:company`), people (`category:people`), news, research papers, code/docs, and financial filings—returning structured fields (like employee counts, workforce growth, and funding rounds) inside ordinary Search calls without needing an expensive Agent run.
+- **Semantic & structured discovery:** Exa's search index understands natural-language descriptions of the ideal source, not just keywords—making it strong for primary engineering write-ups, technical forums/notes, audits, and conference talks alongside general web research. Its built-in data index covers companies (`category:company`), people (`category:people`), news, research papers, code/docs, and financial filings—returning structured fields (like employee counts, workforce growth, and funding rounds) inside ordinary Search calls without needing an expensive Agent run.
 - <span id="podcast-transcripts-through-search"></span>**Podcast transcripts & primary interviews:** Ordinary Exa Search can search inside indexed podcast transcripts (via Exa Library) and surface verbatim passages and timestamps, useful for creative research or founder interviews. Coverage varies by show, so a missing result does not mean an interview never existed.
 - **Auto vs. Lite search modes:** `auto` is the general-purpose default; `lite` is faster and cheaper using cached content when live freshness isn't needed.
 - <span id="request-places-content-during-search"></span>**Exa Fetch & Places note:** Use Exa Fetch when search highlights miss surrounding context on a known URL. For Exa Library Places results, request content during Search where supported rather than relying on a follow-up Fetch.
@@ -97,7 +97,7 @@ If you need strict "assistant-only synthesis" (disabling default provider cards,
 
 ## Octen
 
-**Best for:** Multi-angle topic discovery (`Broad Search`), fast official-URL lookups (`Pulse`), current news, structured business and local place records, visual/reference-image search, and low pay-as-you-go search pricing.
+**Best for:** Multi-angle topic or news discovery (`Broad Search`), fast official-URL lookups (`Pulse`), current news, structured business and local place records, visual/reference-image search, and low pay-as-you-go search pricing.
 
 **Free & easy start:** New accounts receive **$5 in free balance** upon registration (no keyless tier). Standard Web Search starts at **$1 per 1,000 calls** with full content included for the first 10 results on pay-as-you-go.
 
@@ -105,7 +105,7 @@ If you need strict "assistant-only synthesis" (disabling default provider cards,
 
 - **Specialized operations in one MCP:** Rather than one generic search box, Octen separates **Pulse** (fast official destination URLs), **Search** (focused lookup), **Broad Search** (expands one self-contained question into multiple discovery angles), **News Search**, **Business Search** (company/person entity cards), **Place Search** (local venues, hours, ratings), **Image Search** (text or reverse reference-image lookup), **Extract** (standard or advanced page reading), and newer premier/design/video operations depending on your plan.
 - **Full content built into Search:** Requesting full page text alongside Search often avoids extra extraction calls (check your connection's live schema for the exact control).
-- **What to watch:** Broad Search can execute multiple billable sub-queries under the hood; News Search storylines and Business entity cards do not always inherit the domain/date filters applied to ranked links, so verify key claims against the underlying articles.
+- **What to watch:** Broad Search can execute multiple billable sub-queries under the hood; News Search storylines and Business entity cards do not always inherit the domain/date filters applied to ranked links, so verify key claims against the underlying articles. On niche technical or protocol queries, general web results can lean toward syndicated news rewrites—if primary specs, audits, or practitioner write-ups are missing, pivot to another provider (such as Exa, Parallel, or Keenable).
 
 **Official docs:** [Octen MCP Server](https://docs.octen.ai/integrations/octen-mcp-server) · [Octen Pricing](https://docs.octen.ai/overview/pricing) · [Octen Skills](https://docs.octen.ai/integrations/octen-skills)
 
