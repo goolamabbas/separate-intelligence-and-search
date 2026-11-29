@@ -101,7 +101,7 @@ Once you see how it works, swap in any topic you care about, or try the [four st
 
 Out of the box, AI models often misuse connected search tools: sending vague queries, fetching pages one by one, missing specialized filters or $0 registries, or papering over failed page reads.
 
-The free **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill (`v0.12.2`) adds a tested research playbook across Exa, Parallel, Keenable, Octen, Perplexity, and authenticated X:
+The free **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill (`v0.12.3`) adds a tested research playbook across Exa, Parallel, Keenable, Octen, Perplexity, and authenticated X:
 
 - **Gets more from even a single provider:** Reaches for structured company and people indexes, clean PDF fetchers, date filters, local reviews, and $0 public registries instead of treating every tool like a plain search box.
 - **Cuts wasted turns and model cost:** Batches page reads, reuses snippets when they already answer the question, and avoids redundant searches (in the [worked example below](#see-the-approach-in-practice), it finished in 9 turns and 18 calls for $0.020 in model cost—40–44% fewer turns than native search).
