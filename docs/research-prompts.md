@@ -1,6 +1,6 @@
 # Research prompt cookbook
 
-Every prompt below is short enough to actually use in ChatGPT, Claude, Cursor, Grok Bot, or a coding agent. Replace anything in `[square brackets]` with your details, or paste the ready-to-run starters as-is.
+Every prompt below is short enough to actually use in ChatGPT, Claude, OpenCode, Command Code, Cursor, Grok Bot, or any MCP-capable AI app or agent. Replace anything in `[square brackets]` with your details, or paste the ready-to-run starters as-is.
 
 You do not need the optional `multi-provider-research` skill for any prompt outside the **Using the optional routing skill** section. Your assistant just needs one connected provider ([setup guide](connecting-providers.md)).
 
@@ -162,7 +162,7 @@ I want a deep multi-source investigation using [Exa Agent Ultra / Parallel Deep 
 
 ## Using the optional routing skill
 
-If you installed the optional **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill in a coding agent or skill-capable app, keep your prompts short—the skill already supplies the routing and verification rules.
+If you installed the optional **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill in any app or agent that supports skills, keep your prompts short—the skill already supplies the routing and verification rules.
 
 ### Everyday skill prompt
 

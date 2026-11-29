@@ -10,7 +10,7 @@ Connect one search provider to the AI assistant you already use, run one real qu
 
 ## Quick setup by assistant
 
-Already signed in to your assistant? Pick a route below to try your first free search with no credit card when starting with Exa, Parallel, or Keenable.
+Already signed in to your assistant? Pick a route below to try your first free search with no credit card when starting with Exa, Parallel, or Keenable. The apps below are common examples—any other MCP-capable AI app or agent can connect using the hosted URLs in [Choose an access route](#choose-an-access-route).
 
 ### ChatGPT (Web, Desktop, or Codex)
 
@@ -39,14 +39,15 @@ In Claude's directory, **Exa** asks you to sign in to a free account, while **Pa
 - **Exa in Grok Build:** Run `/marketplace`, select **exa**, press `i`, then run `/mcp` to sign in (free monthly credits included).
 
 <span id="claude-code-connect-directly-to-exa"></span>
-### Command Code, OpenCode, Claude Code, Codex CLI, and terminal agents
+### Any MCP-capable app, desktop workspace, or CLI (OpenCode, Command Code, Claude Code, Codex, and more)
 
-You do not need to be a programmer or use a terminal to use Command Code or OpenCode for everyday research:
+Any app or agent that supports remote MCP servers can paste the hosted URLs in [Choose an access route](#choose-an-access-route) directly—no local server process required. Non-programmers can use a regular desktop GUI without touching a terminal:
 
-- **Command Code Desktop** ([macOS, Windows, Linux](https://commandcode.ai/docs/desktop)): Open the account menu -> **Settings -> MCP**, paste a hosted remote MCP URL (`https://mcp.parallel.ai/mcp` or `https://mcp.exa.ai/mcp`), and test the connection.
-- **OpenCode Desktop** ([macOS, Windows, Linux](https://opencode.ai/desktop)): Start with free built-in models (no account needed) or connect a plan, then run `/mcps` in a chat to manage MCP servers (or `/connect` for native web search).
+- **Command Code** ([desktop app](https://commandcode.ai/docs/desktop) for macOS, Windows, Linux, plus CLI): Open the account menu -> **Settings -> MCP**, paste a hosted remote MCP URL (`https://mcp.parallel.ai/mcp` or `https://mcp.exa.ai/mcp`), and test the connection.
+- **OpenCode** ([desktop app](https://opencode.ai/desktop) for macOS, Windows, Linux, plus TUI/CLI): Start with free built-in models (no account needed) or connect a plan, then run `/mcps` in a chat to manage MCP servers (or `/connect` for native web search).
+- **Any other MCP-capable app or IDE** (such as Cursor, VS Code, Droid, Windsurf, Goose, or Cherry Studio): Add a Streamable HTTP / remote MCP server using the same hosted URL (`https://mcp.parallel.ai/mcp`, `https://mcp.exa.ai/mcp`, `https://api.keenable.ai/mcp`, etc.).
 
-Prefer a terminal? Connect a hosted remote MCP server in one command (no local server process to maintain):
+Prefer a terminal? Connect a hosted remote MCP server in one command (or add the same URL to your client's MCP config):
 
 ```bash
 # Claude Code (keyless; use ?login on Exa for OAuth + Agent)
@@ -102,19 +103,19 @@ Every provider below offers a hosted remote MCP server, which is the simplest cr
 2. **403 / 429 on keyless Exa MCP:** Keyless Exa requires direct IPv4 and uses shared free rate limits. Switch to OAuth (`https://mcp.exa.ai/mcp?login`) or create a free API key ($10/mo credits, no card).
 3. **Tools missing after editing a config file:** Fully restart your app or reload MCP servers, and check whether an explicit `?tools=...` query parameter replaced the server's default tool list.
 
-## Advanced setup (coding agents, custom MCP, and project rules)
+## Advanced setup (agents with local file access, custom MCP, and project rules)
 
 Skip this section if 1-click connectors already cover what you need.
 
 ### Provider CLIs & custom MCP options
 
-- **Provider CLIs:** Coding agents with terminal access can combine MCP with a provider's CLI (for example, [Parallel CLI](https://docs.parallel.ai/integrations/cli) for `FindAll` list-building or `keenable configure-mcp --all` to wire up multiple editors at once).
+- **Provider CLIs:** Agents with terminal access can combine MCP with a provider's CLI (for example, [Parallel CLI](https://docs.parallel.ai/integrations/cli) for `FindAll` list-building or `keenable configure-mcp --all` to wire up multiple editors at once).
 - **Custom tool lists & headers:** Both Exa (`?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa,agent_run`) and Parallel (`?tools=...` plus the `x-parallel-mcp-config` header for session-wide overrides) let power users customize exposed tools and defaults. Keep API keys in environment variables, never in prompts or checked-in repo files.
 - <span id="verify-ultra-controls-before-starting"></span>**Budget controls for delegated runs:** Before launching high-effort provider research (such as Exa Agent Ultra or Parallel Deep Research), inspect whether your MCP integration exposes budget or stop controls. A spending cap written in prompt text is not an enforced API limit.
 
 ### Optional `AGENTS.md` / `CLAUDE.md` snippet
 
-If you use a coding agent with the optional `multi-provider-research` skill, you can add this short block to your project instructions file (`AGENTS.md` or `CLAUDE.md`) so the agent respects provider restrictions and skips the skill on unrelated coding tasks:
+If you use a project-based agent with the optional `multi-provider-research` skill, you can add this short block to your project instructions file (`AGENTS.md` or `CLAUDE.md`) so the agent respects provider restrictions and skips the skill on unrelated tasks:
 
 ```text
 ## Provider-aware research

@@ -45,7 +45,7 @@ If you need strict "assistant-only synthesis" (disabling default provider cards,
 
 **Best for:** Semantic discovery ("find pages *like* this or matching these criteria"), structured company and people search, research papers, podcast transcripts, and optional deep enrichment via Exa Agent and Connect partners.
 
-**Free & easy start:** Official 1-click plugin/connector in **ChatGPT**, **Claude**, **Cursor**, **Grok Build**, and **VS Code**, plus keyless MCP (`https://mcp.exa.ai/mcp`). Free Starter accounts get **$10/month in recurring credits plus a $10 onboarding bonus with no credit card required**.
+**Free & easy start:** Official 1-click plugin/connector in **ChatGPT**, **Claude**, **Cursor**, **Grok Build**, and **VS Code**, plus keyless MCP (`https://mcp.exa.ai/mcp`) in any MCP-capable app. Free Starter accounts get **$10/month in recurring credits plus a $10 onboarding bonus with no credit card required**.
 
 <span id="specialized-search-indexes"></span>
 <span id="describe-the-evidence-you-want"></span>
@@ -69,7 +69,7 @@ If you need strict "assistant-only synthesis" (disabling default provider cards,
 
 **Best for:** Objective-shaped web excerpts from primary financial, legal, and healthcare documents; clean Markdown extraction from PDFs and JavaScript-heavy pages; zero-account MCP testing; specialized registry/vertical lookups; and batch list building or enrichment.
 
-**Free & easy start:** Official 1-click installs at [parallel.ai/mcp](https://parallel.ai/mcp) for **Claude**, **ChatGPT**, **Cursor**, **VS Code**, and **Grok Bot**. Keyless MCP (`https://mcp.parallel.ai/mcp`) requires **no account and no API key** for `web_search`, `web_fetch`, `web_decisions`, fast `image_search`, and vertical discovery. Organizations with a card on file receive **$5/month in free credits**.
+**Free & easy start:** Official 1-click installs at [parallel.ai/mcp](https://parallel.ai/mcp) for **Claude**, **ChatGPT**, **Cursor**, **VS Code**, and **Grok Bot**, plus keyless MCP (`https://mcp.parallel.ai/mcp`) in any MCP-capable app—**no account and no API key** for `web_search`, `web_fetch`, `web_decisions`, fast `image_search`, and vertical discovery. Organizations with a card on file receive **$5/month in free credits**.
 
 ### Where Parallel stands out
 
@@ -84,7 +84,7 @@ If you need strict "assistant-only synthesis" (disabling default provider cards,
 
 **Best for:** High-recall general web search, pulling exact relevant passages from long documents without blowing up your context window, date-controlled and point-in-time (`query_time`) search, and generous free monthly volume.
 
-**Free & easy start:** Listed in **Claude's Connectors Directory** (`Keenable Web Search`) and **ChatGPT's Plugins Directory**, with 1-click installs for **Cursor** and **VS Code**, plus keyless access (`1,000 requests/hour` per IP). Signing up for a free account (no credit card required) unlocks **100,000 free requests per month**.
+**Free & easy start:** Listed in **Claude's Connectors Directory** (`Keenable Web Search`) and **ChatGPT's Plugins Directory**, with 1-click installs for **Cursor** and **VS Code**, plus keyless MCP (`1,000 requests/hour` per IP) in any MCP-capable app. Signing up for a free account (no credit card required) unlocks **100,000 free requests per month**.
 
 ### Where Keenable stands out
 

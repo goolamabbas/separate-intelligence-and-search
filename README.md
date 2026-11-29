@@ -24,9 +24,9 @@ Plain-English translations for the words you will see across the guide:
 | Term | What it means here |
 | --- | --- |
 | **Model** | The AI brain that reads your question, weighs the evidence, and writes the answer—such as GPT, Claude, Gemini, or open-weight models like DeepSeek. |
-| **Application** | The app where you chat and plug in tools (sometimes called a harness)—such as ChatGPT, Claude, OpenCode Desktop, or Command Code Desktop. |
+| **Application** | The app where you chat and plug in tools (sometimes called a harness)—such as ChatGPT, Claude, OpenCode, Command Code, or Cursor. |
 | **Provider** | A dedicated search service that finds web pages, reads PDFs, or pulls structured datasets for your AI—such as Exa, Parallel, Keenable, Octen, or Perplexity. |
-| **Plugin, connector, or MCP** | The plug that links your AI app to a search provider. ChatGPT calls them plugins, Claude calls them connectors, and desktop apps use **MCP**, a universal standard for connecting tools to AI. |
+| **Plugin, connector, or MCP** | The plug that links your AI app to a search provider. ChatGPT calls them plugins, Claude calls them connectors, and many AI apps and agents use **MCP**, a universal standard for connecting tools to AI. |
 | **Skill** | A free research playbook you can add to your AI app so it picks the right search parameters, batches page reads, and verifies sources automatically. |
 
 **Search** finds the right pages. **Fetch (retrieval)** reads the full page or PDF so your AI can quote it accurately. Some providers also offer delegated research modes that run the provider’s own model to write a report instead of your chosen assistant.
@@ -37,7 +37,7 @@ In this guide, your **intelligence stack** means your application and models. Yo
 
 - **Wider coverage and structured indexes:** One bundled search only shows one slice of the web. Dedicated company, filing, paper, and transcript indexes uncover more of the market with structured fields attached.
 - **Control where it looks:** Limit search to official sites, recent dates, full PDFs, or public records instead of relying on whatever top snippets a built-in search pulls back.
-- **Strong search on accessible $0–$10/month plans:** Global desktop workspaces like OpenCode and Command Code offer a range of plans—including $0–$10/month tiers accessible in emerging markets—powered by fast-improving open-weight models rather than a frontier-lab search stack, and work well for everyday research and writing even if you never code. Connect one free search provider for $0 extra.
+- **Strong search on accessible $0–$10/month plans:** Global workspaces like OpenCode and Command Code (available as desktop apps and CLIs) offer a range of plans—including $0–$10/month tiers accessible in emerging markets—powered by fast-improving open-weight models rather than a frontier-lab search stack, and work well for everyday research and writing even if you never code. Connect one free search provider for $0 extra.
 
 You can keep the assistant whose writing and reasoning you already like and add a research capability only when a task calls for it. Some providers also offer their own generated analysis, which is different from retrieving sources for your chosen model to interpret.
 
@@ -62,11 +62,11 @@ The full guide compares five providers neutrally (Exa, Parallel, Keenable, Octen
 - **Claude (Web, Desktop, Cowork, or Mobile — including Free plans):** In a new chat, click **+** → **Add connector**, then connect **Exa** (asks you to sign in to a free account) or the [Parallel Search connector](https://claude.com/marketplace/connectors/parallel-search) (search and page reading with no Parallel account). Claude Free includes directory connectors plus one custom connector.
 
 <details class="plain-details">
-<summary>Using a desktop app (Cursor, Command Code, OpenCode) or a terminal? <span>+</span></summary>
+<summary>Using another MCP-capable app (OpenCode, Command Code, Cursor, etc.) or a terminal? <span>+</span></summary>
 <div class="prose">
 
-- **Desktop apps (no terminal needed):** Download [Command Code Desktop](https://commandcode.ai/docs/desktop) (**Settings → MCP**) or [OpenCode Desktop](https://opencode.ai/desktop) (pick a free model and type `/mcps`), then paste `https://mcp.parallel.ai/mcp` (no account needed) or `https://mcp.exa.ai/mcp` (free search/fetch, or `?login` for your free account's US$10 monthly credit). In **Cursor**, install Exa or Parallel from the 1-click marketplace.
-- **Terminal 1-liners:**
+- **Any MCP-capable app (GUI, no terminal needed):** Paste `https://mcp.parallel.ai/mcp` (no account needed) or `https://mcp.exa.ai/mcp` (free search/fetch, or `?login` for your free account’s US$10 monthly credit) into your app’s MCP settings—for example, **Command Code** (**Settings → MCP**; [desktop app](https://commandcode.ai/docs/desktop)), **OpenCode** (pick a free model and run `/mcps`; [desktop app](https://opencode.ai/desktop)), **Cursor** (1-click marketplace), or any other MCP client.
+- **Terminal / CLI 1-liners** (or add the same URL to your client’s MCP config):
   - Claude Code: `claude mcp add --transport http parallel https://mcp.parallel.ai/mcp`
   - Command Code CLI: `cmd mcp add --transport http --scope user parallel https://mcp.parallel.ai/mcp`
   - OpenCode CLI: `opencode mcp add parallel --global --url https://mcp.parallel.ai/mcp` (OpenCode also supports Exa and Parallel via `/connect` or API keys — see [OpenCode web search](https://opencode.ai/docs/websearch/))
@@ -108,24 +108,25 @@ The free **[multi-provider-research](https://github.com/goolamabbas/multi-provid
 - **Coordinates multiple providers cleanly:** Gives each tool a distinct job when you connect more than one, without duplicating searches or blurring sources.
 - **Warns before paid runs and checks evidence:** Flags failed reads or gaps honestly, keeps primary sources separate from provider-written summaries, and warns before launching paid delegated research or partner datasets.
 
-It is an instruction package only (you still connect your own free or paid provider) and works in any skill-capable app, including Claude Desktop/Cowork, OpenCode Desktop, Command Code Desktop, Codex, and Claude Code.
+It is an instruction package only (you still connect your own free or paid provider) and works in any app supporting the open Agent Skills standard or single-skill ZIP uploads.
 
 **[Explore multi-provider-research on GitHub →](https://github.com/goolamabbas/multi-provider-research)**
 
 ### Quick install
 
-In OpenCode, Command Code, Claude Code, Codex, or any agent with local file access, paste:
+- **Point-and-click ZIP upload (no terminal needed):** Download the latest verified ZIP from [GitHub Releases](https://github.com/goolamabbas/multi-provider-research/releases/latest) and upload it in any GUI app that accepts single-skill ZIP uploads. For example, in **Claude** (Web, Desktop, or Cowork—Free through Enterprise plans), turn on **Create and edit files** under **Settings → Capabilities**, then open **Customize → Skills → `+` → `+ Create skill` → `Upload a skill`**.
+- **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, Windsurf, or any other Agent Skills-compatible client): paste:
 
 ```text
 Install the multi-provider-research skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/multi-provider-research/main/install.md
 ```
 
-Omit `for all my projects` to install only in the current folder. Using Claude Desktop/Cowork or another GUI app? Upload the latest verified ZIP from [GitHub Releases](https://github.com/goolamabbas/multi-provider-research/releases/latest) (or follow the [manual installation guide](https://github.com/goolamabbas/multi-provider-research#manual-installation)). Then start a fresh chat and ask your assistant to use `multi-provider-research`.
+Omit `for all my projects` to install only in the current folder, or follow the [manual installation guide](https://github.com/goolamabbas/multi-provider-research#manual-installation). Then start a fresh chat and ask your assistant to use `multi-provider-research`.
 
 ## Do more with less
 
-- **Start at $0:** Connect a free search provider (Parallel, Exa, or Keenable) to **Claude Free**, **ChatGPT Free**, or **OpenCode Desktop’s free models**. Free search still uses your assistant’s message limit when the model reads returned pages, so you spend tokens on better evidence instead of dead-end snippets.
-- **Stay at $1–$10/month:** Global desktop apps like [Command Code Desktop](https://commandcode.ai/docs/desktop) (plans starting at $1/month Go and $10/month GOAT; accepts cards, UPI, Alipay, WeChat Pay, and crypto) and [OpenCode Desktop](https://opencode.ai/desktop) (free models, or $10/month Go alongside higher tiers) offer entry price points accessible in emerging markets where $20–$200 frontier subscriptions are steep. They deliver strong intelligence for the price through fast-improving open-weight models, and double as regular chat apps even if you never code. Unlike frontier labs (OpenAI, Anthropic, Google, xAI), they do not bundle a full built-in search stack—so adding a free search provider upgrades their research for **$0 extra** on ordinary queries.
+- **Start at $0:** Connect a free search provider (Parallel, Exa, or Keenable) to **Claude Free**, **ChatGPT Free**, or **OpenCode’s free models**. Free search still uses your assistant’s message limit when the model reads returned pages, so you spend tokens on better evidence instead of dead-end snippets.
+- **Stay at $1–$10/month:** Global workspaces like [Command Code](https://commandcode.ai/docs/desktop) (desktop app and CLI; plans starting at $1/month Go and $10/month GOAT; accepts cards, UPI, Alipay, WeChat Pay, and crypto) and [OpenCode](https://opencode.ai/desktop) (desktop app and CLI; free models, or $10/month Go alongside higher tiers) offer entry price points accessible in emerging markets where $20–$200 frontier subscriptions are steep. They deliver strong intelligence for the price through fast-improving open-weight models, and their desktop apps double as regular chat apps even if you never code. Unlike frontier labs (OpenAI, Anthropic, Google, xAI), they do not bundle a full built-in search stack—so adding a free search provider upgrades their research for **$0 extra** on ordinary queries.
 - **Already paying $20–$200/month?** Higher tiers buy more intelligence and usage, not a different search index. Keeping your current plan and plugging in a free dedicated search provider adds wider coverage and structured data for **$0 extra** on ordinary queries; only delegated multi-step runs and commercial partner datasets cost real money.
 
 Want proof on an affordable open-weight setup? In our [controlled OpenCode worked example below](#see-the-approach-in-practice), pairing one open-weight model (`DeepSeek-V4.1-Flash`) with free-tier Parallel + Exa MCP ran for **$0.011** in model cost with zero fetch errors across 16 live pages.
