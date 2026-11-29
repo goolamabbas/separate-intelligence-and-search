@@ -55,7 +55,7 @@ document.querySelectorAll('.examples pre, .skill-copy pre').forEach((pre) => {
         new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Clipboard unavailable')), 1000); })
       ]);
       status.textContent = pre.closest('.skill-copy')
-        ? 'Copied. Paste it into OpenCode, Command Code, or your AI agent.'
+        ? 'Copied. Paste it into any app or agent with local file access.'
         : 'Copied. Replace the brackets with your details.';
       button.textContent = 'Copied ✓';
     } catch {

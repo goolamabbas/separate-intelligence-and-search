@@ -4,13 +4,13 @@
 
 [← Start with the introduction](../README.md)
 
-Choose the best intelligence you can afford (from a free chat plan or a $1–$10 desktop app to a $20–$200 frontier subscription) and never let that choice restrict the web coverage or datasets you can reach. Dedicated search providers plug into any of them for $0 to pennies, and you only pay for deeper search or commercial datasets if and when you need them.
+Choose the best intelligence you can afford (from a free chat plan or a $1–$10 workspace to a $20–$200 frontier subscription) and never let that choice restrict the web coverage or datasets you can reach. Dedicated search providers plug into any of them for $0 to pennies, and you only pay for deeper search or commercial datasets if and when you need them.
 
-Flagship AI assistants already ship with capable built-in web search for quick lookups. Dedicated research providers become valuable when you need wider market coverage, structured company or registry records, stricter date and domain controls, or better search inside coding agents and lower-cost workspaces.
+Flagship AI assistants already ship with capable built-in web search for quick lookups. Dedicated research providers become valuable when you need wider market coverage, structured company or registry records, stricter date and domain controls, or better search inside any MCP-capable app or lower-cost workspace.
 
 Start with one provider that fits your app and question, verify that it actually ran, and inspect the links it returns. You do not need the optional routing skill to use any provider.
 
-**Guide refreshed:** 28 November 2026. Check each provider's linked documentation for live schemas and current rates.
+**Guide refreshed:** 29 November 2026. Check each provider's linked documentation for live schemas and current rates.
 
 ## How the guide is organized
 
@@ -19,13 +19,13 @@ Pick the page that matches where you are:
 | Page | Use it when you want to… |
 | --- | --- |
 | [**Choosing providers**](choosing-providers.md) | Compare what Exa, Parallel, Keenable, Octen, Perplexity, and authenticated X each do well, without vendor hype or rankings. |
-| [**Connecting providers**](connecting-providers.md) | Set up a free provider in ChatGPT, Claude, Cursor, Command Code, OpenCode, Grok Bot, or a terminal agent, plus optional advanced MCP configuration. |
+| [**Connecting providers**](connecting-providers.md) | Set up a free provider in ChatGPT, Claude, OpenCode, Command Code, Cursor, Grok Bot, or any other MCP-capable app or agent, plus optional advanced MCP configuration. |
 | [**Research prompts**](research-prompts.md) | Copy practical prompts for everyday research, provider-specific tasks, or stricter audit boundaries. |
 | [**Costs and access**](costs.md) | Compare free recurring tiers, keyless endpoints, low-cost global workspaces, and when paying is worth it. |
 
 ## The simple 3-step workflow
 
-1. **Keep the assistant you already use.** Your application (ChatGPT, Claude, Cursor, Grok Bot, Claude Code, Codex) and model stay the same.
+1. **Keep the assistant you already use.** Your application (ChatGPT, Claude, OpenCode, Command Code, Cursor, Claude Code, Codex, or any other MCP-capable app) and model stay the same.
 2. **Connect one provider for the gap you have.** Start with a free or keyless route such as Exa, Parallel, or Keenable. Add another provider only when a distinct capability calls for it.
 3. **Inspect the evidence, not just the prose.** Open one or two returned links, check dates and qualifications, and confirm the connected provider actually handled the search.
 
@@ -54,13 +54,14 @@ Prefer primary and official sources. Link the exact pages you relied on, keep re
 
 For ready-to-paste examples across everyday topics, see the [Prompt library](research-prompts.md#four-starters) or the introduction's [four domain examples](../README.md#examples).
 
-## Add the optional routing skill when you use more than one tool
+## Add the optional research skill
 
-Connecting a provider gives your assistant access to it. The optional **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill adds reusable instructions for coding agents and skill-capable apps so you do not have to repeat routing rules in every prompt. It helps an assistant pick the smallest useful set of connected providers, avoid duplicate searches, check primary sources, and flag real gaps.
+Connecting a provider gives your assistant access to it. The optional **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill adds a tested research playbook so you do not have to repeat routing rules in every prompt—whether you connect **one** provider or several. It helps an assistant pick the right parameters, batch page reads, check primary sources, and flag real gaps.
 
-It is an instruction package only: it does not install providers, supply API keys, or pay for usage.
+It is an instruction package only (you still connect your own free or paid provider) and works in any app supporting the open Agent Skills standard or single-skill ZIP uploads:
 
-In OpenCode, Command Code, Claude Code, Codex, or any agent with local file access, paste:
+- **Point-and-click ZIP upload (no terminal needed):** Download the latest verified ZIP from [GitHub Releases](https://github.com/goolamabbas/multi-provider-research/releases/latest) and upload it in any GUI app that accepts single-skill ZIP uploads. For example, in **Claude** (Web, Desktop, or Cowork—Free through Enterprise plans), turn on **Create and edit files** under **Settings → Capabilities**, then open **Customize → Skills → `+` → `+ Create skill` → `Upload a skill`**.
+- **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, Windsurf, or any other Agent Skills-compatible client): paste:
 
 ```text
 Install the multi-provider-research skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/multi-provider-research/main/install.md
