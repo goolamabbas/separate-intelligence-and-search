@@ -130,6 +130,8 @@ Omit `for all my projects` to install only in the current folder. Using Claude D
 - **Stay at $1–$10/month:** Global desktop apps like [Command Code Desktop](https://commandcode.ai/docs/desktop) (plans starting at $1/month Go and $10/month GOAT; accepts cards, UPI, Alipay, WeChat Pay, and crypto) and [OpenCode Desktop](https://opencode.ai/desktop) (free models, or $10/month Go alongside higher tiers) offer entry price points accessible in emerging markets where $20–$200 frontier subscriptions are steep. They deliver strong intelligence for the price through fast-improving open-weight models, and double as regular chat apps even if you never code. Unlike frontier labs (OpenAI, Anthropic, Google, xAI), they do not bundle a full built-in search stack—so adding a free search provider upgrades their research for **$0 extra** on ordinary queries.
 - **Already paying $20–$200/month?** Higher tiers buy more intelligence and usage, not a different search index. Keeping your current plan and plugging in a free dedicated search provider adds wider coverage and structured data for **$0 extra** on ordinary queries; only delegated multi-step runs and commercial partner datasets cost real money.
 
+Want proof on an affordable open-weight setup? In our [controlled OpenCode worked example below](#see-the-approach-in-practice), pairing one open-weight model (`DeepSeek-V4.1-Flash`) with free-tier Parallel + Exa MCP ran for **$0.011** in model cost with zero fetch errors across 16 live pages.
+
 [Compare provider free tiers, low-cost apps, and when paying is worth it →](https://goolamabbas.github.io/separate-intelligence-and-search/guide/costs/)
 
 ## See the approach in practice
