@@ -10,7 +10,7 @@ Start here right after connecting a provider. All four work without the optional
 
 | Start with… | What it gives you | Good providers to try |
 | --- | --- | --- |
-| [Build a startup market map](#build-a-startup-market-map) | 10 qualifying startups with founding year, headcount, and growth | [Exa](choosing-providers.md#exa) (free $10/mo, no card) or [Parallel](choosing-providers.md#parallel) |
+| [Build a startup market map](#build-a-startup-market-map) | 10 qualifying startups with founding year, headcount, and growth | [Exa](choosing-providers.md#exa) ($10/mo free credits, no card) or [Parallel](choosing-providers.md#parallel) |
 | [Check an upgrade or policy before acting](#check-an-upgrade-or-policy-before-acting) | Exact current rule and caveats from official docs | Any connected search provider |
 | [Compare two tools from official docs](#compare-two-tools-from-official-docs) | Side-by-side comparison backed by primary help pages | [Exa](choosing-providers.md#exa), [Keenable](choosing-providers.md#keenable), or [Parallel](choosing-providers.md#parallel) |
 | [Read one long page or PDF cleanly](#read-one-long-page-or-pdf-cleanly) | Exact quoted passage and plain-English explanation from a URL | [Parallel](choosing-providers.md#parallel), [Keenable](choosing-providers.md#keenable), [Octen](choosing-providers.md#octen), [Exa](choosing-providers.md#exa), or [Perplexity](choosing-providers.md#perplexity) |
@@ -58,6 +58,14 @@ Useful for marketers, founders, and e-commerce teams starting a campaign or prod
 
 ```text
 Use [my connected search provider] to research [product category, e.g. kids' STEM toys for ages 6-10]: (1) what buyers or parents complain about most in real discussions and recent reviews, (2) 3–5 concrete trends right now, and (3) how 5 leading brands position their products (core promise, target buyer, price tier, and direct product-page links). Prefer firsthand discussions and official brand pages over generic blog roundups, and flag anything you could not verify.
+```
+
+### Compare API pricing, credit rates, and limits from live docs
+
+Useful for engineers, product managers, and founders doing competitive API analysis. Marketing pricing pages often hide credit multipliers, per-endpoint unit rates, or rate limits inside deeper billing docs—and those numbers change frequently.
+
+```text
+Use [my connected search provider] to compare live API pricing for [API A] and [API B] on [specific workload, e.g. 10,000 standard search + page-extraction calls per month]. Read BOTH each vendor's pricing page AND its billing/credit-rate/rate-limit documentation directly (not third-party blogs). Show: (1) free tier and credit expiry, (2) exact credit or per-call unit rates and any hidden endpoint multipliers, (3) normalized estimated cost for my workload, (4) rate limits (QPS/RPM) and enterprise-gated features, and (5) direct official URLs plus the date retrieved. Flag any rate or limit not stated clearly in live docs.
 ```
 
 ### Find firsthand podcast or interview quotes

@@ -15,7 +15,7 @@ To see that gap in practice, we asked for a real market map: **15 UK startups fo
 
 Exa's headcount and growth figures are tracked profile estimates rather than audited payroll filings, so you still check key facts before acting on them. What changed is coverage and structure: a single free call more than doubled the real market map and returned structured company records that general web snippets did not have.
 
-**[Try it free in 2 minutes](#start-with-a-question-and-one-provider)** · **[Read the full guide](docs/README.md)**
+**[Connect a free search provider](#start-with-a-question-and-one-provider)** · **[Read the full guide](docs/README.md)**
 
 ## The pieces, in plain language
 
@@ -50,7 +50,7 @@ Once a search provider is connected, you can use it for everyday work and person
 - **Official PDFs & live registries:** Read dense government circulars (such as RBI or tax PDFs) cleanly, or query live public registries like ClinicalTrials.gov and PubMed directly for $0. [PDF & policy check](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#read-one-long-page-or-pdf-cleanly) · [Live registry lookup](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#look-up-a-structured-registry-record).
 - **Local places & honest reviews:** Check live opening hours, ratings, and recent customer reviews (not stale “Top 10” blogs) to catch practical details like weekend laptop rules or closures. [Local places & reviews prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#check-local-places-and-current-hours).
 
-Browse all 23 short prompts in the [prompt cookbook](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/) (including before-and-after page checks, public-company filings, and authenticated X threads), or [connect a provider](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/).
+Browse all 24 short prompts in the [prompt cookbook](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/) (including API pricing/credit checks, before-and-after page checks, public-company filings, and authenticated X threads), or [connect a provider](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/).
 
 ## Start with a question and one provider
 
@@ -116,7 +116,7 @@ Check the current RBI rules for recurring e-mandates on cards and UPI in India. 
 </div>
 </details>
 
-Once you see how it compares on your own work, browse the [23 copyable prompts](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/) or the [provider reference](https://goolamabbas.github.io/separate-intelligence-and-search/guide/choosing-providers/). When you use external search regularly and want your assistant to choose better parameters automatically, you can add the [free optional skill below](#what-the-optional-skill-adds).
+Once you see how it compares on your own work, browse the [24 copyable prompts](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/) or the [provider reference](https://goolamabbas.github.io/separate-intelligence-and-search/guide/choosing-providers/). When you use external search regularly and want your assistant to choose better parameters automatically, you can add the [free optional skill below](#what-the-optional-skill-adds).
 
 ## What the optional skill adds
 
