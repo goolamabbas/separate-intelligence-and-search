@@ -1,12 +1,10 @@
 # Choose Your AI. Choose How It Searches.
 
-Pick the best AI intelligence you can afford, from $0 free plans and $1–$10 desktop apps to $20–$200 frontier subscriptions. What you spend on intelligence should never limit the web coverage or datasets you can access: connect a dedicated search provider for $0 to pennies (often free for everyday use) to get deeper sources and structured data. Setup takes a couple of minutes, even if you never write a line of code.
+AI labs compete primarily on intelligence, so their built-in web search is tuned to be fast and good enough for quick questions—not deep coverage or structured data. Connect a dedicated search provider to whatever AI you can afford ($0 free plans to $200 subscriptions) for wider coverage, primary sources, and structured datasets, often for $0 on free tiers. Setup takes a couple of minutes, even if you never write a line of code.
 
-If you use a flagship assistant like ChatGPT or Claude, its built-in web search is already surprisingly capable. On 28 November 2026, we tested ChatGPT (GPT-6.2 Astra, medium reasoning) with built-in search only on three everyday lookups: finding verbatim timestamped podcast quotes, naming five recent UK startups, and catching a quiet Notion deprecation notice for full-workspace PDF exports. Built-in search handled all three accurately.
+Built-in search in flagship tools like ChatGPT or Claude already handles quick lookups well (on 28 November 2026, ChatGPT’s GPT-6.2 Astra passed three everyday checks: timestamped podcast quotes, five recent UK startups, and a quiet Notion PDF-export deprecation). Where it falls short is structured discovery—because an AI subscription subsidizes both intelligence and search, while a dedicated search provider’s entire business depends on deeper indexes and cleaner retrieval.
 
-So why connect a separate search provider? Because an AI subscription has to subsidize both intelligence and search, and AI labs compete primarily on intelligence. Built-in search is tuned to be fast and good enough for quick questions. A dedicated search provider's entire business depends on wider coverage, structured indexes, and retrieval controls, and you do not have to switch AI assistants to use one.
-
-To see where that difference shows up in practice, we asked for a real market map: **15 UK startups founded in 2023 or later with fewer than 50 employees building AI tools for compliance, KYC/AML, or accounting, including founding year, employee count, and 1-year headcount growth.**
+To see that gap in practice, we asked for a real market map: **15 UK startups founded in 2023 or later with fewer than 50 employees building AI tools for compliance, KYC/AML, or accounting, including founding year, employee count, and 1-year headcount growth.**
 
 | What we compared (28 November 2026) | ChatGPT built-in search (GPT-6.2 Astra) | Exa company search (1 call, free tier) |
 | --- | --- | --- |
@@ -108,7 +106,7 @@ The free **[multi-provider-research](https://github.com/goolamabbas/multi-provid
 - **Gets more from even a single provider:** Reaches for structured company and people indexes, clean PDF fetchers, date filters, local reviews, and $0 public registries instead of treating every tool like a plain search box.
 - **Cuts wasted turns and model cost:** Batches page reads, reuses snippets when they already answer the question, and avoids redundant searches (in the [worked example below](#see-the-approach-in-practice), it helped finish in 8 turns for $0.011 in model cost).
 - **Coordinates multiple providers cleanly:** Gives each tool a distinct job when you connect more than one, without duplicating searches or blurring sources.
-- **Protects your budget and evidence:** Flags failed reads or gaps honestly, keeps primary sources separate from provider-written summaries, and warns before launching paid delegated runs.
+- **Warns before paid runs and checks evidence:** Flags failed reads or gaps honestly, keeps primary sources separate from provider-written summaries, and warns before launching paid delegated research or partner datasets.
 
 It is an instruction package only (you still connect your own free or paid provider) and works in any skill-capable app, including Claude Desktop/Cowork, OpenCode Desktop, Command Code Desktop, Codex, and Claude Code.
 
