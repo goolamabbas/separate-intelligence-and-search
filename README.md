@@ -21,17 +21,17 @@ Exa's headcount and growth figures are tracked profile estimates rather than aud
 
 ## The pieces, in plain language
 
-You do not need to know these terms beforehand:
+Plain-English translations for the words you will see across the guide:
 
 | Term | What it means here |
 | --- | --- |
-| **Model** | The AI that interprets your request and generates a response. It can work with information supplied by external tools. |
-| **Application** | The workspace around the model, sometimes called a harness. It manages your conversation and the tools the model can use. Think of it as the place where you work with AI. |
-| **Provider** | In this guide, an external service that supplies search, retrieval, structured data, or analysis, such as Exa, Parallel, Keenable, Octen, or Perplexity. |
-| **App, plugin or connector** | A way for your application to access an external service. The name and setup process vary by application. You may also encounter **MCP**, a standard for connecting AI applications to tools. |
-| **Skill** | A reusable package of instructions that an assistant can follow for a particular kind of task. The multi-provider-research skill gives guidance on using research tools. |
+| **Model** | The AI brain that reads your question, weighs the evidence, and writes the answer—such as GPT, Claude, Gemini, or open-weight models like DeepSeek. |
+| **Application** | The app where you chat and plug in tools (sometimes called a harness)—such as ChatGPT, Claude, OpenCode Desktop, or Command Code Desktop. |
+| **Provider** | A dedicated search service that finds web pages, reads PDFs, or pulls structured datasets for your AI—such as Exa, Parallel, Keenable, Octen, or Perplexity. |
+| **Plugin, connector, or MCP** | The plug that links your AI app to a search provider. ChatGPT calls them plugins, Claude calls them connectors, and desktop apps use **MCP**, a universal standard for connecting tools to AI. |
+| **Skill** | A free research playbook you can add to your AI app so it picks the right search parameters, batches page reads, and verifies sources automatically. |
 
-**Search** finds potentially useful sources. **Retrieval** brings back their contents so the assistant can use the evidence in its answer. Some providers also run their own models to research and write reports; when you use a delegated research mode, that service's model does the reasoning rather than your chosen assistant.
+**Search** finds the right pages. **Fetch (retrieval)** reads the full page or PDF so your AI can quote it accurately. Some providers also offer delegated research modes that run the provider’s own model to write a report instead of your chosen assistant.
 
 In this guide, your **intelligence stack** means your application and models. Your **search and retrieval stack** means the tools you connect to find and read sources. The skill helps the assistant decide how to use those tools.
 
