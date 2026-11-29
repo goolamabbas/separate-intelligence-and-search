@@ -84,12 +84,14 @@ Using a different assistant, or want to compare all five providers first? See th
 Start a fresh chat with your new connector enabled, swap in any real question from your own work or life, and paste this prompt:
 
 ```text
-Use my connected external search provider (not built-in web search) to research: [MY TOPIC — e.g., kids' STEM toys: what parents complain about most, what is trending right now, and how the top 5 brands position their products].
+Use my connected external search provider (not built-in web search). If none is connected, stop and tell me.
 
-Prefer primary sources (real customer discussions, official product or policy pages, or firsthand interviews) over generic blog listicles. Include direct links, keep verified facts separate from estimates, and tell me if anything could not be verified. If no external search provider is connected, stop and tell me instead of falling back to built-in search.
+Research: [MY TOPIC — e.g., kids' STEM toys: what parents complain about most, what is trending right now, and how the top 5 brands position their products].
+
+Prefer primary sources (real customer discussions, official product or policy pages, or firsthand interviews) over generic blog listicles. Include direct links, keep verified facts separate from estimates, and tell me if anything could not be verified.
 ```
 
-**Now run the exact same question in a fresh chat with your connector turned OFF**, and compare the links and depth side by side. Open the tool activity above the first answer to confirm your provider ran (not generic “Searched the web”).
+**Now test the contrast:** start a fresh chat with your connector turned **OFF**, paste the same prompt **without that first line**, and compare the links and depth side by side. On the first chat, open the tool activity above the answer to confirm your provider ran (not generic “Searched the web”).
 
 <details class="plain-details">
 <summary>No topic handy? Paste a ready-made test (company list or policy check) <span>+</span></summary>
@@ -98,13 +100,17 @@ Prefer primary sources (real customer discussions, official product or policy pa
 **Option A — Company list (plays to Exa’s company index):**
 
 ```text
-Use my connected external search provider (not built-in web search) to build a market map of 10 UK startups founded in 2023 or later with fewer than 50 employees building AI tools for compliance, anti-fraud (KYC/AML), or accounting teams. For each company, give the website, founding year, employee count, 1-year headcount growth if available, and a 1-sentence summary of what the product does. If no external search provider is connected, stop and tell me instead of falling back to built-in search.
+Use my connected external search provider (not built-in web search). If none is connected, stop and tell me.
+
+Build a market map of 10 UK startups founded in 2023 or later with fewer than 50 employees building AI tools for compliance, anti-fraud (KYC/AML), or accounting teams. For each company, give the website, founding year, employee count, 1-year headcount growth if available, and a 1-sentence summary of what the product does.
 ```
 
 **Option B — Primary-source policy check (plays to Parallel or Keenable):**
 
 ```text
-Use my connected external search provider (not built-in web search) to check the current RBI rules for recurring e-mandates on cards and UPI in India. Give the official rbi.org.in direction name, reference number, date, the general per-transaction rupee cap without extra authentication (AFA), any higher category limits, and direct source links. If no external search provider is connected, stop and tell me instead of falling back to built-in search.
+Use my connected external search provider (not built-in web search). If none is connected, stop and tell me.
+
+Check the current RBI rules for recurring e-mandates on cards and UPI in India. Give the official rbi.org.in direction name, reference number, date, the general per-transaction rupee cap without extra authentication (AFA), any higher category limits, and direct source links.
 ```
 
 </div>
