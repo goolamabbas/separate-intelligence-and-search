@@ -17,8 +17,8 @@ Start with the capability your question actually needs:
 | If you need… | Good starting point | Why it fits |
 | --- | --- | --- |
 | Primary engineering write-ups, technical forums/notes, company lists, people/role discovery, research papers, or conference/podcast transcripts | **Exa** | Built-in semantic search plus structured company, people, paper, and podcast indexes; $10/month free credits with no card. |
-| Clean web/PDF excerpts, specialized registries, or structured batch list enrichment | **Parallel** | Keyless MCP and 1-click app installs; strong PDF/JS page fetch, vertical dataset lookup, and FindAll / Task Group batch tools. |
-| High-recall general web search, long-document passages, or point-in-time index queries | **Keenable** | Dynamic passage selection across long pages, `query_time` historical index search, and 100,000 free monthly requests (no card). |
+| Clean web/PDF excerpts, specialized registries, or structured batch list enrichment | **Parallel** | Keyless MCP and 1-click app installs; strong technical/financial/legal excerpts, PDF/JS page fetch, vertical dataset lookup, and FindAll / Task Group batch tools. |
+| High-recall general web search, long-document passages, clean PDF/JS page fetch, or point-in-time index queries | **Keenable** | Dynamic passage selection across long pages, clean PDF and JS-page fetch, `query_time` historical index search, and 100,000 free monthly requests (no card). |
 | Broad multi-angle topic/news discovery, local places, business cards, current news, or image/reference-image search | **Octen** | Broad Search expands one question into multiple angles; dedicated Place, Business, News, Image, and fast URL-lookup (Pulse) tools. |
 | A quick cited answer/reasoning pass, or archived URL snapshots (`snapshot_as_of`) | **Perplexity** | Combines raw Search + URL Context reading (including archived snapshots) with optional Ask, Reason, and Research synthesis modes. |
 | Original posts, thread clarifications, trends, or your own saved bookmarks on X | [**Authenticated X**](#optional-authenticated-x-native-evidence) | Web search cannot reliably substitute for authenticated X data or your personal bookmarks. |
@@ -54,7 +54,7 @@ If you need strict "assistant-only synthesis" (disabling default provider cards,
 - **Semantic & structured discovery:** Exa's search index understands natural-language descriptions of the ideal source, not just keywords—making it strong for primary engineering write-ups, technical forums/notes, audits, and conference talks alongside general web research. Its built-in data index covers companies (`category:company`), people (`category:people`), news, research papers, code/docs, and financial filings—returning structured fields (like employee counts, workforce growth, and funding rounds) inside ordinary Search calls without needing an expensive Agent run.
 - <span id="podcast-transcripts-through-search"></span>**Podcast transcripts & primary interviews:** Ordinary Exa Search can search inside indexed podcast transcripts (via Exa Library) and surface verbatim passages and timestamps, useful for creative research or founder interviews. Coverage varies by show, so a missing result does not mean an interview never existed.
 - **Auto vs. Lite search modes:** `auto` is the general-purpose default; `lite` is faster and cheaper using cached content when live freshness isn't needed.
-- <span id="request-places-content-during-search"></span>**Exa Fetch & Places note:** Use Exa Fetch when search highlights miss surrounding context on a known URL. For Exa Library Places results, request content during Search where supported rather than relying on a follow-up Fetch.
+- <span id="request-places-content-during-search"></span>**Exa Fetch & Places note:** Use Exa Fetch when search highlights miss surrounding context on a known URL; on JavaScript-rendered single-page apps, check that Fetch returned real page text rather than a short navigation shell (and fall back to Parallel or Keenable Fetch if needed). For Exa Library Places results, request content during Search where supported rather than relying on a follow-up Fetch.
 
 <span id="when-agent-ultra-is-worth-it"></span>
 ### Exa Agent, Connect partners, and Ultra (optional)
@@ -67,13 +67,13 @@ If you need strict "assistant-only synthesis" (disabling default provider cards,
 
 ## Parallel
 
-**Best for:** Objective-shaped web excerpts from primary financial, legal, and healthcare documents; clean Markdown extraction from PDFs and JavaScript-heavy pages; zero-account MCP testing; specialized registry/vertical lookups; and batch list building or enrichment.
+**Best for:** Objective-shaped web excerpts from primary technical, financial, legal, and healthcare documents; clean Markdown extraction from PDFs and JavaScript-heavy pages; zero-account MCP testing; specialized registry/vertical lookups; and batch list building or enrichment.
 
 **Free & easy start:** Official 1-click installs at [parallel.ai/mcp](https://parallel.ai/mcp) for **Claude**, **ChatGPT**, **Cursor**, **VS Code**, and **Grok Bot**, plus keyless MCP (`https://mcp.parallel.ai/mcp`) in any MCP-capable app—**no account and no API key** for `web_search`, `web_fetch`, `web_decisions`, fast `image_search`, and vertical discovery. Organizations with a card on file receive **$5/month in free credits**.
 
 ### Where Parallel stands out
 
-- **Objective + keyword search:** Parallel's `web_search` takes both a natural-language goal (`objective`) and short keyword queries, returning focused excerpts tuned for AI reasoning across finance, legal, and healthcare sources.
+- **Objective + keyword search:** Parallel's `web_search` takes both a natural-language goal (`objective`) and short keyword queries, returning focused excerpts tuned for AI reasoning across technical/engineering, finance, legal, and healthcare sources.
 - **Strong page & PDF extraction:** `web_fetch` reads up to 20 URLs per call and handles PDFs and JS-heavy sites reliably, returning either targeted excerpts or full Markdown.
 - **Specialized verticals & consumer tools:** Depending on the connection (ChatGPT app vs. direct hosted MCP), Parallel exposes dedicated tools such as `find_verticals` / `search_vertical` (for structured records like ClinicalTrials.gov), `image_search`, `web_decisions` (typed probability/choice judgments), and flight/product search in the ChatGPT app.
 - **Same-call research & batch workflows:** Authenticated connections unlock `web_research` (a cited answer in one call), while the Task API, Task MCP, and Parallel CLI add asynchronous Deep Research, **Task Group** (running the same structured enrichment across a list of rows), and **FindAll** (discovering entities matching explicit criteria).
@@ -82,15 +82,15 @@ If you need strict "assistant-only synthesis" (disabling default provider cards,
 
 ## Keenable
 
-**Best for:** High-recall general web search, pulling exact relevant passages from long documents without blowing up your context window, date-controlled and point-in-time (`query_time`) search, and generous free monthly volume.
+**Best for:** High-recall general web search, pulling exact relevant passages from long documents without blowing up your context window, clean Markdown fetch for PDFs and JS-rendered pages, date-controlled and point-in-time (`query_time`) search, and generous free monthly volume.
 
 **Free & easy start:** Listed in **Claude's Connectors Directory** (`Keenable Web Search`) and **ChatGPT's Plugins Directory**, with 1-click installs for **Cursor** and **VS Code**, plus keyless MCP (`1,000 requests/hour` per IP) in any MCP-capable app. Signing up for a free account (no credit card required) unlocks **100,000 free requests per month**.
 
 ### Where Keenable stands out
 
 - **Dynamic snippets across long documents:** Instead of returning just the first paragraph of a page, Keenable selects the most relevant passages from across long documents, often answering policy or technical questions without needing a separate fetch.
-- **Precise date & point-in-time controls:** Supports `published_after` / `published_before`, index-date filters (`acquired_after` / `acquired_before`), and `query_time` to search the web index as it stood at a specific past date.
-- **Clean Fetch & Monitors:** `fetch_page_content` returns clean Markdown for up to 20 URLs (with `max_age_hours: 0` when you need a guaranteed live read, and automatic live fallback for unindexed pages). Authenticated connections also expose `get_billing` and web **Monitors** tools for tracking new pages over time.
+- **Precise date & point-in-time controls:** Supports `published_after` / `published_before`, index-date filters (`acquired_after` / `acquired_before`), and `query_time` to search the web index as it stood at a specific past date. On breaking technical topics, `published_after` can skew toward syndicated news rewrites, so pair it with domain filters or pivot to another provider when primary specs are missing.
+- **Clean Fetch & Monitors:** `fetch_page_content` returns clean Markdown for up to 20 URLs, including PDFs and JavaScript-rendered pages (raise `max_chars` above the 20,000-character batch default for long PDFs or multi-URL reads, and use `max_age_hours: 0` for a guaranteed live read; unindexed pages fall back to live fetch automatically). Authenticated connections also expose `get_billing` and web **Monitors** tools for tracking new pages over time.
 - **Privacy note to know up front:** Keenable documents that it uses search trajectories (queries, returned snippets, and fetched pages) to improve retrieval on standard tiers. Keep queries to public facts unless you are on a zero-data-retention plan.
 
 **Official docs:** [Keenable MCP Server](https://docs.keenable.ai/mcp-server) · [Keenable Pricing](https://keenable.ai/pricing) · [Best Practices](https://docs.keenable.ai/best-practices) · [Search Trajectories](https://keenable.ai/blog/trajectories-in-improvements-out)
@@ -120,7 +120,7 @@ If you need strict "assistant-only synthesis" (disabling default provider cards,
 ### Where Perplexity stands out
 
 - **Fast vs. standard Search (`search_type`):** Use `fast` ($1/1k) for routine lookups and `web` ($5/1k) for harder, ambiguous questions—both return ranked sources without a generated narrative so your own assistant does the writing.
-- **Context & Time Machine (`snapshot_as_of`):** `perplexity_context` reads known URLs as clean Markdown or focused highlights, with `max_age_seconds: 0` for a live read or `snapshot_as_of` to retrieve an archived copy as of a past cutoff date.
+- **Context & Time Machine (`snapshot_as_of`):** `perplexity_context` reads known URLs as clean Markdown or focused highlights, with `max_age_seconds: 0` for a live read or `snapshot_as_of` to retrieve an archived copy as of a past cutoff date. On JavaScript-rendered single-page apps, check that `status: ok` returned real body text rather than a short title or navigation shell (and fall back to Parallel or Keenable Fetch if needed).
 - **Built-in synthesis tiers when you want them:** `perplexity_ask` (quick cited answer), `perplexity_reason` (structured comparison/trade-offs), and `perplexity_research` (deep literature-style investigation) run Perplexity's own Agent API presets rather than your assistant's model. Inspect cited sources before relying on generated prose.
 
 **Official docs:** [Perplexity MCP Server](https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server) · [Perplexity Pricing](https://docs.perplexity.ai/docs/getting-started/pricing) · [Fast Search](https://docs.perplexity.ai/docs/search/fast-search) · [Context Quickstart](https://docs.perplexity.ai/docs/context/quickstart)
