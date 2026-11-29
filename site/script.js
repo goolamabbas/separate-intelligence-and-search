@@ -68,3 +68,14 @@ document.querySelectorAll('.examples pre, .skill-copy pre').forEach((pre) => {
     } finally { clearTimeout(timer); }
   });
 });
+
+// Expand the collapsed skill install drawer whenever someone jumps to #quick-install.
+const openInstallDrawer = () => {
+  const drawer = document.getElementById('quick-install');
+  if (drawer && drawer.tagName === 'DETAILS') drawer.open = true;
+};
+if (location.hash === '#quick-install') openInstallDrawer();
+document.querySelectorAll('a[href="#quick-install"]').forEach((link) => {
+  link.addEventListener('click', openInstallDrawer);
+});
+
