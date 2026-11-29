@@ -4,7 +4,7 @@ AI labs compete primarily on intelligence, so their built-in web search is tuned
 
 Built-in search in flagship tools like ChatGPT or Claude already handles quick lookups well (on 28 November 2026, ChatGPT’s GPT-6.2 Astra passed three everyday checks: timestamped podcast quotes, five recent UK startups, and a quiet Notion PDF-export deprecation). Where it falls short is structured discovery—because an AI subscription subsidizes both intelligence and search, while a dedicated search provider’s entire business depends on deeper indexes and cleaner retrieval.
 
-To see that gap in practice, we asked for a real market map: **15 UK startups founded in 2023 or later with fewer than 50 employees building AI tools for compliance, KYC/AML, or accounting, including founding year, employee count, and 1-year headcount growth.**
+To see that gap in practice, we asked for a real market map: **15 UK startups founded in 2023 or later with fewer than 50 employees building AI tools for compliance, anti-fraud (KYC/AML), or accounting, including founding year, employee count, and 1-year headcount growth.**
 
 | What we compared (28 November 2026) | ChatGPT built-in search (GPT-6.2 Astra) | Exa company search (1 call, free tier) |
 | --- | --- | --- |
@@ -46,11 +46,11 @@ You can keep the assistant whose writing and reasoning you already like and add 
 Once a search provider is connected, you can use it for everyday work and personal projects, not just coding. Each starter below links directly to a short, copy-paste prompt in the cookbook:
 
 - **Podcasts, interviews & craft:** Search inside real podcast transcripts and practitioner interviews for exact quotes and methods instead of generic blog listicles. [Interview & transcript prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#find-firsthand-podcast-or-interview-quotes).
-- **Startups, markets & experts:** Build a structured startup map with headcount and growth, or find verified domain experts and speakers with career histories in one search. [Market-map prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#build-a-startup-market-map) · [Find experts & speakers](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#find-domain-experts-or-speakers).
+- **Buyers, competitors & startups:** Research what customers complain about and how competing brands position their products, map startups with headcount and growth, or find verified experts in one search. [Buyer & positioning prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#research-what-buyers-want-and-how-competitors-position-a-product) · [Market-map prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#build-a-startup-market-map) · [Find experts & speakers](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#find-domain-experts-or-speakers).
 - **Official PDFs & live registries:** Read dense government circulars (such as RBI or tax PDFs) cleanly, or query live public registries like ClinicalTrials.gov and PubMed directly for $0. [PDF & policy check](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#read-one-long-page-or-pdf-cleanly) · [Live registry lookup](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#look-up-a-structured-registry-record).
 - **Local places & honest reviews:** Check live opening hours, ratings, and recent customer reviews (not stale “Top 10” blogs) to catch practical details like weekend laptop rules or closures. [Local places & reviews prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#check-local-places-and-current-hours).
 
-Browse all 22 short prompts in the [prompt cookbook](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/) (including before-and-after page checks, public-company filings, and authenticated X threads), or [connect a provider](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/).
+Browse all 23 short prompts in the [prompt cookbook](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/) (including before-and-after page checks, public-company filings, and authenticated X threads), or [connect a provider](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/).
 
 ## Start with a question and one provider
 
@@ -60,6 +60,8 @@ The full guide compares five providers neutrally (Exa, Parallel, Keenable, Octen
 
 - **ChatGPT (Web, Desktop, or Mobile — including Free plans):** Open [Exa in OpenAI’s directory](https://chatgpt.com/plugins/exa?open_in_app) and click Install (free account, no card), or install the [Parallel app](https://openai.com/business/plugins/parallel-search/) with no account needed (directory plugins work on Free plans too, subject to plan limits).
 - **Claude (Web, Desktop, Cowork, or Mobile — including Free plans):** In a new chat, click **+** → **Add connector**, then connect **Exa** (asks you to sign in to a free account) or the [Parallel Search connector](https://claude.com/marketplace/connectors/parallel-search) (search and page reading with no Parallel account). Claude Free includes directory connectors plus one custom connector.
+
+**Worried about hitting your free chat limit faster?** Leave connectors **off** for everyday emails, replies, and brainstorming, and toggle them **on** only when you need live research. Getting the right source in one turn often uses fewer messages than four follow-up prompts.
 
 <details class="plain-details">
 <summary>Using another MCP-capable app (OpenCode, Command Code, Cursor, etc.) or a terminal? <span>+</span></summary>
@@ -77,14 +79,26 @@ The full guide compares five providers neutrally (Exa, Parallel, Keenable, Octen
 
 Using a different assistant, or want to compare all five providers first? See the [connection guide](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/) and [provider reference](https://goolamabbas.github.io/separate-intelligence-and-search/guide/choosing-providers/).
 
-### 2. Paste a ready-to-run prompt
+### 2. Run your own topic twice (connector ON vs. OFF)
 
-Start a fresh chat with your new connector enabled and paste either prompt as-is (both work with Exa, Parallel, Keenable, or any connected search provider):
+Start a fresh chat with your new connector enabled, swap in any real question from your own work or life, and paste this prompt:
+
+```text
+Use my connected external search provider (not built-in web search) to research: [MY TOPIC — e.g., kids' STEM toys: what parents complain about most, what is trending right now, and how the top 5 brands position their products].
+
+Prefer primary sources (real customer discussions, official product or policy pages, or firsthand interviews) over generic blog listicles. Include direct links, keep verified facts separate from estimates, and tell me if anything could not be verified. If no external search provider is connected, stop and tell me instead of falling back to built-in search.
+```
+
+**Now run the exact same question in a fresh chat with your connector turned OFF**, and compare the links and depth side by side. Open the tool activity above the first answer to confirm your provider ran (not generic “Searched the web”).
+
+<details class="plain-details">
+<summary>No topic handy? Paste a ready-made test (company list or policy check) <span>+</span></summary>
+<div class="prose">
 
 **Option A — Company list (plays to Exa’s company index):**
 
 ```text
-Use my connected external search provider (not built-in web search) to build a market map of 10 UK startups founded in 2023 or later with fewer than 50 employees building AI tools for compliance, KYC/AML, or accounting teams. For each company, give the website, founding year, employee count, 1-year headcount growth if available, and a 1-sentence summary of what the product does. If no external search provider is connected, stop and tell me instead of falling back to built-in search.
+Use my connected external search provider (not built-in web search) to build a market map of 10 UK startups founded in 2023 or later with fewer than 50 employees building AI tools for compliance, anti-fraud (KYC/AML), or accounting teams. For each company, give the website, founding year, employee count, 1-year headcount growth if available, and a 1-sentence summary of what the product does. If no external search provider is connected, stop and tell me instead of falling back to built-in search.
 ```
 
 **Option B — Primary-source policy check (plays to Parallel or Keenable):**
@@ -93,15 +107,16 @@ Use my connected external search provider (not built-in web search) to build a m
 Use my connected external search provider (not built-in web search) to check the current RBI rules for recurring e-mandates on cards and UPI in India. Give the official rbi.org.in direction name, reference number, date, the general per-transaction rupee cap without extra authentication (AFA), any higher category limits, and direct source links. If no external search provider is connected, stop and tell me instead of falling back to built-in search.
 ```
 
-Open the tool activity above the answer and look for the provider you connected (not generic “Searched the web”), then open two links to inspect the evidence. Curious about the contrast? Ask just the market-map or RBI question in a fresh chat with connectors off and compare what comes back.
+</div>
+</details>
 
-Once you see how it works, swap in any topic you care about, or try the [four starter prompts](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#four-starters) and [provider reference](https://goolamabbas.github.io/separate-intelligence-and-search/guide/choosing-providers/). When you want your assistant to pick the right search parameters, batch page reads, and verify sources automatically, add the [free optional skill below](#what-the-optional-skill-adds).
+Once you see how it compares on your own work, browse the [23 copyable prompts](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/) or the [provider reference](https://goolamabbas.github.io/separate-intelligence-and-search/guide/choosing-providers/). When you use external search regularly and want your assistant to choose better parameters automatically, you can add the [free optional skill below](#what-the-optional-skill-adds).
 
 ## What the optional skill adds
 
-Out of the box, AI models often misuse connected search tools: sending vague queries, fetching pages one by one, missing specialized filters or $0 registries, or papering over failed page reads.
+**Connector vs. skill, in plain English:** A **connector** gives your AI access to a search tool (like handing someone a phone). A **skill** is an optional checklist that teaches it how to use that tool well. **You can skip this completely until you use external search regularly.**
 
-The free **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill (`v0.12.3`) adds a tested research playbook across Exa, Parallel, Keenable, Octen, Perplexity, and authenticated X:
+When you are ready, the free **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill (`v0.12.3`) adds a tested research playbook across Exa, Parallel, Keenable, Octen, Perplexity, and authenticated X:
 
 - **Gets more from even a single provider:** Reaches for structured company and people indexes, clean PDF fetchers, date filters, local reviews, and $0 public registries instead of treating every tool like a plain search box.
 - **Cuts wasted turns and model cost:** Batches page reads, reuses snippets when they already answer the question, and avoids redundant searches (in the [worked example below](#see-the-approach-in-practice), it finished in 9 turns and 18 calls for $0.020 in model cost—40–44% fewer turns than native search).
@@ -112,7 +127,9 @@ It is an instruction package only (you still connect your own free or paid provi
 
 **[Explore multi-provider-research on GitHub →](https://github.com/goolamabbas/multi-provider-research)**
 
-### Quick install
+<details class="plain-details" id="quick-install">
+<summary>Ready to add the optional skill? Show install steps (ZIP upload or 1-line prompt) <span>+</span></summary>
+<div class="prose">
 
 - **Point-and-click ZIP upload (no terminal needed):** Download the latest verified ZIP from [GitHub Releases](https://github.com/goolamabbas/multi-provider-research/releases/latest) and upload it in any GUI app that accepts single-skill ZIP uploads. For example, in **Claude** (Web, Desktop, or Cowork—Free through Enterprise plans), turn on **Create and edit files** under **Settings → Capabilities**, then open **Customize → Skills → `+` → `+ Create skill` → `Upload a skill`**.
 - **Any app or agent with local file access** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, Windsurf, or any other Agent Skills-compatible client): paste:
@@ -123,9 +140,12 @@ Install the multi-provider-research skill for all my projects by following https
 
 Omit `for all my projects` to install only in the current folder, or follow the [manual installation guide](https://github.com/goolamabbas/multi-provider-research#manual-installation). Then start a fresh chat and ask your assistant to use `multi-provider-research`.
 
+</div>
+</details>
+
 ## Do more with less
 
-- **Start at $0:** Connect a free search provider (Parallel, Exa, or Keenable) to **Claude Free**, **ChatGPT Free**, or **OpenCode’s free models**. Free search still uses your assistant’s message limit when the model reads returned pages, so you spend tokens on better evidence instead of dead-end snippets.
+- **Start at $0:** Connect a free search provider (Parallel, Exa, or Keenable) to **Claude Free**, **ChatGPT Free**, or **OpenCode’s free models**. Reading pages still counts toward your chat’s message allowance, so keep connectors off for everyday emails or brainstorming and toggle them on only when you need real research.
 - **Stay at $1–$10/month:** Global workspaces like [Command Code](https://commandcode.ai/docs/desktop) (desktop app and CLI; plans starting at $1/month Go and $10/month GOAT; accepts cards, UPI, Alipay, WeChat Pay, and crypto) and [OpenCode](https://opencode.ai/desktop) (desktop app and CLI; free models, or $10/month Go alongside higher tiers) offer entry price points accessible in emerging markets where $20–$200 frontier subscriptions are steep. They deliver strong intelligence for the price through fast-improving open-weight models, and their desktop apps double as regular chat apps even if you never code. Unlike frontier labs (OpenAI, Anthropic, Google, xAI), they do not bundle a full built-in search stack—so adding a free search provider upgrades their research for **$0 extra** on ordinary queries.
 - **Already paying $20–$200/month?** Higher tiers buy more intelligence and usage, not a different search index. Keeping your current plan and plugging in a free dedicated search provider adds wider coverage and structured data for **$0 extra** on ordinary queries; only delegated multi-step runs and commercial partner datasets cost real money.
 

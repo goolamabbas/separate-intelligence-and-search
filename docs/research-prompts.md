@@ -50,7 +50,15 @@ Read [URL] using [Parallel Fetch / Keenable Fetch / Octen Extract / Exa Fetch / 
 
 ## Everyday research tasks
 
-Task-first prompts for work, investing, learning, and creative projects. Each works with any suitable connected provider.
+Task-first prompts for marketing, e-commerce, work, investing, learning, and creative projects. Each works with any suitable connected provider.
+
+### Research what buyers want and how competitors position a product
+
+Useful for marketers, founders, and e-commerce teams starting a campaign or product brief. Instead of generic marketing listicles, a connected search provider pulls real customer discussions, reviews, and competitor product pages.
+
+```text
+Use [my connected search provider] to research [product category, e.g. kids' STEM toys for ages 6-10]: (1) what buyers or parents complain about most in real discussions and recent reviews, (2) 3–5 concrete trends right now, and (3) how 5 leading brands position their products (core promise, target buyer, price tier, and direct product-page links). Prefer firsthand discussions and official brand pages over generic blog roundups, and flag anything you could not verify.
+```
 
 ### Find firsthand podcast or interview quotes
 
