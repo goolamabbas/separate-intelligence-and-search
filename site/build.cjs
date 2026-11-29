@@ -62,7 +62,7 @@ require('./build-connecting.cjs');
 
 require("./build-ultra-case.cjs");
 
-require("./build-india-case.cjs");
+require("./build-clean-energy-case.cjs");
 
 require("./build-retired-pages.cjs");
 

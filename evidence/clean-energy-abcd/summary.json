@@ -1,0 +1,432 @@
+{
+  "arm-a-bare": {
+    "wallSeconds": 70.0,
+    "events": 10,
+    "steps": 3,
+    "tokens": {
+      "input": 13815,
+      "output": 3400,
+      "cacheRead": 640
+    },
+    "reportedModelCostUsd": 0.004348,
+    "toolCounts": {
+      "opencode_list_mcp_resources:completed": 1,
+      "read:completed": 2
+    },
+    "websearchProviders": {},
+    "fetches": [],
+    "errors": [],
+    "memoChars": 12132,
+    "memoWords": 2023
+  },
+  "arm-b-native-parallel": {
+    "wallSeconds": 261.0,
+    "events": 69,
+    "steps": 15,
+    "tokens": {
+      "input": 520295,
+      "output": 7973,
+      "cacheRead": 1066496
+    },
+    "reportedModelCostUsd": 0.033241,
+    "toolCounts": {
+      "webfetch:completed": 8,
+      "webfetch:error": 2,
+      "websearch:completed": 26
+    },
+    "websearchProviders": {
+      "parallel": 26
+    },
+    "fetches": [
+      {
+        "tool": "webfetch",
+        "status": "completed",
+        "urls": [
+          "https://pmsuryaghar.gov.in/"
+        ],
+        "outputChars": 0,
+        "error": null
+      },
+      {
+        "tool": "webfetch",
+        "status": "error",
+        "urls": [
+          "https://www.lta.gov.sg/content/ltagov/en/motoring/electric-vehicles/eeai.html"
+        ],
+        "outputChars": 0,
+        "error": "StatusCode: non 2xx status code (404 GET https://www.lta.gov.sg/content/ltagov/en/motoring/electric-vehicles/eeai.html)"
+      },
+      {
+        "tool": "webfetch",
+        "status": "completed",
+        "urls": [
+          "https://www.lta.gov.sg/content/ltagov/en/newsroom/2025/9/news-releases/extension_of_ves_and_eeai_to_support_vehicle_electrification.html"
+        ],
+        "outputChars": 16064,
+        "error": null
+      },
+      {
+        "tool": "webfetch",
+        "status": "completed",
+        "urls": [
+          "https://onemotoring.lta.gov.sg/content/onemotoring/home/buying/upfront-vehicle-costs/tax-structure.html"
+        ],
+        "outputChars": 50955,
+        "error": null
+      },
+      {
+        "tool": "webfetch",
+        "status": "completed",
+        "urls": [
+          "https://transcripts.volts.wtf/could-we-get-hyperscalers-to-buy-heat-pumps-for-households"
+        ],
+        "outputChars": 0,
+        "error": null
+      },
+      {
+        "tool": "webfetch",
+        "status": "completed",
+        "urls": [
+          "https://www.volts.wtf/p/octopus-extends-its-tentacles-into"
+        ],
+        "outputChars": 50596,
+        "error": null
+      },
+      {
+        "tool": "webfetch",
+        "status": "completed",
+        "urls": [
+          "https://www.pt1.vc/stories/a-cars-side-hustle-what-vehicle-to-grid-needs-to-go-mainstream"
+        ],
+        "outputChars": 9573,
+        "error": null
+      },
+      {
+        "tool": "webfetch",
+        "status": "error",
+        "urls": [
+          "https://cdn.prod.website-files.com/69b90f8f9efb447aa4658fa9/6abd2878b1722eef1e10aa00_PT1_Live_The_Drop_2026_Transcript_EN.pdf"
+        ],
+        "outputChars": 0,
+        "error": "Unsupported fetched file content type: application/pdf"
+      },
+      {
+        "tool": "webfetch",
+        "status": "completed",
+        "urls": [
+          "https://www.volts.wtf/p/the-coolest-new-home-electrification"
+        ],
+        "outputChars": 51321,
+        "error": null
+      },
+      {
+        "tool": "webfetch",
+        "status": "completed",
+        "urls": [
+          "https://v2gnews.com/blog/steves-takeaways-from-the-2026-detroit-v2g-forum"
+        ],
+        "outputChars": 18004,
+        "error": null
+      }
+    ],
+    "errors": [
+      {
+        "tool": "webfetch",
+        "error": "StatusCode: non 2xx status code (404 GET https://www.lta.gov.sg/content/ltagov/en/motoring/electric-vehicles/eeai.html)"
+      },
+      {
+        "tool": "webfetch",
+        "error": "Unsupported fetched file content type: application/pdf"
+      }
+    ],
+    "memoChars": 21167,
+    "memoWords": 2980
+  },
+  "arm-c-native-exa": {
+    "wallSeconds": 191.0,
+    "events": 64,
+    "steps": 16,
+    "tokens": {
+      "input": 233208,
+      "output": 8913,
+      "cacheRead": 924032
+    },
+    "reportedModelCostUsd": 0.021517,
+    "toolCounts": {
+      "webfetch:completed": 9,
+      "webfetch:error": 3,
+      "websearch:completed": 18
+    },
+    "websearchProviders": {
+      "exa": 18
+    },
+    "fetches": [
+      {
+        "tool": "webfetch",
+        "status": "completed",
+        "urls": [
+          "https://pmsuryaghar.gov.in/"
+        ],
+        "outputChars": 0,
+        "error": null
+      },
+      {
+        "tool": "webfetch",
+        "status": "error",
+        "urls": [
+          "https://www.lta.gov.sg/content/ltagov/en/industry_innovations/technologies/electric_vehicles/ev_early_adoption_incentive.html"
+        ],
+        "outputChars": 0,
+        "error": "StatusCode: non 2xx status code (404 GET https://www.lta.gov.sg/content/ltagov/en/industry_innovations/technologies/electric_vehicles/ev_early_adoption_incentive.html)"
+      },
+      {
+        "tool": "webfetch",
+        "status": "completed",
+        "urls": [
+          "https://pmsuryaghar.gov.in/"
+        ],
+        "outputChars": 0,
+        "error": null
+      },
+      {
+        "tool": "webfetch",
+        "status": "completed",
+        "urls": [
+          "https://www.lta.gov.sg/content/ltagov/en/newsroom/2025/9/news-releases/extension_of_ves_and_eeai_to_support_vehicle_electrification.html"
+        ],
+        "outputChars": 16064,
+        "error": null
+      },
+      {
+        "tool": "webfetch",
+        "status": "error",
+        "urls": [
+          "https://pmsg-production-public.s3.ap-south-1.amazonaws.com/CFA_structure20240307.pdf"
+        ],
+        "outputChars": 0,
+        "error": "Unsupported fetched file content type: application/pdf"
+      },
+      {
+        "tool": "webfetch",
+        "status": "completed",
+        "urls": [
+          "https://onemotoring.lta.gov.sg/content/onemotoring/home/buying/upfront-vehicle-costs/tax-structure.html"
+        ],
+        "outputChars": 50955,
+        "error": null
+      },
+      {
+        "tool": "webfetch",
+        "status": "error",
+        "urls": [
+          "https://mnre.gov.in/schemes/grid-connected/solar-rooftop/"
+        ],
+        "outputChars": 0,
+        "error": "StatusCode: non 2xx status code (404 GET https://mnre.gov.in/schemes/grid-connected/solar-rooftop)"
+      },
+      {
+        "tool": "webfetch",
+        "status": "completed",
+        "urls": [
+          "https://www.volts.wtf/p/octopus-extends-its-tentacles-into"
+        ],
+        "outputChars": 50596,
+        "error": null
+      },
+      {
+        "tool": "webfetch",
+        "status": "completed",
+        "urls": [
+          "https://www.volts.wtf/p/a-fireside-chat-with-jigar-shah"
+        ],
+        "outputChars": 51321,
+        "error": null
+      },
+      {
+        "tool": "webfetch",
+        "status": "completed",
+        "urls": [
+          "https://www.volts.wtf/p/the-coolest-new-home-electrification"
+        ],
+        "outputChars": 51321,
+        "error": null
+      },
+      {
+        "tool": "webfetch",
+        "status": "completed",
+        "urls": [
+          "https://kightpowerhubs.com/"
+        ],
+        "outputChars": 3007,
+        "error": null
+      },
+      {
+        "tool": "webfetch",
+        "status": "completed",
+        "urls": [
+          "https://www.volts.wtf/p/a-tesla-vet-tries-to-master-the-vpp"
+        ],
+        "outputChars": 50603,
+        "error": null
+      }
+    ],
+    "errors": [
+      {
+        "tool": "webfetch",
+        "error": "StatusCode: non 2xx status code (404 GET https://www.lta.gov.sg/content/ltagov/en/industry_innovations/technologies/electric_vehicles/ev_early_adoption_incentive.html)"
+      },
+      {
+        "tool": "webfetch",
+        "error": "Unsupported fetched file content type: application/pdf"
+      },
+      {
+        "tool": "webfetch",
+        "error": "StatusCode: non 2xx status code (404 GET https://mnre.gov.in/schemes/grid-connected/solar-rooftop)"
+      }
+    ],
+    "memoChars": 25196,
+    "memoWords": 3493
+  },
+  "arm-d-mcp-skill": {
+    "wallSeconds": 220.4,
+    "events": 40,
+    "steps": 9,
+    "tokens": {
+      "input": 243529,
+      "output": 7400,
+      "cacheRead": 361344
+    },
+    "reportedModelCostUsd": 0.020294,
+    "toolCounts": {
+      "skill:completed": 1,
+      "read:completed": 2,
+      "parallel_web_search:completed": 5,
+      "exa_web_search_exa:completed": 11,
+      "parallel_web_fetch:completed": 2
+    },
+    "websearchProviders": {},
+    "fetches": [
+      {
+        "tool": "parallel_web_fetch",
+        "status": "completed",
+        "urls": [
+          "https://www.volts.wtf/p/octopus-extends-its-tentacles-into",
+          "https://modoenergy.com/transmission-podcast/2fdf7bf7-792b-403b-9ff8-1587c7538ce9",
+          "https://www.ridergy.com/podcast/ep-29-davide-de-michino-speaker-of-the-grid-integration-energy-focus-group-at-ch/"
+        ],
+        "outputChars": 26385,
+        "error": null
+      },
+      {
+        "tool": "parallel_web_fetch",
+        "status": "completed",
+        "urls": [
+          "https://www.lta.gov.sg/content/ltagov/en/newsroom/2025/9/news-releases/extension_of_ves_and_eeai_to_support_vehicle_electrification.html",
+          "https://onemotoring.lta.gov.sg/content/onemotoring/home/buying/upfront-vehicle-costs/tax-structure.html",
+          "https://pmsuryaghar.gov.in/",
+          "https://mnre.gov.in/static/uploads/2025/07/5307df6a2e5fa7bdf8a5efa80a5ab29c.pdf"
+        ],
+        "outputChars": 27031,
+        "error": null
+      }
+    ],
+    "errors": [],
+    "memoChars": 16731,
+    "memoWords": 2279
+  },
+  "arm-d-mcp-skill-keyless": {
+    "wallSeconds": 163.0,
+    "events": 62,
+    "steps": 11,
+    "tokens": {
+      "input": 167543,
+      "output": 7891,
+      "cacheRead": 749184
+    },
+    "reportedModelCostUsd": 0.019139,
+    "toolCounts": {
+      "skill:completed": 1,
+      "parallel_web_search:completed": 12,
+      "exa_web_fetch_exa:completed": 2,
+      "parallel_web_fetch:completed": 4,
+      "exa_web_search_exa:completed": 8,
+      "exa_web_search_exa:error": 3
+    },
+    "websearchProviders": {},
+    "fetches": [
+      {
+        "tool": "exa_web_fetch_exa",
+        "status": "completed",
+        "urls": [
+          "https://onemotoring.lta.gov.sg/content/onemotoring/home/buying/upfront-vehicle-costs/tax-structure.html",
+          "https://www.lta.gov.sg/content/ltagov/en/newsroom/2025/9/news-releases/extension_of_ves_and_eeai_to_support_vehicle_electrification.html"
+        ],
+        "outputChars": 14270,
+        "error": null
+      },
+      {
+        "tool": "parallel_web_fetch",
+        "status": "completed",
+        "urls": [
+          "https://pmsuryaghar.gov.in/",
+          "https://cdnbbsr.s3waas.gov.in/s303412aef4dcdee4f934f7bf599f89783/uploads/2026/10/202610011688339072.pdf"
+        ],
+        "outputChars": 51081,
+        "error": null
+      },
+      {
+        "tool": "exa_web_fetch_exa",
+        "status": "completed",
+        "urls": [
+          "https://www.volts.wtf/p/a-tesla-vet-tries-to-master-the-vpp"
+        ],
+        "outputChars": 12155,
+        "error": null
+      },
+      {
+        "tool": "parallel_web_fetch",
+        "status": "completed",
+        "urls": [
+          "https://cleanpowerhour.com/podcast/why-80-of-grid-ready-devices-are-still-sitting-on-the-sidelines-361/"
+        ],
+        "outputChars": 13271,
+        "error": null
+      },
+      {
+        "tool": "parallel_web_fetch",
+        "status": "completed",
+        "urls": [
+          "https://www.volts.wtf/p/a-tesla-vet-tries-to-master-the-vpp"
+        ],
+        "outputChars": 18079,
+        "error": null
+      },
+      {
+        "tool": "parallel_web_fetch",
+        "status": "completed",
+        "urls": [
+          "https://www.woodmac.com/podcasts/interchange-recharged/flexibility-as-a-service-can-octopuss-acquisition-of-uplight-finally-make-us-residential-vpps-work/",
+          "https://energypod.io/e/3565"
+        ],
+        "outputChars": 8062,
+        "error": null
+      }
+    ],
+    "errors": [
+      {
+        "tool": "exa_web_search_exa",
+        "error": "MCP tool \"web_search_exa\" on server \"exa\" failed: Error POSTing to endpoint: {\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32000,\"message\":\"You've hit Exa's free MCP rate limit. Create a free "
+      },
+      {
+        "tool": "exa_web_search_exa",
+        "error": "MCP tool \"web_search_exa\" on server \"exa\" failed: Error POSTing to endpoint: {\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32000,\"message\":\"You've hit Exa's free MCP rate limit. Create a free "
+      },
+      {
+        "tool": "exa_web_search_exa",
+        "error": "MCP tool \"web_search_exa\" on server \"exa\" failed: Error POSTing to endpoint: {\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32000,\"message\":\"You've hit Exa's free MCP rate limit. Create a free "
+      }
+    ],
+    "memoChars": 15945,
+    "memoWords": 2291
+  }
+}

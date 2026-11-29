@@ -82,7 +82,7 @@ See the [GitHub repository](https://github.com/goolamabbas/multi-provider-resear
 Real runs help show what connected research looks like in practice, including where tools overlap and where they fall short:
 
 - **[28 November 2026 market-map test](../README.md#idea):** Side-by-side comparison of ChatGPT built-in search (GPT-6.2 Astra) vs. one free-tier Exa company search call on UK AI compliance and accounting startups.
-- **[Controlled A/B/C test: OpenCode + open-weight model + v0.12.0](https://goolamabbas.github.io/separate-intelligence-and-search/guide/india-saas-case-study/):** Same `DeepSeek-V4.1-Flash-1017-Fast` model across bare, OpenCode native `websearch`, and Parallel + Exa MCP with `multi-provider-research` `v0.12.0` on an India B2B SaaS brief ($0.011 model cost, exact tool logs, and why MCP beat native `websearch`).
+- **[Controlled A/B/C/D test: OpenCode + open-weight model + v0.12.2](https://goolamabbas.github.io/separate-intelligence-and-search/guide/clean-energy-case-study/):** Same `DeepSeek-V4.1-Flash-1017-Fast` model across bare, OpenCode native Parallel `websearch`, OpenCode native Exa `websearch`, and Parallel + Exa MCP with `multi-provider-research` `v0.12.2` on a Singapore + India clean-energy and EV brief (9 turns, $0.020 model cost, 0 PDF/JS fetch errors, 10/10 YoY startup growth, and exact tool logs).
 
 ## Continue reading
 
