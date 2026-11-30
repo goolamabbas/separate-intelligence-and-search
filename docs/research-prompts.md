@@ -10,10 +10,10 @@ Start here right after connecting a provider. All four work without the optional
 
 | Start with… | What it gives you | Good providers to try |
 | --- | --- | --- |
+| [Check what the web or a page said before a past date](#check-what-the-web-or-a-page-said-before-a-past-date) | Verbatim diff between a past index copy and today’s live page | [Keenable](choosing-providers.md#keenable) (free, no card) or [Perplexity Context](choosing-providers.md#perplexity) (paid API) |
+| [Look up a structured registry record](#look-up-a-structured-registry-record) | Exact live records from ClinicalTrials.gov, PubMed, or bioRxiv for free | [Parallel](choosing-providers.md#parallel) via custom MCP (`mcp.parallel.ai/mcp`) |
+| [Read one long page or PDF cleanly](#read-one-long-page-or-pdf-cleanly) | Exact quoted passage and plain-English explanation from a URL or PDF | [Parallel](choosing-providers.md#parallel), [Keenable](choosing-providers.md#keenable), [Octen](choosing-providers.md#octen), [Exa](choosing-providers.md#exa), or [Perplexity](choosing-providers.md#perplexity) |
 | [Build a startup market map](#build-a-startup-market-map) | 10 qualifying startups with founding year, headcount, and growth | [Exa](choosing-providers.md#exa) ($10/mo free credits, no card) or [Parallel](choosing-providers.md#parallel) |
-| [Check an upgrade or policy before acting](#check-an-upgrade-or-policy-before-acting) | Exact current rule and caveats from official docs | Any connected search provider |
-| [Compare two tools from official docs](#compare-two-tools-from-official-docs) | Side-by-side comparison backed by primary help pages | [Exa](choosing-providers.md#exa), [Keenable](choosing-providers.md#keenable), or [Parallel](choosing-providers.md#parallel) |
-| [Read one long page or PDF cleanly](#read-one-long-page-or-pdf-cleanly) | Exact quoted passage and plain-English explanation from a URL | [Parallel](choosing-providers.md#parallel), [Keenable](choosing-providers.md#keenable), [Octen](choosing-providers.md#octen), [Exa](choosing-providers.md#exa), or [Perplexity](choosing-providers.md#perplexity) |
 
 ### Build a startup market map
 
@@ -110,10 +110,18 @@ Use [my connected search provider] to find 10 businesses in [region or market] t
 
 ### Check local places and current hours
 
-Generic web search repeats stale “Top 10” blog roundups that ignore day-of-week closures, kitchen hours, and real travel time. Dedicated local search—such as [Octen Place Search](choosing-providers.md#octen) (with recent review excerpts) or [Parallel Places](choosing-providers.md#parallel)—pulls live hours, ratings, and recent customer feedback so recommendations actually fit your schedule and route.
+Generic web search repeats stale “Top 10” blog roundups that ignore day-of-week closures and kitchen hours. Dedicated local search—such as [Octen Place Search](choosing-providers.md#octen) ($5 free signup balance; includes recent review excerpts) or [Parallel Places](choosing-providers.md#parallel) (keyless `places.search` on `mcp.parallel.ai/mcp`; returns hours, ratings, and distance without reviews)—gives structured place cards to verify against the venue's official page.
 
 ```text
-Use [Octen Place Search / Parallel Places / my connected search provider] to find 5 [type of venue, e.g. historic English pubs along Heathrow transit corridors, or quiet specialty coffee shops for laptop work in Indiranagar] that are actually open during [exact day and time window, e.g. Monday 11:00–13:30 before a 16:50 flight from Heathrow Terminal 3, or Sunday morning]. Verify live day-of-week bar/kitchen hours, transit time to my next stop, rating, recent customer review excerpts, and the official venue link—and explicitly exclude places that open too late, are closed that day, or have recent slow-service or policy caveats.
+Use [Octen Place Search / Parallel Places / my connected search provider] to find 5 [type of venue, e.g. historic English pubs near Paddington or Chiswick, or quiet specialty coffee shops in Indiranagar] open during [exact day and time window, e.g. Monday 11:00–13:30 or Sunday morning]. Verify day-of-week bar/kitchen hours on each venue's official site, include rating, address, and recent visitor review caveats where available, and list any nearby venues you excluded for being closed or opening too late.
+```
+
+### Trace where a photo came from (reverse image search)
+
+Pairs with [Octen Image Search](choosing-providers.md#octen) (`image_url` or `image_data`) when you want to verify an image's original source, date, or context instead of guessing from cropped reposts.
+
+```text
+Use Octen Image Search with this image URL [IMAGE URL] to find where this photo originally appeared. Return the earliest credible source pages, publication dates, image dimensions, and surrounding context, and flag if the image is being reused from an unrelated event.
 ```
 
 ### Find official visual references or logos
@@ -146,26 +154,34 @@ Use Exa Agent with [Similarweb / Fiber / Financial Datasets / Baselayer / Partic
 
 ### Look up a structured registry record
 
-Uses [Parallel's vertical tools](choosing-providers.md#parallel) (`find_verticals` -> `search_vertical`) to query live public registries directly—including **ClinicalTrials.gov**, **PubMed**, and **bioRxiv** for **free**—instead of relying on second-hand blog posts.
+Uses [Parallel's vertical tools](choosing-providers.md#parallel) (`find_verticals` -> `search_vertical`) to query live public registries directly—including **ClinicalTrials.gov**, **PubMed**, **bioRxiv**, **ChEMBL**, and **CMS Medicare** for **free**—instead of relying on second-hand blog posts. *(Requires Parallel’s direct MCP 2.0 URL `https://mcp.parallel.ai/mcp`, not the legacy Search-only directory connector.)*
 
 ```text
-Use Parallel's vertical dataset tools to search [registry and criteria, e.g. active Phase 3 Type 2 diabetes clinical trials currently recruiting in India on ClinicalTrials.gov]. Check the matching tool and its price first, then return up to 5 official records with registry ID, status, sponsor, key dates, and direct registry link. If vertical tools are unavailable on this connection, tell me and fall back to the official registry website.
+Use Parallel's vertical dataset tools (not web search) to list all active Phase 3 Type 2 diabetes clinical trials currently recruiting in India on ClinicalTrials.gov. Check the matching tool and its price first, give the total count returned by the registry, and list each trial's NCT ID, title, sponsor, start date, and direct clinicaltrials.gov link. If vertical tools are unavailable on this connection, stop and tell me.
 ```
 
 ### Check what the web or a page said before a past date
 
-Built-in search toggles have no time machine. Use [Keenable's `query_time`](choosing-providers.md#keenable) (web index as of a past date) or [Perplexity Context's `snapshot_as_of`](choosing-providers.md#perplexity) (archived copy of a known URL) to verify what a pricing page, terms page, or public claim showed before a quiet change.
+Built-in search toggles have no historical index. Use **[Keenable's `query_time`](choosing-providers.md#keenable)** (free and keyless over MCP—searches the web index as it stood on a past date) or **[Perplexity Context's `snapshot_as_of`](choosing-providers.md#perplexity)** (paid API org—fetches an archived copy of a specific URL) to verify what a pricing, terms, or help page showed before a quiet edit.
 
 ```text
-Use [Keenable Search with query_time / Perplexity Context with snapshot_as_of] to check what [URL or topic, e.g. https://cursor.com/pricing] showed as of [YYYY-MM-DD]. Clearly separate what was visible on or before that cutoff date from any current live content, and report if no archived snapshot is available.
+Use Keenable Search with query_time (or Perplexity Context with snapshot_as_of if funded) to compare [URL or page, e.g. Netflix's "Plans and Pricing" help page on help.netflix.com] as indexed on [YYYY-MM-DD, e.g. 2026-06-01] versus today. Quote every sentence, price, or plan feature that differs with each copy's acquired date, and tell me if no pre-cutoff copy is available instead of filling gaps from news articles.
 ```
 
-### Check original posts, threads, or bookmarks on X
+### Check original posts or threads on X
 
-Uses an authenticated read-only X connection ([xurl or X MCP](choosing-providers.md#optional-authenticated-x-native-evidence)).
+Uses an authenticated read-only X connection ([xurl or X MCP](choosing-providers.md#optional-authenticated-x-native-evidence); paid X API).
 
 ```text
 Use my authenticated X connection (read-only) to find the original posts and clarifying replies about [topic or announcement] between [start date] and [end date]. Include the author handle, timestamp, direct link, and key quote for each post. Keep X-native evidence separate from general web articles.
+```
+
+### Search and organize your saved X bookmarks
+
+Uses an authenticated read-only X connection ([xurl or X MCP](choosing-providers.md#optional-authenticated-x-native-evidence); paid X API) to query your own bookmarks—something no web search engine can see.
+
+```text
+Use my authenticated X connection (read-only) to retrieve my recent bookmarks related to [topic, e.g. AI search benchmarks or Tokyo restaurants] from the last [timeframe, e.g. 30 days]. Group them by theme with author handle, date, direct post link, and a 1-sentence takeaway for each.
 ```
 
 ### Run a deep multi-source investigation (with a budget check)
@@ -233,12 +249,10 @@ Use external providers only to search and retrieve source content. Do not call p
 
 ### Strict provider, fallback, and audit clauses
 
-Mix and match whichever single-line boundary your task requires:
+Append whichever line your evaluation or audit requires:
 
 ```text
 Use only [Provider] for this task. If it is unavailable or lacks a required control, report the gap and stop rather than substituting another provider or built-in search.
-```
 
-```text
 At the end of the answer, include a brief provenance note listing the exact tools called, date or domain filters applied, any failed reads, and what remains unverified.
 ```

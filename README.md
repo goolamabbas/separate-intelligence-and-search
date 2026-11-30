@@ -43,33 +43,33 @@ You can keep the assistant whose writing and reasoning you already like and add 
 
 ## Four questions to try
 
-Once a search provider is connected, you can use it for everyday work and personal projects, not just coding. Each starter below links directly to a short, copy-paste prompt in the cookbook:
+Once a search provider is connected, you can use it for everyday work and personal projects, not just coding. Each starter below names the route it needs and links straight to a copy-paste prompt in the cookbook:
 
-- **Podcasts, interviews & craft:** Search inside real podcast transcripts and practitioner interviews for exact quotes and methods instead of generic blog listicles. [Interview & transcript prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#find-firsthand-podcast-or-interview-quotes).
-- **Buyers, competitors & startups:** Research what customers complain about and how competing brands position their products, map startups with headcount and growth, or find verified experts in one search. [Buyer & positioning prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#research-what-buyers-want-and-how-competitors-position-a-product) · [Market-map prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#build-a-startup-market-map) · [Find experts & speakers](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#find-domain-experts-or-speakers).
-- **Official PDFs & live registries:** Read dense government circulars (such as RBI or tax PDFs) cleanly, or query live public registries like ClinicalTrials.gov and PubMed directly for free. [PDF & policy check](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#read-one-long-page-or-pdf-cleanly) · [Live registry lookup](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#look-up-a-structured-registry-record).
-- **Local places & honest reviews:** Check live day-of-week hours, transit fit, ratings, and recent customer reviews (not stale “Top 10” travel blogs) so you skip closed venues, late openings, or slow-service traps. [Local places & reviews prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#check-local-places-and-current-hours).
+- **What a page said before it changed (Keenable — free, no card, directory or MCP):** Check what a pricing, refund, or help page actually showed on a past date when a company quietly edits fees or rules. [Time-machine prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#check-what-the-web-or-a-page-said-before-a-past-date).
+- **Buyers, competitors & startups (Exa — $10/month free credits, no card, directory or MCP):** Map startups with headcount and growth, find verified domain experts and speakers, or research how competing brands position their products. [Market-map prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#build-a-startup-market-map) · [Buyer & positioning prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#research-what-buyers-want-and-how-competitors-position-a-product) · [Find experts & speakers](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#find-domain-experts-or-speakers).
+- **Official PDFs & live registries (Parallel or Keenable — free; custom MCP URL for registries):** Quote verbatim figures from dense bank or government PDFs, or query live public registries like ClinicalTrials.gov and PubMed directly for free (using Parallel’s custom MCP URL `https://mcp.parallel.ai/mcp`). [PDF & policy check](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#read-one-long-page-or-pdf-cleanly) · [Live registry lookup](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#look-up-a-structured-registry-record).
+- **Local places & day-of-week hours (Octen — $5 free signup, reviews; Parallel Places — custom MCP, hours):** Check day-of-week opening hours, ratings, and recent visitor caveats instead of stale “Top 10” blogs—then confirm critical hours on the venue’s official page. [Local places & hours prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#check-local-places-and-current-hours).
 
-Browse all 24 short prompts in the [prompt cookbook](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/) (including API pricing/credit checks, before-and-after page checks, public-company filings, and authenticated X threads), or [connect a provider](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/).
+Browse all 26 short prompts in the [prompt cookbook](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/) (including reverse image lookup, personal X bookmarks, API pricing/credit checks, and public-company filings), or [connect a provider](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/).
 
 ## Start with a question and one provider
 
-The full guide compares five web search providers (Exa, Parallel, Keenable, Octen, and Perplexity) plus authenticated X neutrally. To try the idea with no credit card, start with **Parallel** (works without creating an account) or **Exa** (a free account gives you US$10 of free search credit each month, nothing to pay).
+The full guide compares five web search providers (Exa, Parallel, Keenable, Octen, and Perplexity) plus authenticated X neutrally. To try the idea with no credit card, start with **Parallel** (works without an account), **Exa** ($10/month free credits, no card), or **Keenable** (100,000 free requests/month, no card).
 
-### 1. Connect Exa (or Parallel) in your app
+### 1. Connect Parallel, Exa, or Keenable in your app
 
 **Pick your app—two clicks, nothing to download, no credit card:**
 
-- **ChatGPT (Web, Desktop, Mobile — including Free):** Install the [Parallel app](https://openai.com/business/plugins/parallel-search/) (no account) or [Exa plugin](https://chatgpt.com/plugins/exa?open_in_app) (free account, no card).
-- **Claude (Web, Desktop, Cowork, Mobile — including Free):** In a new chat, click **+** → **Add connector**, then connect [Parallel Search](https://claude.com/marketplace/connectors/parallel-search) (no account) or **Exa** (free account).
+- **ChatGPT (Web, Desktop, Mobile — including Free):** Install the [Parallel app](https://openai.com/business/plugins/parallel-search/) (no account), [Exa plugin](https://chatgpt.com/plugins/exa?open_in_app) (free account, no card), or **Keenable** in OpenAI’s directory.
+- **Claude (Web, Desktop, Cowork, Mobile — including Free):** In a new chat, click **+** → **Add connector**, then connect [Parallel Search](https://claude.com/marketplace/connectors/parallel-search) (no account; Search & Fetch), **Exa** (free account), or **Keenable Web Search**. *(For Parallel’s free ClinicalTrials/PubMed registries, add `https://mcp.parallel.ai/mcp` as a custom connector instead.)*
 
-**Free chat-limit tip:** Leave connectors **off** for everyday emails or brainstorming and toggle them **on** only when you need live research. Getting the right source in one turn often uses fewer messages than four follow-up prompts.
+**Two quick notes:** Leave connectors **off** for everyday emails or brainstorming so you don’t burn free chat limits. If you use **Keenable** on standard tiers, keep queries to public facts (it uses standard-tier search trajectories to improve retrieval).
 
 <details class="plain-details">
 <summary>Using another AI app (OpenCode, Command Code, Cursor, Grok Bot, etc.) or a CLI? <span>+</span></summary>
 <div class="prose">
 
-- **Paste one connector URL into your app’s tool/MCP settings:** `https://mcp.parallel.ai/mcp` (no account needed) or `https://mcp.exa.ai/mcp` (free search/fetch, or add `?login` for a free account’s US$10/month credit).
+- **Paste one connector URL into your app’s tool/MCP settings:** `https://mcp.parallel.ai/mcp` (no account; includes free registries), `https://mcp.exa.ai/mcp` (free search/fetch, or add `?login` for a free account’s US$10/month credit), or `https://api.keenable.ai/mcp` (free keyless / 100k/month with account).
 - **Need app-by-app steps or terminal commands?** See the [full connection guide](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/) for OpenCode, Command Code, Cursor, Claude Code, Codex, Grok Bot, and CLI one-liners.
 
 </div>
@@ -91,7 +91,7 @@ Prefer primary sources (real customer discussions, official product or policy pa
 
 **Now test the contrast:** start a fresh chat with your connector turned **OFF**, paste the same prompt **without that first line**, and compare the links and depth side by side. On the first chat, open the tool activity above the answer to confirm your provider ran (not generic “Searched the web”).
 
-**Match the test to the provider:** **Parallel** shows its biggest edge on official documents, PDFs, policy pages, and maintained primary directories; **Exa** shows its biggest edge on company/people lists and podcast or interview transcripts.
+**Match the test to the provider:** **Keenable** shines on past-date page checks and long-document passages; **Parallel** shines on official PDFs, policy pages, and free public registries (via custom MCP URL `https://mcp.parallel.ai/mcp`); **Exa** shines on company/people lists and interview transcripts.
 
 <details class="plain-details">
 <summary>No topic handy? Paste a ready-made test (company list or policy check) <span>+</span></summary>
@@ -122,10 +122,10 @@ Once you see how it compares on your own work, browse the [24 copyable prompts](
 
 **Connector vs. skill, in plain English:** A **connector** gives your AI access to a search tool (like handing someone a phone). A **skill** is an optional checklist that teaches it how to use that tool well. **You can skip this completely until you use external search regularly.**
 
-When you are ready, the free **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill (`v0.12.4`) adds a tested research playbook across Exa, Parallel, Keenable, Octen, Perplexity, and authenticated X:
+When you are ready, the free **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill (`v0.12.5`) adds a tested research playbook across Exa, Parallel, Keenable, Octen, Perplexity, and authenticated X:
 
 - **Gets more from even a single provider:** Reaches for structured company and people indexes, clean PDF fetchers, date filters, local reviews, and free public registries instead of treating every tool like a plain search box.
-- **Cuts wasted turns and model cost:** Batches page reads, reuses snippets when they already answer the question, and avoids redundant searches (in the [worked example below](#see-the-approach-in-practice), it finished in 9 turns and 18 calls for $0.020 in model cost—40–44% fewer turns than native search).
+- **Cuts wasted turns and model cost:** Batches page reads, reuses snippets when they already answer the question, and avoids redundant searches (in the [controlled OpenCode test below](#see-the-approach-in-practice), pairing connected MCP tools with the skill finished in 9 turns and 18 calls—40–44% fewer turns than built-in search).
 - **Coordinates multiple providers cleanly:** Gives each tool a distinct job when you connect more than one, without duplicating searches or blurring sources.
 - **Warns before paid runs and checks evidence:** Flags failed reads or gaps honestly, keeps primary sources separate from provider-written summaries, and warns before launching paid delegated research or partner datasets.
 
@@ -154,8 +154,6 @@ Omit `for all my projects` to install only in the current folder, or follow the 
 - **Start for free:** Connect a free search provider (Parallel, Exa, or Keenable) to **Claude Free**, **ChatGPT Free**, or **OpenCode’s free models**. Reading pages still counts toward your chat’s message allowance, so keep connectors off for everyday emails or brainstorming and toggle them on only when you need real research.
 - **Stay at $1–$10/month:** Global workspaces like [Command Code](https://commandcode.ai/docs/desktop) (desktop app and CLI; plans starting at $1/month Go and $10/month GOAT; accepts cards, UPI, Alipay, WeChat Pay, and crypto) and [OpenCode](https://opencode.ai/desktop) (desktop app and CLI; free models, or $10/month Go alongside higher tiers) offer entry price points accessible in emerging markets where $20–$200/month frontier subscriptions are steep. They deliver strong intelligence for the price through fast-improving open-weight models, and their desktop apps double as regular chat apps even if you never code. Unlike frontier labs (OpenAI, Anthropic, Google, xAI), they do not bundle a full built-in search stack—so adding a free search provider upgrades their research at **no extra cost** on ordinary queries.
 - **Already paying $20–$200/month?** Higher tiers buy more intelligence and usage, not a different search index. Keeping your current plan and plugging in a free dedicated search provider adds wider coverage and structured data at **no extra cost** on ordinary queries; only delegated multi-step runs and commercial partner datasets cost real money.
-
-Want proof on an affordable open-weight setup? In our [controlled OpenCode worked example below](#see-the-approach-in-practice), pairing one open-weight model (`DeepSeek-V4.1-Flash`) with free-tier Parallel + Exa MCP ran for **$0.020** in model cost with zero fetch errors across official PDFs, JS government portals, and podcast transcripts.
 
 [Compare provider free tiers, low-cost apps, and when paying is worth it →](https://goolamabbas.github.io/separate-intelligence-and-search/guide/costs/)
 
