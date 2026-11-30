@@ -1,6 +1,7 @@
 {
   "date": "2026-11-30",
   "test": "Local shopping shortlist: in-stock roasted decaf whole coffee beans from Singapore specialty coffee roasters' own online stores",
+  "appAndModel": "Factory Droid connected via hosted MCP to Parallel, Exa, and Keenable",
   "mode": "Pure general web search and page reading (zero specialized verticals, zero paid APIs)",
   "providersUsed": [
     "Parallel (free keyless web_search + web_fetch)",
@@ -10,47 +11,40 @@
   "baseline": {
     "system": "ChatGPT built-in web search & page reading only (fresh chat, no MCP connectors)",
     "verifiedRoasters150to250g": 6,
+    "verifiedRoastersIncludingBacha100g": 7,
+    "verifiedCoffeesIncludingBacha100g": 17,
     "uniqueAdditionalBrands100g": [
       "Bacha Coffee (11 CO2 decaf 100g sachets, S$23–S$26)"
     ],
-    "failedToVerifySelectors": [
-      "Cowpresso Coffee Roasters (weight and grind selectors unreadable)",
+    "declinedAsUnverified": [
+      "Cowpresso Coffee Roasters (weight and grind menus unreadable)",
       "Sarnies Coffee Singapore (could not verify 250g price vs 1kg S$67.20)",
-      "PPP Coffee (omitted due to mixed stock/backorder notice)"
+      "PPP Coffee (declined over mixed stock/backorder notice)"
+    ],
+    "missedCompletely": [
+      "Coffee N' U SG",
+      "Dutch Colony Coffee Co.",
+      "Flip Coffee Roasters",
+      "Foreword Coffee",
+      "Kings Cart Coffee",
+      "Parchmen & Co"
     ],
     "verifiedSwissWaterLocalRoasters": 0,
     "staleCacheNote": "Headlined Cafe Specialists at S$12.90/250g; live storefront check on 30 Nov 2026 showed S$14.00/250g (Parallel's 17 Nov cached fetch also showed S$12.90)."
   },
   "multiProvider": {
     "verifiedRoasters150to250g": 15,
-    "verifiedSkus150to250g": 16,
+    "verifiedCoffees150to250g": 16,
     "multiplierVsBaseline150to250g": "2.5x",
     "verifiedSwissWaterLocalRoasters": 1,
-    "uniqueContributionByProvider": {
-      "Parallel": [
-        "Cowpresso Coffee Roasters (2 SKUs)",
-        "Zero Coffee",
-        "Dutch Colony Coffee Co.",
-        "Common Man Coffee Roasters",
-        "Kings Cart Coffee",
-        "Cafe Specialists SG",
-        "Foreword Coffee (via Tamp lead)",
-        "Coffee N' U SG",
-        "Allpress Espresso Singapore"
-      ],
-      "Exa": [
-        "Huggs Coffee",
-        "Flip Coffee Roasters",
-        "Parchmen & Co",
-        "Tiong Hoe Specialty Coffee",
-        "PPP Coffee"
-      ],
-      "Keenable": [
-        "Sarnies Coffee Singapore"
-      ]
+    "providerAppearanceCounts": {
+      "Exa": 14,
+      "Parallel": 11,
+      "Keenable": 3
     },
+    "providerNotes": "Counts reflect how many of the 15 verified roasters appeared in each provider's search or fetch results across the combined run (not separate single-provider runs). Keenable returned Sarnies' direct storefront URL rather than an aggregator.",
     "caveats": [
-      "ChatGPT uniquely surfaced Bacha Coffee's 11 CO2-decaf 100g sachets, which our three general-web queries did not pull directly.",
+      "The prompt stated '150g–250g preferred' rather than strictly excluding 100g bags. Counting Bacha Coffee's 11 CO2-decaf 100g sachets, ChatGPT verified 7 roasters (17 coffees) vs. 15 roasters (16 coffees) in our standard 150g–250g table.",
       "Shopify Dawn-theme storefronts include hidden 'Sold out' template strings in raw HTML/Markdown; live JSON-LD and Shopify variant availability checks on 30 Nov 2026 confirmed all 15 roasters below were in stock."
     ]
   },
