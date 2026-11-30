@@ -64,15 +64,11 @@ The full guide compares five providers neutrally (Exa, Parallel, Keenable, Octen
 **Worried about hitting your free chat limit faster?** Leave connectors **off** for everyday emails, replies, and brainstorming, and toggle them **on** only when you need live research. Getting the right source in one turn often uses fewer messages than four follow-up prompts.
 
 <details class="plain-details">
-<summary>Using another MCP-capable app (OpenCode, Command Code, Cursor, etc.) or a terminal? <span>+</span></summary>
+<summary>Using another AI app (OpenCode, Command Code, Cursor, Grok Bot, etc.) or a CLI? <span>+</span></summary>
 <div class="prose">
 
-- **Any MCP-capable app (GUI, no terminal needed):** Paste `https://mcp.parallel.ai/mcp` (no account needed) or `https://mcp.exa.ai/mcp` (free search/fetch, or `?login` for your free account’s US$10 monthly credit) into your app’s MCP settings—for example, **Command Code** (**Settings → MCP**; [desktop app](https://commandcode.ai/docs/desktop)), **OpenCode** (pick a free model and run `/mcps`; [desktop app](https://opencode.ai/desktop)), **Cursor** (1-click marketplace), or any other MCP client.
-- **Terminal / CLI 1-liners** (or add the same URL to your client’s MCP config):
-  - Claude Code: `claude mcp add --transport http parallel https://mcp.parallel.ai/mcp`
-  - Command Code CLI: `cmd mcp add --transport http --scope user parallel https://mcp.parallel.ai/mcp`
-  - OpenCode CLI: `opencode mcp add parallel --global --url https://mcp.parallel.ai/mcp` (OpenCode also supports Exa and Parallel via `/connect` or API keys — see [OpenCode web search](https://opencode.ai/docs/websearch/))
-- **Sign-in note:** The bare URLs above connect without signing in. If your app asks to authenticate or you want an account’s free monthly allowance, use `?login` or run `/mcp` (Command Code) / `/mcps` (OpenCode).
+- **Paste one connector URL into your app’s tool/MCP settings:** `https://mcp.parallel.ai/mcp` (no account needed) or `https://mcp.exa.ai/mcp` (free search/fetch, or add `?login` for a free account’s US$10/month credit).
+- **Need app-by-app steps or terminal commands?** See the [full connection guide](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/) for OpenCode, Command Code, Cursor, Claude Code, Codex, Grok Bot, and CLI one-liners.
 
 </div>
 </details>
@@ -92,6 +88,8 @@ Prefer primary sources (real customer discussions, official product or policy pa
 ```
 
 **Now test the contrast:** start a fresh chat with your connector turned **OFF**, paste the same prompt **without that first line**, and compare the links and depth side by side. On the first chat, open the tool activity above the answer to confirm your provider ran (not generic “Searched the web”).
+
+**Match the test to the provider:** **Parallel** shows its biggest edge on official documents, PDFs, policy pages, and maintained primary directories; **Exa** shows its biggest edge on company/people lists and podcast or interview transcripts.
 
 <details class="plain-details">
 <summary>No topic handy? Paste a ready-made test (company list or policy check) <span>+</span></summary>
@@ -161,11 +159,15 @@ Want proof on an affordable open-weight setup? In our [controlled OpenCode worke
 
 ## See the approach in practice
 
-We ran the same three-part Singapore and India clean-energy and EV brief (2026 LTA EEAI/VES rules, India PM Surya Ghar rooftop solar rules, 3 primary practitioner podcast quotes, and a 10-startup market map) four times on one open-weight model (`DeepSeek-V4.1-Flash-1017-Fast`) in OpenCode `v2.4.2`: bare model vs. OpenCode native `websearch` pinned to **Parallel** vs. native `websearch` pinned to **Exa** vs. Parallel + Exa MCP with `multi-provider-research` `v0.12.2`. The MCP + `v0.12.2` run finished in **9 turns** and **18 search/fetch calls** for **$0.020** in model cost (40–44% fewer turns and 40–50% fewer calls than both native arms; search about $0.067 at list rates, **$0 on free tiers**), had **0 fetch errors** across 7 live URLs including the official MNRE PDF and JS-rendered `pmsuryaghar.gov.in` (vs. 4/10 and 5/12 local `webfetch` failures or empty shells), pulled **3/3 verbatim quotes from 3 distinct podcasts**, and returned **10/10 startups with 1-year headcount growth** (vs. 0/10 on native Parallel and 7/10 on native Exa).
+We gave one open-weight model (`DeepSeek-V4.1-Flash` in OpenCode) the same three-part clean-energy and EV brief four ways: bare model, OpenCode’s built-in Parallel search, OpenCode’s built-in Exa search, and connected Parallel + Exa with the optional routing skill.
+
+- **Fewer turns, lower cost:** Finished in **9 turns** and **18 calls** for **$0.020** in model cost (40–44% fewer turns than built-in search; **$0** for search on free tiers, about $0.067 at list rates).
+- **Clean official PDFs and portals:** **0 fetch errors** across 7 live URLs, including an official government PDF and a JavaScript-rendered solar portal where built-in fetching failed or returned empty pages.
+- **Richer primary evidence:** Pulled **3/3 verbatim podcast quotes** and **10/10 startups with 1-year headcount growth** (compared with 0/10 on built-in Parallel and 7/10 on built-in Exa).
 
 **[Read the controlled A/B/C/D worked example →](https://goolamabbas.github.io/separate-intelligence-and-search/guide/clean-energy-case-study/)**
 
-You do not need two providers to start: connect one free provider first and add a second only when a distinct job calls for it. Full memos, configs, and parsed JSONL logs are published in the repository for inspection.
+You do not need two providers to start: connect one free provider first and add a second only when a distinct job calls for it. Full memos, configs, and raw logs are published in the repository for inspection.
 
 ## Go deeper
 

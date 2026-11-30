@@ -10,7 +10,7 @@ Flagship AI assistants already ship with capable built-in web search for quick l
 
 Start with one provider that fits your app and question, verify that it actually ran, and inspect the links it returns. You do not need the optional routing skill to use any provider.
 
-**Guide refreshed:** 29 November 2026. Check each provider's linked documentation for live schemas and current rates.
+**Guide refreshed:** 30 November 2026. Check each provider's linked documentation for live schemas and current rates.
 
 ## How the guide is organized
 
@@ -83,6 +83,7 @@ Real runs help show what connected research looks like in practice, including wh
 
 - **[28 November 2026 market-map test](../README.md#idea):** Side-by-side comparison of ChatGPT built-in search (GPT-6.2 Astra) vs. one free-tier Exa company search call on UK AI compliance and accounting startups.
 - **[Controlled A/B/C/D test: OpenCode + open-weight model + v0.12.2](https://goolamabbas.github.io/separate-intelligence-and-search/guide/clean-energy-case-study/):** Same `DeepSeek-V4.1-Flash-1017-Fast` model across bare, OpenCode native Parallel `websearch`, OpenCode native Exa `websearch`, and Parallel + Exa MCP with `multi-provider-research` `v0.12.2` on a Singapore + India clean-energy and EV brief (9 turns, $0.020 model cost, 0 PDF/JS fetch errors, 10/10 YoY startup growth, and exact tool logs).
+- **[Understanding Glamsterdam (published multi-provider guide)](https://goolamabbas.github.io/understanding-glamsterdam/) ([method breakdown](https://goolamabbas.github.io/understanding-glamsterdam/method.html)):** A full technical protocol guide built in one AI app with one model using **3 of 6 connected providers** (Octen, Parallel, and authenticated X) in **12 retrieval calls**—showing the smallest-sufficient-subset principle in practice and catching stale official roadmap copy, expanded EIP scope, and secondary-news discrepancies.
 
 ## Continue reading
 
