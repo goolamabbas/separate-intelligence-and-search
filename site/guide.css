@@ -217,3 +217,20 @@ img[src$="source-processing-and-answer-generation.svg"]{aspect-ratio:1200 / 866}
     display: none;
   }
 }
+
+/* Readability scale: lift guide article, table, navigation, and metadata sizes. */
+.brand{font-size:15px}
+.header nav{font-size:14px}
+.sidebar,.guide-nav>a,.mobile-navigation nav:not(.toc)>a{font-size:13.5px}
+.toc>a{font-size:13px}
+.nav-label,.eyebrow,.prompt-bar>span{font-size:11px}
+.breadcrumb,.page-meta,.opening>p:last-child,.article-footer,.sidebar-bottom,.copy-status{font-size:13px}
+article{font-size:16.5px;line-height:1.82}
+table{font-size:14.5px;line-height:1.68}
+.prompt-block pre{font-size:14px;line-height:1.8}
+.prompt-bar button{font-size:12px}
+.choose-your-path>p,.continue-reading p a{font-size:15.5px}
+.choose-your-path li a{font-size:14.5px}
+.choose-your-path>p:last-child{font-size:13.5px}
+@media(max-width:1000px){.toc>a{font-size:12.5px}}
+@media(max-width:760px){.brand{font-size:13.5px}.header nav{font-size:13px}.mobile-navigation summary,.mobile-navigation .toc>a{font-size:14px}article{font-size:16px;line-height:1.8}table{font-size:13.5px}.prompt-block pre{font-size:13px}}

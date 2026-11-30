@@ -70,3 +70,23 @@
 @media(max-width:960px){.provider-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){.compare-grid,.example-grid{grid-template-columns:1fr}.terms-grid{grid-template-columns:repeat(2,1fr)}.masthead nav a:first-child{display:block}}
 @media(max-width:480px){.compare-card,.example-card{padding:20px}.provider-strip{margin-top:32px;padding-top:24px}.provider-grid{grid-template-columns:1fr}.masthead{flex-wrap:wrap}.masthead nav{flex-wrap:wrap}.prompt-details{margin-left:0}}
+
+/* Readability scale: comfortable body and card sizes across desktop and mobile. */
+.hero-bottom p{font-size:18px;line-height:1.65}
+.button{font-size:15px;padding:16px 24px}
+.cta-note{font-size:13px;font-weight:600;color:var(--green);letter-spacing:.15px;margin:-4px 0 2px;text-align:center}
+.text-link{font-size:15px}
+.brand{font-size:15px}
+nav{font-size:14.5px}
+.eyebrow,.compare-label,.choice-label,.why-num,.term-number,.next-grid span{font-size:11.5px}
+.prose,.compare-card ul,.example-card p,.choice p{font-size:16px;line-height:1.72}
+.compare-note,.terms-note,.provider-strip-head p,.provider-strip-head a,.next-grid p,.plain-details summary,.prompt-details>summary,.example-card a,.examples-foot a,.worked-example .prose p:last-child,.section-heading>p{font-size:15px}
+.provider-card strong,.term h3,footer strong{font-size:16px}
+.provider-card p,.term p,.step-title p,.step-end,.map-caption p,.map-caption a,.dated-note,.copy-status,.example-copy-status,footer{font-size:14px;line-height:1.65}
+.provider-card span,.tags span{font-size:12px}
+.prompt pre,.prose pre{font-size:14px;line-height:1.8}
+.prompt-toolbar{font-size:11px}
+.prompt-toolbar button,.copy-example{font-size:12px}
+.compare-card code,.step-end code,.connect-step .step-body code{font-size:13.5px}
+@media(max-width:800px){.brand{font-size:14px}nav{font-size:14px}.choice p{font-size:15px}.cta-note{text-align:left}}
+@media(max-width:480px){.brand{font-size:13.5px;max-width:none}.masthead nav{font-size:13px}.eyebrow{font-size:10.5px}.hero-bottom p{font-size:16px}.prose,.compare-card ul,.example-card p,.choice p{font-size:15.5px}.term p,.provider-card p,.step-title p,.step-end,.map-caption p,.dated-note{font-size:14px}.prompt pre,.prose pre{font-size:13px}}
