@@ -58,10 +58,12 @@ The full guide compares five web search providers (Exa, Parallel, Keenable, Octe
 
 ### 1. Connect Exa (or Parallel) in your app
 
-- **ChatGPT (Web, Desktop, or Mobile — including Free plans):** Open [Exa in OpenAI’s directory](https://chatgpt.com/plugins/exa?open_in_app) and click Install (free account, no card), or install the [Parallel app](https://openai.com/business/plugins/parallel-search/) with no account needed (directory plugins work on Free plans too, subject to plan limits).
-- **Claude (Web, Desktop, Cowork, or Mobile — including Free plans):** In a new chat, click **+** → **Add connector**, then connect **Exa** (asks you to sign in to a free account) or the [Parallel Search connector](https://claude.com/marketplace/connectors/parallel-search) (search and page reading with no Parallel account). Claude Free includes directory connectors plus one custom connector.
+**Pick your app—two clicks, nothing to download, no credit card:**
 
-**Worried about hitting your free chat limit faster?** Leave connectors **off** for everyday emails, replies, and brainstorming, and toggle them **on** only when you need live research. Getting the right source in one turn often uses fewer messages than four follow-up prompts.
+- **ChatGPT (Web, Desktop, Mobile — including Free):** Install the [Parallel app](https://openai.com/business/plugins/parallel-search/) (no account) or [Exa plugin](https://chatgpt.com/plugins/exa?open_in_app) (free account, no card).
+- **Claude (Web, Desktop, Cowork, Mobile — including Free):** In a new chat, click **+** → **Add connector**, then connect [Parallel Search](https://claude.com/marketplace/connectors/parallel-search) (no account) or **Exa** (free account).
+
+**Free chat-limit tip:** Leave connectors **off** for everyday emails or brainstorming and toggle them **on** only when you need live research. Getting the right source in one turn often uses fewer messages than four follow-up prompts.
 
 <details class="plain-details">
 <summary>Using another AI app (OpenCode, Command Code, Cursor, Grok Bot, etc.) or a CLI? <span>+</span></summary>
