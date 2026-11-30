@@ -54,7 +54,7 @@ Browse all 24 short prompts in the [prompt cookbook](https://goolamabbas.github.
 
 ## Start with a question and one provider
 
-The full guide compares five providers neutrally (Exa, Parallel, Keenable, Octen, and Perplexity). To try the idea with no credit card, start with **Parallel** (works without creating an account) or **Exa** (a free account gives you US$10 of free search credit each month, nothing to pay).
+The full guide compares five web search providers (Exa, Parallel, Keenable, Octen, and Perplexity) plus authenticated X neutrally. To try the idea with no credit card, start with **Parallel** (works without creating an account) or **Exa** (a free account gives you US$10 of free search credit each month, nothing to pay).
 
 ### 1. Connect Exa (or Parallel) in your app
 

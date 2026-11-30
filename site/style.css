@@ -59,7 +59,7 @@
 .provider-strip-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .provider-strip-head p{margin:4px 0 0;font-size:13px;color:var(--muted)}
 .provider-strip-head a{font-size:12px;font-weight:600;color:var(--green);white-space:nowrap}
-.provider-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.provider-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 28px}
 .provider-card{border-top:1px solid #cbd3cb;padding-top:14px;display:flex;flex-direction:column}
 .provider-card strong{display:block;font-size:15px;color:var(--ink);margin-bottom:6px}
 .provider-card strong a{text-decoration:none;color:var(--ink)}
