@@ -6,6 +6,8 @@ This guide covers five dedicated search providers—[Exa](https://exa.ai/), [Par
 
 Search is a fast-moving race, and these services overlap significantly. Rather than declaring permanent winners, this page explains **what each provider distinctly brings to the table**, how its free or paid access works, and when to reach for it.
 
+**Scope (MCP-first, CLI-augmented):** This guide leads with what each provider exposes over **hosted MCP** so the same setup works across everyday chat apps without a terminal. In AI apps that can invoke both MCP and shell commands in a single run (such as Claude Code, Droid, OpenCode, or Command Code), you can pair MCP with a provider's CLI—like [`parallel-cli`](https://docs.parallel.ai/integrations/cli) (which adds FindAll and bulk enrichment), Perplexity's [`pplx`](https://docs.perplexity.ai/docs/cli/overview) CLI, or [`xurl`](https://github.com/xdevplatform/xurl) for X—when a capability lives in the CLI or API rather than MCP.
+
 **Note on live changes:** Providers update their MCP tools, search modes, and pricing frequently. Use this page for durable strengths and trade-offs, and follow the linked official docs for live schemas and current rates. See [Connecting providers](connecting-providers.md#choose-an-access-route) for setup and [Costs and access](https://goolamabbas.github.io/separate-intelligence-and-search/guide/costs/#provider-allowances-and-access) for free tiers.
 
 [Choosing research tools for your AI assistant](README.md)
@@ -124,7 +126,7 @@ If you need strict "assistant-only synthesis" (disabling default provider cards,
 - **Context & Time Machine (`snapshot_as_of`):** `perplexity_context` reads known URLs as clean Markdown or focused highlights, with `max_age_seconds: 0` for a live read or `snapshot_as_of` to retrieve an archived copy as of a past cutoff date. On JavaScript-rendered single-page apps, check that `status: ok` returned real body text rather than a short title or navigation shell (and fall back to Parallel or Keenable Fetch if needed).
 - **Built-in synthesis tiers when you want them:** `perplexity_ask` (quick cited answer), `perplexity_reason` (structured comparison/trade-offs), and `perplexity_research` (deep literature-style investigation) run Perplexity's own Agent API presets rather than your assistant's model. Inspect cited sources before relying on generated prose.
 
-**Official docs:** [Perplexity MCP Server](https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server) · [Perplexity Pricing](https://docs.perplexity.ai/docs/getting-started/pricing) · [Fast Search](https://docs.perplexity.ai/docs/search/fast-search) · [Context Quickstart](https://docs.perplexity.ai/docs/context/quickstart)
+**Official docs:** [Perplexity MCP Server](https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server) · [Perplexity Pricing](https://docs.perplexity.ai/docs/getting-started/pricing) · [Fast Search](https://docs.perplexity.ai/docs/search/fast-search) · [Context Quickstart](https://docs.perplexity.ai/docs/context/quickstart) · [Perplexity CLI (`pplx`)](https://docs.perplexity.ai/docs/cli/overview)
 
 ## Optional: authenticated X-native evidence
 
