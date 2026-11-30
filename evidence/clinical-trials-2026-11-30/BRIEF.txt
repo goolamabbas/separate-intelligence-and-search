@@ -1,0 +1,6 @@
+Using only built-in web search and page reading (no external connectors), query ClinicalTrials.gov for Phase 3 interventional clinical trials for Type 2 diabetes that are currently RECRUITING in India.
+
+Give:
+1. The exact total count of matching recruiting studies on ClinicalTrials.gov right now (state explicitly if you cannot verify the exact count).
+2. A table of the matching studies with exact NCT ID, brief title, lead sponsor, start date, and direct clinicaltrials.gov/study/NCT... URL.
+3. Do not guess counts or NCT IDs.

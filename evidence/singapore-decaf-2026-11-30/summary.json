@@ -1,0 +1,241 @@
+{
+  "date": "2026-11-30",
+  "test": "Local shopping shortlist: in-stock roasted decaf whole coffee beans from Singapore specialty coffee roasters' own online stores",
+  "mode": "Pure general web search and page reading (zero specialized verticals, zero paid APIs)",
+  "providersUsed": [
+    "Parallel (free keyless web_search + web_fetch)",
+    "Exa (free tier web_search_exa + web_fetch_exa)",
+    "Keenable (free tier search_web_pages)"
+  ],
+  "baseline": {
+    "system": "ChatGPT built-in web search & page reading only (fresh chat, no MCP connectors)",
+    "verifiedRoasters150to250g": 6,
+    "uniqueAdditionalBrands100g": [
+      "Bacha Coffee (11 CO2 decaf 100g sachets, S$23–S$26)"
+    ],
+    "failedToVerifySelectors": [
+      "Cowpresso Coffee Roasters (weight and grind selectors unreadable)",
+      "Sarnies Coffee Singapore (could not verify 250g price vs 1kg S$67.20)",
+      "PPP Coffee (omitted due to mixed stock/backorder notice)"
+    ],
+    "verifiedSwissWaterLocalRoasters": 0,
+    "staleCacheNote": "Headlined Cafe Specialists at S$12.90/250g; live storefront check on 30 Nov 2026 showed S$14.00/250g (Parallel's 17 Nov cached fetch also showed S$12.90)."
+  },
+  "multiProvider": {
+    "verifiedRoasters150to250g": 15,
+    "verifiedSkus150to250g": 16,
+    "multiplierVsBaseline150to250g": "2.5x",
+    "verifiedSwissWaterLocalRoasters": 1,
+    "uniqueContributionByProvider": {
+      "Parallel": [
+        "Cowpresso Coffee Roasters (2 SKUs)",
+        "Zero Coffee",
+        "Dutch Colony Coffee Co.",
+        "Common Man Coffee Roasters",
+        "Kings Cart Coffee",
+        "Cafe Specialists SG",
+        "Foreword Coffee (via Tamp lead)",
+        "Coffee N' U SG",
+        "Allpress Espresso Singapore"
+      ],
+      "Exa": [
+        "Huggs Coffee",
+        "Flip Coffee Roasters",
+        "Parchmen & Co",
+        "Tiong Hoe Specialty Coffee",
+        "PPP Coffee"
+      ],
+      "Keenable": [
+        "Sarnies Coffee Singapore"
+      ]
+    },
+    "caveats": [
+      "ChatGPT uniquely surfaced Bacha Coffee's 11 CO2-decaf 100g sachets, which our three general-web queries did not pull directly.",
+      "Shopify Dawn-theme storefronts include hidden 'Sold out' template strings in raw HTML/Markdown; live JSON-LD and Shopify variant availability checks on 30 Nov 2026 confirmed all 15 roasters below were in stock."
+    ]
+  },
+  "verifiedInStockRoasters": [
+    {
+      "roaster": "Parchmen & Co",
+      "coffee": "Colombia Popayan Reserve Sugarcane Decaf",
+      "url": "https://www.parchmen.co/products/decaf-colombia-excelso",
+      "decafMethod": "Washed + Sugarcane Decaf",
+      "smallestBag": "150g (250g also available)",
+      "priceSgd": 12.0,
+      "price250gSgd": 19.0,
+      "inChatGPT": false,
+      "discoveredBy": "Exa",
+      "liveVerified20261130": true
+    },
+    {
+      "roaster": "Cafe Specialists SG",
+      "coffee": "Premium Decaffeinated Colombian Coffee Beans",
+      "url": "https://cafespecialists.com/products/cafe-specialists-decaffeinated-decaf-coffee-beans",
+      "decafMethod": "Not stated",
+      "smallestBag": "250g",
+      "priceSgd": 14.0,
+      "cachedPriceNote": "S$12.90 in cached fetches; S$14.00 live on 30 Nov 2026",
+      "inChatGPT": true,
+      "discoveredBy": "Parallel, Exa, Keenable",
+      "liveVerified20261130": true
+    },
+    {
+      "roaster": "Zero Coffee",
+      "coffee": "Colombia Decaf",
+      "url": "https://zerocoffee.sg/products/decaf",
+      "decafMethod": "Ethyl Acetate (EA)",
+      "smallestBag": "200g",
+      "priceSgd": 15.0,
+      "inChatGPT": true,
+      "discoveredBy": "Parallel",
+      "liveVerified20261130": true
+    },
+    {
+      "roaster": "Foreword Coffee",
+      "coffee": "Colombia Tolima Decaf",
+      "url": "https://forewordcoffee.com/products/colombia-tolima-decaf",
+      "decafMethod": "Fully Washed, Sugarcane (EA) Decaf",
+      "smallestBag": "200g",
+      "priceSgd": 16.35,
+      "inChatGPT": false,
+      "discoveredBy": "Parallel + Exa",
+      "liveVerified20261130": true
+    },
+    {
+      "roaster": "Cowpresso Coffee Roasters",
+      "coffee": "Organic DECAF Colombia Maragogipe",
+      "url": "https://cowpressocoffee.sg/products/decaf-colombia-maragogipe",
+      "decafMethod": "Swiss Water",
+      "smallestBag": "250g",
+      "priceSgd": 18.0,
+      "inChatGPT": false,
+      "chatGPTNote": "Mentioned as unverified near-match (selectors unreadable)",
+      "discoveredBy": "Parallel",
+      "liveVerified20261130": true
+    },
+    {
+      "roaster": "Cowpresso Coffee Roasters",
+      "coffee": "Colombian Mt. DECAF",
+      "url": "https://cowpressocoffee.sg/products/decaf-colombia-popayan-sugarcane-best-singapore",
+      "decafMethod": "Sugarcane / Ethyl Acetate (EA)",
+      "smallestBag": "250g",
+      "priceSgd": 18.0,
+      "inChatGPT": false,
+      "chatGPTNote": "Mentioned as unverified near-match (selectors unreadable)",
+      "discoveredBy": "Parallel, Exa",
+      "liveVerified20261130": true
+    },
+    {
+      "roaster": "Huggs Coffee",
+      "coffee": "Decaf",
+      "url": "https://huggscoffee.com/products/huggs-decaf",
+      "decafMethod": "Sugarcane Decaf",
+      "smallestBag": "250g",
+      "priceSgd": 18.0,
+      "inChatGPT": true,
+      "discoveredBy": "Exa",
+      "liveVerified20261130": true
+    },
+    {
+      "roaster": "Kings Cart Coffee",
+      "coffee": "Colombia Popayan Decaf",
+      "url": "https://www.kingscartcoffee.com/products/decaf",
+      "decafMethod": "Sugarcane E.A. process",
+      "smallestBag": "250g",
+      "priceSgd": 20.0,
+      "inChatGPT": false,
+      "discoveredBy": "Parallel, Exa, Keenable",
+      "liveVerified20261130": true
+    },
+    {
+      "roaster": "Allpress Espresso Singapore",
+      "coffee": "House Decaf",
+      "url": "https://sg.allpress.com/products/house-decaf",
+      "decafMethod": "Mountain Water Process",
+      "smallestBag": "250g",
+      "priceSgd": 21.0,
+      "inChatGPT": true,
+      "discoveredBy": "Parallel, Exa",
+      "liveVerified20261130": true
+    },
+    {
+      "roaster": "Sarnies Coffee Singapore",
+      "coffee": "Decaf Colombia Coffee Bean",
+      "url": "https://sgcoffee.sarnies.com/products/colombia-decaf",
+      "decafMethod": "Sugarcane / Ethyl Acetate (EA)",
+      "smallestBag": "250g",
+      "priceSgd": 21.0,
+      "inChatGPT": false,
+      "chatGPTNote": "Mentioned as unverified near-match (could not read 250g price)",
+      "discoveredBy": "Keenable, Exa",
+      "liveVerified20261130": true
+    },
+    {
+      "roaster": "Tiong Hoe Specialty Coffee",
+      "coffee": "Colombia Popayan Decaf",
+      "url": "https://tionghoe.com/products/colombia-popayan-decaf",
+      "decafMethod": "EA Sugarcane Decaf",
+      "smallestBag": "250g",
+      "priceSgd": 21.8,
+      "inChatGPT": true,
+      "discoveredBy": "Exa, Parallel",
+      "liveVerified20261130": true
+    },
+    {
+      "roaster": "Common Man Coffee Roasters",
+      "coffee": "Atunkaa Decaf, Colombia",
+      "url": "https://commonmancoffeeroasters.com/products/atunkaa-decaf-colombia",
+      "decafMethod": "Sugarcane / Ethyl Acetate (EA)",
+      "smallestBag": "250g",
+      "priceSgd": 22.0,
+      "inChatGPT": true,
+      "discoveredBy": "Parallel, Exa",
+      "liveVerified20261130": true
+    },
+    {
+      "roaster": "Dutch Colony Coffee Co.",
+      "coffee": "Midnight Run (Ethiopia)",
+      "url": "https://www.dutchcolony.sg/products/midnight-run-3",
+      "decafMethod": "Sugarcane / Ethyl Acetate (EA)",
+      "smallestBag": "200g",
+      "priceSgd": 22.0,
+      "inChatGPT": false,
+      "discoveredBy": "Parallel, Exa",
+      "liveVerified20261130": true
+    },
+    {
+      "roaster": "Coffee N' U SG",
+      "coffee": "Colombia Decaf Coffee Beans",
+      "url": "https://coffeenusg.com/products/colombia-decaf-coffee-beans",
+      "decafMethod": "EA Sugarcane decaffeinated",
+      "smallestBag": "200g",
+      "priceSgd": 24.0,
+      "inChatGPT": false,
+      "discoveredBy": "Parallel, Exa",
+      "liveVerified20261130": true
+    },
+    {
+      "roaster": "PPP Coffee",
+      "coffee": "40 Winks Decaf",
+      "url": "https://pppcoffee.com/products/40-winks-decaf",
+      "decafMethod": "Sugarcane Decaffeination process",
+      "smallestBag": "250g",
+      "priceSgd": 24.5,
+      "inChatGPT": false,
+      "chatGPTNote": "Omitted as near-match due to mixed 5-in-stock / backorder notice",
+      "discoveredBy": "Exa, Parallel",
+      "liveVerified20261130": true
+    },
+    {
+      "roaster": "Flip Coffee Roasters",
+      "coffee": "Drink a lot, Sleep a lot (Decaf)",
+      "url": "https://flipcoffeeroasters.com/products/drink-a-lot-sleep-a-lot-decaf",
+      "decafMethod": "Washed Sugarcane (EA) Decaf",
+      "smallestBag": "200g",
+      "priceSgd": 27.0,
+      "inChatGPT": false,
+      "discoveredBy": "Exa",
+      "liveVerified20261130": true
+    }
+  ]
+}

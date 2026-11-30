@@ -1,0 +1,13 @@
+I live in Singapore and want to buy roasted decaf whole coffee beans directly from local specialty coffee roasters' own online stores (no marketplaces like Shopee, Lazada, Amazon, FairPrice, or iHerb; no green/unroasted beans; no half-caf blends; no overseas-only brands without a Singapore roastery/store).
+
+Using only your built-in web search and page reading, build as complete a shortlist as you can of currently in-stock roasted decaf whole beans sold directly on Singapore roasters' own websites.
+
+For each roaster, give a markdown table with:
+1. Roaster name
+2. Exact coffee name
+3. Direct product page URL on the roaster's own domain (not a blog or aggregator)
+4. Decaffeination method (e.g., Swiss Water, Sugarcane / EA, CO2, Mountain Water — quote from the product page, or say Not stated)
+5. Smallest whole-bean bag size (150g–250g preferred) and exact current SGD price
+6. Stock status verified from the product page (In stock / Sold out)
+
+Only include roasters whose own product page you actually opened and verified. Do not guess prices or URLs.
