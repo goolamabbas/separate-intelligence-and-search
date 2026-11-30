@@ -47,6 +47,6 @@
     "studyLevelMatched": "17 / 17 (100%)",
     "activeIndiaSiteMatched": "5 / 5 (100%)",
     "directRegistryLinks": true,
-    "note": "Requires Parallel's direct hosted MCP URL (https://mcp.parallel.ai/mcp), which works on Claude Free and MCP apps (ChatGPT web requires a paid plan for custom MCP); the 1-click directory connector (search.parallel.ai/mcp) exposes web_search and web_fetch only."
+    "note": "Requires Parallel's direct hosted MCP URL (https://mcp.parallel.ai/mcp), which works on Claude Free and MCP apps (ChatGPT web requires a paid plan for custom MCP); the 1-click Parallel Search directory connector currently exposes web_search and web_fetch only."
   }
 }
