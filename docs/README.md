@@ -4,7 +4,7 @@
 
 [← Start with the introduction](../README.md)
 
-Choose the best intelligence you can afford (from a free chat plan or a $1–$10 workspace to a $20–$200 frontier subscription) and never let that choice restrict the web coverage or datasets you can reach. Dedicated search providers plug into any of them for $0 to pennies, and you only pay for deeper search or commercial datasets if and when you need them.
+Choose the best intelligence you can afford (from a free chat plan or a $1–$10/month workspace to a $20–$200/month frontier subscription) and never let that choice restrict the web coverage or datasets you can reach. Dedicated search providers plug into any of them for $0 to pennies, and you only pay for deeper search or commercial datasets if and when you need them.
 
 Flagship AI assistants already ship with capable built-in web search for quick lookups. Dedicated research providers become valuable when you need wider market coverage, structured company or registry records, stricter date and domain controls, or better search inside any MCP-capable app or lower-cost workspace.
 
