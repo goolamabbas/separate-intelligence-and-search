@@ -110,10 +110,10 @@ Use [my connected search provider] to find 10 businesses in [region or market] t
 
 ### Check local places and current hours
 
-Generic web search repeats stale “Top 10” blog roundups. Dedicated local search—such as [Octen Place Search](choosing-providers.md#octen) (with recent review excerpts) or [Parallel Places](choosing-providers.md#parallel)—pulls live hours, ratings, and recent customer feedback that catches details like weekend laptop rules or closures.
+Generic web search repeats stale “Top 10” blog roundups that ignore day-of-week closures, kitchen hours, and real travel time. Dedicated local search—such as [Octen Place Search](choosing-providers.md#octen) (with recent review excerpts) or [Parallel Places](choosing-providers.md#parallel)—pulls live hours, ratings, and recent customer feedback so recommendations actually fit your schedule and route.
 
 ```text
-Use [Octen Place Search / Parallel Places / my connected search provider] to find 5 [type of venue, e.g. quiet specialty coffee shops for laptop work] in [neighborhood and city, e.g. Indiranagar, Bengaluru] open on [day and time, e.g. Sunday morning]. Include live hours, rating, recent customer review excerpts, and the official venue link, and flag any practical caveats mentioned by recent visitors (such as weekend laptop bans, weak Wi-Fi, or wait times).
+Use [Octen Place Search / Parallel Places / my connected search provider] to find 5 [type of venue, e.g. historic English pubs along Heathrow transit corridors, or quiet specialty coffee shops for laptop work in Indiranagar] that are actually open during [exact day and time window, e.g. Monday 11:00–13:30 before a 16:50 flight from Heathrow Terminal 3, or Sunday morning]. Verify live day-of-week bar/kitchen hours, transit time to my next stop, rating, recent customer review excerpts, and the official venue link—and explicitly exclude places that open too late, are closed that day, or have recent slow-service or policy caveats.
 ```
 
 ### Find official visual references or logos
