@@ -26,7 +26,7 @@ Already signed in to your assistant? Pick a route below to try your first free s
 2. Search for **Exa**, **Parallel**, or **Keenable Web Search** and click **Connect**.
 3. Start a new chat and toggle the connector on if needed.
 
-In Claude's directory, **Exa** asks you to sign in to a free account, while **Parallel Search** (`search.parallel.ai/mcp`) lets you search and read pages with no Parallel account. If you later want Parallel's image search or structured-data tools, choose **Add custom connector** and paste `https://mcp.parallel.ai/mcp` (the same custom-connector route works for Perplexity or any other remote MCP server in the table below). *Free-plan note:* Claude Free includes directory connectors plus one custom remote MCP connector, subject to Free message limits.
+In Claude's directory, **Exa** asks you to sign in to a free account, while the 1-click **Parallel Search** connector lets you search and read pages with no Parallel account. If you later want Parallel's free public registries, image search, or decisions tools, choose **Add custom connector** and paste `https://mcp.parallel.ai/mcp` (the same custom-connector route works for Perplexity or any other remote MCP server in the table below). *Free-plan note:* Claude Free includes directory connectors plus one custom remote MCP connector, subject to Free message limits.
 
 ### Cursor & VS Code
 
