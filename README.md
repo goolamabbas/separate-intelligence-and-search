@@ -2,18 +2,18 @@
 
 AI labs compete primarily on intelligence, so their built-in web search is tuned to be fast and good enough for quick questions—not deep coverage or structured data. Connect a dedicated search provider to whatever AI you can afford (from free plans to $200/month subscriptions) for wider coverage, primary sources, and structured datasets, with several offering free access to their search indexes. Setup takes a couple of minutes, even if you never write a line of code.
 
-Built-in search in flagship tools like ChatGPT or Claude already handles quick lookups well (on 28 November 2026, ChatGPT’s GPT-6.2 Astra passed three everyday checks: timestamped podcast quotes, five recent UK startups, and a quiet Notion PDF-export deprecation). Where it falls short is structured discovery—because an AI subscription subsidizes both intelligence and search, while a dedicated search provider’s entire business depends on deeper indexes and cleaner retrieval.
+Built-in search in flagship tools like ChatGPT or Claude already handles quick lookups well—in our late-November checks, ChatGPT passed Wayback lookups on a single help page, clean public PDF extraction, and quick news questions. Where a single bundled search falls short is **breadth across independent primary sites** and **structured discovery**—because an AI subscription subsidizes both intelligence and search, while dedicated search providers compete purely on coverage and clean page parsing.
 
-To see that gap in practice, we asked for a real market map: **15 UK startups founded in 2023 or later with fewer than 50 employees building AI tools for compliance, anti-fraud (KYC/AML), or accounting, including founding year, employee count, and 1-year headcount growth.**
+To see that gap on a completely everyday question—no specialized databases or vertical APIs, just pure general web search—we asked for a local shopping shortlist: **currently in-stock roasted decaf whole coffee beans sold directly on Singapore specialty coffee roasters’ own online stores (150g–250g bags, no marketplaces), quoting each roaster’s decaffeination method, exact bag size, and SGD price directly from its product page.**
 
-| What we compared (28 November 2026) | ChatGPT built-in search (GPT-6.2 Astra) | Exa company search (1 call, free tier) |
+| What we compared (30 November 2026) | ChatGPT built-in search & fetch only | Parallel + Exa + Keenable (free general web search) |
 | --- | --- | --- |
-| **Qualifying UK startups found** | 15 startups (5 drawn from Y Combinator profiles) | **20 startups** (founded 2023–2025, 2–17 employees) in one call |
-| **Overlap between the two lists** | Only **1 company overlapped** ([Diligent](https://godiligent.ai/)) | **19 startups** built-in search never surfaced |
-| **1-year headcount growth** | **`not found` on 12 of 15** (2 undated Growjo estimates; 1 FY2024–FY2025 filing) | Tracked **1-year growth on 10 of 20** (plus monthly growth on 3 newer startups) |
-| **On the overlapping company ([Diligent](https://godiligent.ai/))** | 10 employees (YC profile); 1-year growth: `not found` | **17 employees**, **`+157.1% YoY`**, 5-country split, **$3.06M** across 3 dated rounds |
+| **Verified in-stock local roasters (150g–250g)** | **6 roasters** (`Cafe Specialists`, `Zero Coffee`, `Huggs`, `Allpress SG`, `Tiong Hoe`, `Common Man`) | **15 roasters / 16 SKUs (`2.5×` shortlist)** — all 6 ChatGPT verified **plus 9 more** |
+| **Cheaper / Swiss Water local picks** | Headlined `Cafe Specialists` (cached `S$12.90`, live `S$14.00`, process `Not stated`); **0 Swiss Water** roasters verified | Found **[Parchmen & Co](https://www.parchmen.co/products/decaf-colombia-excelso)** (`S$12.00`/150g, Sugarcane), **[Foreword Coffee](https://forewordcoffee.com/products/colombia-tolima-decaf)** (`S$16.35`/200g), and **[Cowpresso](https://cowpressocoffee.sg/products/decaf-colombia-maragogipe)** (`S$18.00`/250g, Swiss Water) |
+| **Product selectors ChatGPT could not parse** | Explicitly dropped **Cowpresso** (*“weight and grind selectors unreadable”*) & **Sarnies** (could not read 250g price); omitted **PPP Coffee** | Verified all three cleanly (`Cowpresso` ×2 at `S$18.00`, `Sarnies` at `S$21.00`, `PPP Coffee` at `S$24.50`) plus **Dutch Colony**, **Kings Cart**, **Coffee N' U**, and **Flip** |
+| **Where each provider added value** | Uniquely surfaced **Bacha Coffee**’s 11 CO₂-decaf 100g sachets (`S$23–S$26`) | Each free provider surfaced real roasters the others missed (`Parallel`: Cowpresso, Dutch Colony, Foreword, Coffee N' U, Kings Cart, Zero, Allpress; `Exa`: Huggs, Parchmen, Tiong Hoe, PPP, Flip; `Keenable`: Sarnies) |
 
-Exa's headcount and growth figures are tracked profile estimates rather than audited payroll filings, so you still check key facts before acting on them. What changed is coverage and structure: a single free call more than doubled the real market map and returned structured company records that general web snippets did not have.
+To keep the comparison honest: ChatGPT’s built-in search uniquely surfaced **Bacha Coffee**’s 100g CO₂-decaf sachets, and cached storefront reads on *both* sides lagged one live price update (`Cafe Specialists` moved from `S$12.90` to `S$14.00` live on 30 November). What changed was real-world breadth and clean product-page parsing—pure general web search across free providers more than doubled the verified local shortlist (`6 → 15`). [Inspect the raw prompt, ChatGPT transcript, and live verification log →](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/singapore-decaf-2026-11-30)
 
 **[Connect a free search provider](#start-with-a-question-and-one-provider)** · **[Read the full guide](docs/README.md)**
 
@@ -45,9 +45,9 @@ You can keep the assistant whose writing and reasoning you already like and add 
 
 Once a search provider is connected, you can use it for everyday work and personal projects, not just coding. Each starter below names the route it needs and links straight to a copy-paste prompt in the cookbook:
 
-- **What a page said before it changed (Keenable — free, no card, directory or MCP):** Check what a pricing, refund, or help page actually showed on a past date when a company quietly edits fees or rules. [Time-machine prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#check-what-the-web-or-a-page-said-before-a-past-date).
-- **Buyers, competitors & startups (Exa — $10/month free credits, no card, directory or MCP):** Map startups with headcount and growth, find verified domain experts and speakers, or research how competing brands position their products. [Market-map prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#build-a-startup-market-map) · [Buyer & positioning prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#research-what-buyers-want-and-how-competitors-position-a-product) · [Find experts & speakers](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#find-domain-experts-or-speakers).
-- **Official PDFs & live registries (Parallel or Keenable — free; custom MCP URL for registries):** Quote verbatim figures from dense bank or government PDFs, or query live public registries like ClinicalTrials.gov and PubMed directly for free (using Parallel’s custom MCP URL `https://mcp.parallel.ai/mcp`). [PDF & policy check](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#read-one-long-page-or-pdf-cleanly) · [Live registry lookup](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#look-up-a-structured-registry-record).
+- **What the web said before a date (Keenable — free, no card, directory or MCP):** Search across the live web index *as it stood on a past date* (`query_time`) when you need historical coverage across many sites—not just a single Wayback-archived URL. [Time-machine prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#check-what-the-web-or-a-page-said-before-a-past-date).
+- **Buyers, competitors & startups (Exa — $10/month free credits, no card, directory or MCP):** Map startups with headcount and growth—in our 28 Nov UK compliance/accounting startup check, one free Exa call expanded ChatGPT’s shortlist from **15 → 34 (`2.3×`)** with tracked growth on **13/20** vs. `not found` on 12/15—or find domain experts and positioning. [Market-map prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#build-a-startup-market-map) · [Buyer & positioning prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#research-what-buyers-want-and-how-competitors-position-a-product) · [Find experts & speakers](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#find-domain-experts-or-speakers).
+- **Live public registries & official PDFs (Parallel or Keenable — free; custom MCP URL for registries):** Query live registries like ClinicalTrials.gov and PubMed directly for free (`https://mcp.parallel.ai/mcp`)—in our 30 Nov India Phase 3 diabetes trial check, Parallel returned **17/17 exact live studies** where ChatGPT built-in admitted it could not verify the count and returned 3 mirror links ([raw log](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/clinical-trials-2026-11-30))—or give local open-weight workspaces clean PDF extraction. [Live registry lookup](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#look-up-a-structured-registry-record) · [PDF & policy check](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#read-one-long-page-or-pdf-cleanly).
 - **Local places & day-of-week hours (Octen — $5 free signup, reviews; Parallel Places — custom MCP, hours):** Check day-of-week opening hours, ratings, and recent visitor caveats instead of stale “Top 10” blogs—then confirm critical hours on the venue’s official page. [Local places & hours prompt](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/#check-local-places-and-current-hours).
 
 Browse all 26 short prompts in the [prompt cookbook](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/) (including reverse image lookup, personal X bookmarks, API pricing/credit checks, and public-company filings), or [connect a provider](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/).
@@ -94,29 +94,29 @@ Prefer primary sources (real customer discussions, official product or policy pa
 **Match the test to the provider:** **Keenable** shines on past-date page checks and long-document passages; **Parallel** shines on official PDFs, policy pages, and free public registries (via custom MCP URL `https://mcp.parallel.ai/mcp`); **Exa** shines on company/people lists and interview transcripts.
 
 <details class="plain-details">
-<summary>No topic handy? Paste a ready-made test (company list or policy check) <span>+</span></summary>
+<summary>No topic handy? Paste a scorable ready-made test (local shortlist or live registry) <span>+</span></summary>
 <div class="prose">
 
-**Option A — Company list (plays to Exa’s company index):**
+**Option A — Everyday local shortlist (works with Parallel, Exa, or Keenable):**
 
 ```text
 Use my connected external search provider (not built-in web search). If none is connected, stop and tell me.
 
-Build a market map of 10 UK startups founded in 2023 or later with fewer than 50 employees building AI tools for compliance, anti-fraud (KYC/AML), or accounting teams. For each company, give the website, founding year, employee count, 1-year headcount growth if available, and a 1-sentence summary of what the product does.
+Find currently in-stock roasted decaf whole coffee beans sold directly on local specialty coffee roasters' own online stores in [MY CITY — e.g., Singapore] (no marketplaces or blog listicles). Give a table with roaster name, exact coffee name, direct product URL, decaffeination method quoted from the page, smallest 150g–250g whole-bean bag price, and stock status. Only include product pages you actually opened and verified.
 ```
 
-**Option B — Primary-source policy check (plays to Parallel or Keenable):**
+**Option B — Live public registry check (plays to Parallel’s custom MCP URL `https://mcp.parallel.ai/mcp`):**
 
 ```text
 Use my connected external search provider (not built-in web search). If none is connected, stop and tell me.
 
-Check the current RBI rules for recurring e-mandates on cards and UPI in India. Give the official rbi.org.in direction name, reference number, date, the general per-transaction rupee cap without extra authentication (AFA), any higher category limits, and direct source links.
+Query ClinicalTrials.gov for Phase 3 interventional clinical trials for Type 2 diabetes that are currently RECRUITING in India. Give the exact total count of matching recruiting studies right now (or state explicitly if you cannot verify the exact count), plus a table with exact NCT ID, brief title, lead sponsor, start date, and direct clinicaltrials.gov/study/NCT... link. Do not guess counts or NCT IDs.
 ```
 
 </div>
 </details>
 
-Once you see how it compares on your own work, browse the [24 copyable prompts](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/) or the [provider reference](https://goolamabbas.github.io/separate-intelligence-and-search/guide/choosing-providers/). When you use external search regularly and want your assistant to choose better parameters automatically, you can add the [free optional skill below](#what-the-optional-skill-adds).
+Once you see how it compares on your own work, browse the [26 copyable prompts](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/) or the [provider reference](https://goolamabbas.github.io/separate-intelligence-and-search/guide/choosing-providers/). When you use external search regularly and want your assistant to choose better parameters automatically, you can add the [free optional skill below](#what-the-optional-skill-adds).
 
 ## What the optional skill adds
 

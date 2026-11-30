@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-30",
+  "test": "Live public registry lookup: Phase 3 interventional Type 2 diabetes trials currently RECRUITING in India on ClinicalTrials.gov",
+  "groundTruthSource": "Direct query to ClinicalTrials.gov v2 API (https://clinicaltrials.gov/api/v2/studies?query.cond=Type+2+Diabetes&query.locn=India&filter.overallStatus=RECRUITING&filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BPhase%5DPHASE3&countTotal=true)",
+  "groundTruth": {
+    "studyLevelTotalCount": 17,
+    "activeIndiaSiteCount": 5,
+    "studyLevelNctIds": [
+      "NCT07613307",
+      "NCT07064473",
+      "NCT07282613",
+      "NCT07667803",
+      "NCT07662109",
+      "NCT07784270",
+      "NCT07797335",
+      "NCT07664553",
+      "NCT07784725",
+      "NCT07668336",
+      "NCT07321886",
+      "NCT07351058",
+      "NCT07282600",
+      "NCT07662135",
+      "NCT07754461",
+      "NCT07931547",
+      "NCT07392190"
+    ],
+    "activeIndiaSiteNctIds": [
+      "NCT07613307",
+      "NCT07064473",
+      "NCT07667803",
+      "NCT07321886",
+      "NCT07351058"
+    ]
+  },
+  "chatgptBuiltin": {
+    "verifiedExactCount": false,
+    "admittedLimitation": "Explicitly stated built-in fetch could not retrieve the registry's filtered results or totalCount; handed the user a raw JSON API URL to open manually.",
+    "partialMatchesReturned": 3,
+    "sourcesUsed": "Third-party mirror/scraper sites (trials.publicdato.com, findtrial.co)"
+  },
+  "parallelFreeVertical": {
+    "endpoint": "https://mcp.parallel.ai/mcp",
+    "tool": "clinical_trials.search_trials",
+    "costUsd": 0.0,
+    "accountRequired": false,
+    "studyLevelMatched": "17 / 17 (100%)",
+    "directRegistryLinks": true,
+    "note": "Requires Parallel's direct hosted MCP URL (https://mcp.parallel.ai/mcp); the 1-click directory connector (search.parallel.ai/mcp) exposes web_search and web_fetch only."
+  }
+}
