@@ -146,7 +146,7 @@ Use Exa Agent with [Similarweb / Fiber / Financial Datasets / Baselayer / Partic
 
 ### Look up a structured registry record
 
-Uses [Parallel's vertical tools](choosing-providers.md#parallel) (`find_verticals` -> `search_vertical`) to query live public registries directly—including **ClinicalTrials.gov**, **PubMed**, and **bioRxiv** at **$0 per call**—instead of relying on second-hand blog posts.
+Uses [Parallel's vertical tools](choosing-providers.md#parallel) (`find_verticals` -> `search_vertical`) to query live public registries directly—including **ClinicalTrials.gov**, **PubMed**, and **bioRxiv** for **free**—instead of relying on second-hand blog posts.
 
 ```text
 Use Parallel's vertical dataset tools to search [registry and criteria, e.g. active Phase 3 Type 2 diabetes clinical trials currently recruiting in India on ClinicalTrials.gov]. Check the matching tool and its price first, then return up to 5 official records with registry ID, status, sponsor, key dates, and direct registry link. If vertical tools are unavailable on this connection, tell me and fall back to the official registry website.
