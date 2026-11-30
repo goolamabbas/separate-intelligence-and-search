@@ -1,6 +1,6 @@
 # Choose Your AI. Choose How It Searches.
 
-AI labs compete primarily on intelligence, so their built-in web search is tuned to be fast and good enough for quick questions—not deep coverage or structured data. Connect a dedicated search provider to whatever AI you can afford ($0 free plans to $200 subscriptions) for wider coverage, primary sources, and structured datasets, often for $0 on free tiers. Setup takes a couple of minutes, even if you never write a line of code.
+AI labs compete primarily on intelligence, so their built-in web search is tuned to be fast and good enough for quick questions—not deep coverage or structured data. Connect a dedicated search provider to whatever AI you can afford ($0 free plans to $200 subscriptions) for wider coverage, primary sources, and structured datasets, with several offering free access to their search indexes. Setup takes a couple of minutes, even if you never write a line of code.
 
 Built-in search in flagship tools like ChatGPT or Claude already handles quick lookups well (on 28 November 2026, ChatGPT’s GPT-6.2 Astra passed three everyday checks: timestamped podcast quotes, five recent UK startups, and a quiet Notion PDF-export deprecation). Where it falls short is structured discovery—because an AI subscription subsidizes both intelligence and search, while a dedicated search provider’s entire business depends on deeper indexes and cleaner retrieval.
 
