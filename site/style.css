@@ -102,8 +102,11 @@ nav{font-size:14.5px}
 .tab-btn[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
 .tab-btn[aria-selected="true"] span{background:rgba(255,255,255,.18);color:#fff}
 .case-lead p{margin-bottom:0}
-.case-try{margin:14px 0 0;font-size:15px;font-weight:600}
+.case-try{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 0;font-size:15px;font-weight:600}
 .case-try a{color:var(--green);text-decoration:underline}
+.case-try span{color:var(--muted);font-weight:400}
+.case-try a.case-evidence{color:var(--muted);font-weight:500}
+.case-try a.case-evidence:hover{color:var(--green)}
 .tab-panel[hidden]{display:none}
 .prompt-tabs .tab-bar-dark{margin:0 0 14px 47px}
 .tab-bar-dark .tab-btn{background:#213b44;border-color:#53656c;color:#e1eae2;padding:8px 15px;font-size:13.5px}
