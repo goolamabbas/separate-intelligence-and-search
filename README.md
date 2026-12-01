@@ -1,10 +1,10 @@
 # Choose Your AI. Choose How It Searches.
 
-AI labs compete primarily on intelligence, so their built-in web search is tuned to be fast and good enough for quick questions—not deep coverage or structured data. Connect a dedicated search provider to whatever AI you can afford (from free plans to $200/month subscriptions) for wider coverage, primary sources, and structured datasets, with several offering free access to their search indexes. Setup takes a couple of minutes, even if you never write a line of code.
+Built-in AI search looks thorough while quietly missing half the market. Keep the AI you already use (from free plans to $200/month subscriptions) and add a free search connector in 30 seconds for fuller lists and live facts.
 
-Built-in search in flagship tools like ChatGPT or Claude already handles quick lookups well—in our late-November checks, ChatGPT passed Wayback lookups on a single help page, clean public PDF extraction, and quick news questions. Where a single bundled search falls short is **breadth across independent primary sites** and **structured discovery**—because an AI subscription subsidizes both intelligence and search, while dedicated search providers compete purely on coverage and clean page parsing.
+Built-in search passes quick lookups, so it feels “good enough.” The catch is what it silently leaves out—missed prospects in a sales list, skipped local shops, or scraper links instead of live records.
 
-To see that gap on a completely everyday question—using plain general web search with no special databases—we asked for a local shopping shortlist: **currently in-stock roasted decaf whole coffee beans sold directly on Singapore specialty coffee roasters’ own online stores (150g–250g bags preferred, no marketplaces), quoting each roaster’s decaffeination method, exact bag size, and SGD price directly from its product page.**
+We asked for **currently in-stock roasted decaf whole beans sold directly on Singapore roasters’ own stores (150g–250g preferred, no marketplaces)**, with decaf method and SGD price.
 
 | What we compared (30 November 2026) | ChatGPT built-in search & fetch only | Parallel + Exa + Keenable (free general web search) |
 | --- | --- | --- |
@@ -56,26 +56,25 @@ Browse all 26 short prompts in the [prompt cookbook](https://goolamabbas.github.
 
 The full guide compares five web search providers (Exa, Parallel, Keenable, Octen, and Perplexity) plus authenticated X neutrally. To try the idea with no credit card, start with **Parallel** (works without an account), **Exa** ($10/month free credits, no card), or **Keenable** (100,000 free requests/month, no card).
 
-### 1. Connect Parallel, Exa, or Keenable in your app
+### 1. Connect one free search tool (30 seconds)
 
-**Not sure which to pick? Start with Parallel** (general web search, no account needed) **or Exa** (company and ICP lists, $10/month free credits, no card). Two clicks, nothing to download:
+**No URL to paste, no credit card, nothing to download:**
 
-- **ChatGPT (Web, Desktop, Mobile — including Free):** Install the [Parallel app](https://openai.com/business/plugins/parallel-search/) (no account), [Exa plugin](https://chatgpt.com/plugins/exa?open_in_app) (free account, no card), or **Keenable** in OpenAI’s directory.
-- **Claude (Web, Desktop, Cowork, Mobile — including Free):** In a new chat, click **+** → **Add connector**, then connect [Parallel Search](https://claude.com/marketplace/connectors/parallel-search) (no account; Search & Fetch), **Exa** (free account), or **Keenable Web Search**. *(For Parallel’s free ClinicalTrials/PubMed registries, add `https://mcp.parallel.ai/mcp` as a custom connector instead—works on Claude Free and MCP apps; ChatGPT web requires a paid plan for custom MCP.)*
+- **ChatGPT (Web, Desktop, Mobile — including Free):** Click **Install** on [Exa](https://chatgpt.com/plugins/exa?open_in_app) *(best for sales & company lists — free account, no card)* or [Parallel](https://openai.com/business/plugins/parallel-search/) *(general web search — no account)*, then start a new chat. Done.
+- **Claude (Web, Desktop, Cowork, Mobile — including Free):** Start a new chat → click **+** → **Add connector** → turn on [Parallel Search](https://claude.com/marketplace/connectors/parallel-search) *(no account)* or **Exa** *(free account, no card)*. Done.
 
-**Two quick notes:** Turn connectors **off** for everyday emails or brainstorming so you don’t burn free chat limits. On **Keenable**’s free tier, stick to public topics (it uses free-tier searches to improve retrieval).
+**One tip:** Turn connectors off for everyday emails or brainstorming so you don’t use up free chat limits.
 
 <details class="plain-details">
-<summary>Using another AI app (OpenCode, Command Code, Cursor, Grok Bot, etc.) or a CLI? <span>+</span></summary>
+<summary>Need Keenable, free live registries, or another AI app (OpenCode, Command Code, Cursor, CLI)? <span>+</span></summary>
 <div class="prose">
 
-- **Paste one connector URL into your app’s tool/MCP settings:** `https://mcp.parallel.ai/mcp` (no account; includes free registries), `https://mcp.exa.ai/mcp` (free search/fetch, or add `?login` for a free account’s US$10/month credit), or `https://api.keenable.ai/mcp` (free keyless / 100k/month with account).
-- **Need app-by-app steps or terminal commands?** See the [full connection guide](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/) for OpenCode, Command Code, Cursor, Claude Code, Codex, Grok Bot, and CLI one-liners.
+- **Keenable (100k free requests/month, no card):** Install **Keenable** in ChatGPT’s directory or **Keenable Web Search** in Claude’s connectors. On the free tier, stick to public topics (it uses free-tier searches to improve retrieval).
+- **Parallel’s free live registries (ClinicalTrials.gov, PubMed):** Add `https://mcp.parallel.ai/mcp` as a custom connector (works on Claude Free and MCP apps; ChatGPT web requires a paid plan for custom MCP).
+- **Other AI apps & CLIs (OpenCode, Command Code, Cursor, Grok Bot, Codex, Claude Code):** Paste `https://mcp.parallel.ai/mcp`, `https://mcp.exa.ai/mcp`, or `https://api.keenable.ai/mcp` into your app’s MCP settings, or see the [full connection guide](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/).
 
 </div>
 </details>
-
-Using a different assistant, or want to compare all five providers first? See the [connection guide](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/) and [provider reference](https://goolamabbas.github.io/separate-intelligence-and-search/guide/choosing-providers/).
 
 ### 2. Pick a ready-made test and run it twice (connector ON vs. OFF)
 
