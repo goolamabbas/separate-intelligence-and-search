@@ -1,6 +1,6 @@
 # Choose Your AI. Choose How It Searches.
 
-Better search amplifies whatever AI you can afford. Connect a free search tool in 30 seconds to give free and $1–$10/month open-weight tools frontier-grade web search—and catch what paid built-in search quietly misses.
+Better search amplifies whatever AI you can afford. Connect a free search tool in 30 seconds to give free and $1–$10/month open-weight tools frontier-grade web search—and catch what ChatGPT, Claude, or Grok built-in search quietly misses.
 
 Built-in search passes quick lookups, so it feels “good enough.” The catch is what it silently leaves out—missed prospects in a sales list, skipped local shops, or scraper links instead of live records.
 
