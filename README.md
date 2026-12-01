@@ -58,7 +58,7 @@ The full guide compares five web search providers (Exa, Parallel, Keenable, Octe
 
 ### 1. Connect Parallel, Exa, or Keenable in your app
 
-**Not sure which to pick? Start with Parallel (no account needed).** Two clicks, nothing to download, no credit card:
+**Not sure which to pick? Start with Parallel** (general web search, no account needed) **or Exa** (company and ICP lists, $10/month free credits, no card). Two clicks, nothing to download:
 
 - **ChatGPT (Web, Desktop, Mobile — including Free):** Install the [Parallel app](https://openai.com/business/plugins/parallel-search/) (no account), [Exa plugin](https://chatgpt.com/plugins/exa?open_in_app) (free account, no card), or **Keenable** in OpenAI’s directory.
 - **Claude (Web, Desktop, Cowork, Mobile — including Free):** In a new chat, click **+** → **Add connector**, then connect [Parallel Search](https://claude.com/marketplace/connectors/parallel-search) (no account; Search & Fetch), **Exa** (free account), or **Keenable Web Search**. *(For Parallel’s free ClinicalTrials/PubMed registries, add `https://mcp.parallel.ai/mcp` as a custom connector instead—works on Claude Free and MCP apps; ChatGPT web requires a paid plan for custom MCP.)*
@@ -77,9 +77,35 @@ The full guide compares five web search providers (Exa, Parallel, Keenable, Octe
 
 Using a different assistant, or want to compare all five providers first? See the [connection guide](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/) and [provider reference](https://goolamabbas.github.io/separate-intelligence-and-search/guide/choosing-providers/).
 
-### 2. Run your own topic twice (connector ON vs. OFF)
+### 2. Pick a ready-made test and run it twice (connector ON vs. OFF)
 
-Start a fresh chat with your new connector enabled, swap in any real question from your own work or life, and paste this prompt:
+No need to invent a topic from scratch—pick one of the ready-to-paste tests below (or use your own question), run it in a fresh chat with your connector **ON**, then run it again with the connector **OFF** (deleting the first line) and compare the links and coverage side by side.
+
+**Test 1 — Everyday local shopping (works with Parallel, Exa, or Keenable):**
+
+```text
+Use my connected external search provider (not built-in web search). If none is connected, stop and tell me.
+
+Find currently in-stock roasted decaf whole coffee beans sold directly on local specialty coffee roasters' own online stores in Singapore (no marketplaces or blog listicles; swap in your own city if you prefer). Give a table with roaster name, exact coffee name, direct product URL, decaffeination method quoted from the page, smallest 150g–250g whole-bean bag price, and stock status. Only include product pages you actually opened and verified.
+```
+
+**Test 2 — Sales & ICP company list (best with Exa’s free company index):**
+
+```text
+Use my connected external search provider (not built-in web search). If none is connected, stop and tell me.
+
+Build a market map of 15 UK startups founded in 2023 or later with fewer than 50 employees building AI tools for compliance, anti-fraud (KYC/AML), or accounting teams (swap in your own target region or ICP if you prefer). For each company, give the website, founding year, employee count, 1-year headcount growth if available, and a 1-sentence summary of what the product does.
+```
+
+**Test 3 — Live public registry check (Parallel custom MCP `https://mcp.parallel.ai/mcp` — Claude Free & MCP apps; paid ChatGPT plans):**
+
+```text
+Use my connected external search provider (not built-in web search). If none is connected, stop and tell me.
+
+Query ClinicalTrials.gov for Phase 3 interventional clinical trials for Type 2 diabetes that are currently RECRUITING in India. Give the exact total count of matching recruiting studies right now (or state explicitly if you cannot verify the exact count), plus a table with exact NCT ID, brief title, lead sponsor, start date, and direct clinicaltrials.gov/study/NCT... link. Do not guess counts or NCT IDs.
+```
+
+**Test 4 — Your own topic (any connected provider):**
 
 ```text
 Use my connected external search provider (not built-in web search). If none is connected, stop and tell me.
@@ -89,32 +115,8 @@ Research: [MY TOPIC — e.g., kids' STEM toys: what parents complain about most,
 Prefer primary sources (real customer discussions, official product or policy pages, or firsthand interviews) over generic blog listicles. Include direct links, keep verified facts separate from estimates, and tell me if anything could not be verified.
 ```
 
-**Now test the contrast:** start a fresh chat with your connector turned **OFF**, paste the same prompt **without that first line**, and compare the links and depth side by side. On the first chat, open the tool activity above the answer to confirm your provider ran (not generic “Searched the web”).
-
-**Match the test to the provider:** **Keenable** shines on past-date page checks and long-document passages; **Parallel** shines on official PDFs, policy pages, and free public registries (via custom MCP URL `https://mcp.parallel.ai/mcp`); **Exa** shines on company/people lists and interview transcripts.
-
-<details class="plain-details">
-<summary>No topic handy? Paste a scorable ready-made test (local shortlist or live registry) <span>+</span></summary>
-<div class="prose">
-
-**Option A — Everyday local shortlist (works with Parallel, Exa, or Keenable):**
-
-```text
-Use my connected external search provider (not built-in web search). If none is connected, stop and tell me.
-
-Find currently in-stock roasted decaf whole coffee beans sold directly on local specialty coffee roasters' own online stores in [MY CITY — e.g., Singapore] (no marketplaces or blog listicles). Give a table with roaster name, exact coffee name, direct product URL, decaffeination method quoted from the page, smallest 150g–250g whole-bean bag price, and stock status. Only include product pages you actually opened and verified.
-```
-
-**Option B — Live public registry check (Parallel custom MCP `https://mcp.parallel.ai/mcp` — Claude Free & MCP apps; paid ChatGPT plans):**
-
-```text
-Use my connected external search provider (not built-in web search). If none is connected, stop and tell me.
-
-Query ClinicalTrials.gov for Phase 3 interventional clinical trials for Type 2 diabetes that are currently RECRUITING in India. Give the exact total count of matching recruiting studies right now (or state explicitly if you cannot verify the exact count), plus a table with exact NCT ID, brief title, lead sponsor, start date, and direct clinicaltrials.gov/study/NCT... link. Do not guess counts or NCT IDs.
-```
-
-</div>
-</details>
+- **Chat 1 (connector ON):** Open a fresh chat with your connector enabled, paste the prompt, and check the tool activity above the answer to confirm your provider ran (not generic “Searched the web”).
+- **Chat 2 (connector OFF):** Open a fresh chat with the connector turned off, paste the same prompt **without that first line**, and compare what each list found.
 
 Once you see how it compares on your own work, browse the [26 copyable prompts](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/) or the [provider reference](https://goolamabbas.github.io/separate-intelligence-and-search/guide/choosing-providers/). When you use external search regularly and want your assistant to choose better parameters automatically, you can add the [free optional skill below](#what-the-optional-skill-adds).
 

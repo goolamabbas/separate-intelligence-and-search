@@ -79,3 +79,29 @@ document.querySelectorAll('a[href="#quick-install"]').forEach((link) => {
   link.addEventListener('click', openInstallDrawer);
 });
 
+// Accessible tab switching for side-by-side comparisons and ready-to-paste prompts.
+const activateTab = (group, targetId) => {
+  if (!group) return;
+  group.querySelectorAll('[role="tab"]').forEach((btn) => {
+    const active = btn.dataset.tabTarget === targetId;
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  group.querySelectorAll('[role="tabpanel"]').forEach((panel) => {
+    panel.hidden = panel.id !== targetId;
+  });
+};
+
+document.querySelectorAll('[data-tab-group]').forEach((group) => {
+  group.querySelectorAll('[role="tab"]').forEach((btn) => {
+    btn.addEventListener('click', () => activateTab(group, btn.dataset.tabTarget));
+  });
+});
+
+// Clicking "Try this test in 2 minutes" pre-selects the matching prompt tab before scrolling.
+document.querySelectorAll('[data-select-prompt]').forEach((link) => {
+  link.addEventListener('click', () => {
+    const promptGroup = document.querySelector('[data-tab-group="prompts"]');
+    activateTab(promptGroup, link.dataset.selectPrompt);
+  });
+});
+
