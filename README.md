@@ -13,9 +13,9 @@ We asked for **currently in-stock roasted decaf whole beans sold directly on Sin
 | **Store pages ChatGPT dropped or missed** | Declined **3** (`Cowpresso` bag-size menus unreadable, `Sarnies` 250g price unreadable, `PPP Coffee` backorder notice) and completely missed **6** others | Verified all **3** ChatGPT declined (`Cowpresso` ×2, `Sarnies`, `PPP Coffee`) plus all **6** it missed (`Parchmen & Co`, `Foreword`, `Kings Cart`, `Dutch Colony`, `Coffee N' U`, `Flip`) |
 | **Provider coverage in the combined log** | Single bundled search engine | Across our combined run, **Exa** appeared on **14 of 15** roasters, **Parallel** on **11**, and **Keenable** on **3** (including Sarnies’ direct store URL) |
 
-**A quick caveat:** cached reads on *both* sides lagged one live price move (Cafe Specialists rose from S$12.90 to S$14.00 on 30 Nov), and we pooled three free providers here to see full market coverage—[below](#start-with-a-question-and-one-provider), you only need to connect **one** to start. [Inspect the prompt, ChatGPT transcript, and verification summary →](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/singapore-decaf-2026-11-30)
+**Note:** Cached reads on *both* sides missed one live price change (Cafe Specialists rose from S$12.90 to S$14.00 on 30 Nov). We pooled three free providers here for full coverage, though you only need **one** to start below.
 
-**[Connect a free search provider](#start-with-a-question-and-one-provider)** · **[Read the full guide](docs/README.md)**
+**[Connect a free search provider](#start-with-a-question-and-one-provider)** · **[Prompt & verification summary](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/singapore-decaf-2026-11-30)** · **[Read the full guide](docs/README.md)**
 
 ## The pieces, in plain language
 
