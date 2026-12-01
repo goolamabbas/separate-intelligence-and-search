@@ -1,6 +1,6 @@
 # Choose Your AI. Choose How It Searches.
 
-Built-in AI search looks thorough while quietly missing half the market. Keep the AI you already use (from free plans to $200/month subscriptions) and add a free search connector in 30 seconds for fuller lists and live facts.
+Better search amplifies whatever AI you can afford. Connect a free search tool in 30 seconds to give free and $1–$10/month open-weight tools frontier-grade web search—and catch what paid built-in search quietly misses.
 
 Built-in search passes quick lookups, so it feels “good enough.” The catch is what it silently leaves out—missed prospects in a sales list, skipped local shops, or scraper links instead of live records.
 
