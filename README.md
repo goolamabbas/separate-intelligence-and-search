@@ -13,6 +13,8 @@ We asked for **currently in-stock roasted decaf whole beans sold directly on Sin
 | **Store pages ChatGPT dropped or missed** | Declined **3** (`Cowpresso` bag-size menus unreadable, `Sarnies` 250g price unreadable, `PPP Coffee` backorder notice) and completely missed **6** others | Verified all **3** ChatGPT declined (`Cowpresso` ×2, `Sarnies`, `PPP Coffee`) plus all **6** it missed (`Parchmen & Co`, `Foreword`, `Kings Cart`, `Dutch Colony`, `Coffee N' U`, `Flip`) |
 | **Provider coverage in the combined log** | Single bundled search engine | Across our combined run, **Exa** appeared on **14 of 15** roasters, **Parallel** on **11**, and **Keenable** on **3** (including Sarnies’ direct store URL) |
 
+**What built-in search quietly missed:** 60% of the local standard-bag market (9 of 15 roasters) stayed invisible, including the lowest entry bag (S$12/150g) and Singapore’s only verified Swiss Water decaf.
+
 **Note:** Cached reads on *both* sides missed one live price change (Cafe Specialists rose from S$12.90 to S$14.00 on 30 Nov). We pooled three free providers here for full coverage, though you only need **one** to start below.
 
 **[Connect a free search provider](#start-with-a-question-and-one-provider)** · **[Prompt & verification summary](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/singapore-decaf-2026-11-30)** · **[Read the full guide](docs/README.md)**
@@ -58,23 +60,15 @@ The full guide compares five web search providers (Exa, Parallel, Keenable, Octe
 
 ### 1. Connect one free search tool (30 seconds)
 
-**No URL to paste, no credit card, nothing to download:**
+**Nothing downloads to your computer or phone, no credit card, and you can switch it off in one click:**
 
-- **ChatGPT (Web, Desktop, Mobile — including Free):** Click **Install** on [Exa](https://chatgpt.com/plugins/exa?open_in_app) *(best for sales & company lists — free account, no card)* or [Parallel](https://openai.com/business/plugins/parallel-search/) *(general web search — no account)*, then start a new chat. Done.
-- **Claude (Web, Desktop, Cowork, Mobile — including Free):** Start a new chat → click **+** → **Add connector** → turn on [Parallel Search](https://claude.com/marketplace/connectors/parallel-search) *(no account)* or **Exa** *(free account, no card)*. Done.
+- **ChatGPT (Web, Desktop, Mobile — including Free):** Open [Exa](https://chatgpt.com/plugins/exa?open_in_app) *(best for sales & company lists — free account, no card)* or [Parallel](https://openai.com/business/plugins/parallel-search/) *(general web search — no account)* in ChatGPT’s directory and turn it on, then start a new chat. Done. **Keenable** (100k free requests/month, no card; stick to public topics on the free tier) is also in ChatGPT’s directory. For Parallel’s free live registries (ClinicalTrials.gov, PubMed), add `https://mcp.parallel.ai/mcp` as a custom connector (ChatGPT web requires a paid plan for custom MCP URLs).
+- **Claude (Web, Desktop, Cowork, Mobile — including Free):** Start a new chat → click **+** → **Add connector** → switch on [Parallel Search](https://claude.com/marketplace/connectors/parallel-search) *(no account)* or **Exa** *(free account, no card)*. Done. **Keenable Web Search** (100k free requests/month, no card; stick to public topics on the free tier) is also in Claude’s connectors, and `https://mcp.parallel.ai/mcp` adds free live registries on **Claude Free** too.
+- **Other AI apps & CLIs (OpenCode, Command Code, Cursor, Grok Bot, Codex, Claude Code, Droid):** Paste `https://mcp.parallel.ai/mcp` *(general search, PDFs, and free live registries — no account)*, `https://mcp.exa.ai/mcp` *(company & people indexes — $10/month free credits, no card)*, or `https://api.keenable.ai/mcp` *(100k free requests/month, no card; public topics on free tier)* into your app’s MCP settings, or see the [full connection guide](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/).
 
-**One tip:** Turn connectors off for everyday emails or brainstorming so you don’t use up free chat limits.
+**One tip:** Switch connectors off for everyday emails or brainstorming so you do not spend free chat limits.
 
-<details class="plain-details">
-<summary>Need Keenable, free live registries, or another AI app (OpenCode, Command Code, Cursor, CLI)? <span>+</span></summary>
-<div class="prose">
-
-- **Keenable (100k free requests/month, no card):** Install **Keenable** in ChatGPT’s directory or **Keenable Web Search** in Claude’s connectors. On the free tier, stick to public topics (it uses free-tier searches to improve retrieval).
-- **Parallel’s free live registries (ClinicalTrials.gov, PubMed):** Add `https://mcp.parallel.ai/mcp` as a custom connector (works on Claude Free and MCP apps; ChatGPT web requires a paid plan for custom MCP).
-- **Other AI apps & CLIs (OpenCode, Command Code, Cursor, Grok Bot, Codex, Claude Code):** Paste `https://mcp.parallel.ai/mcp`, `https://mcp.exa.ai/mcp`, or `https://api.keenable.ai/mcp` into your app’s MCP settings, or see the [full connection guide](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/).
-
-</div>
-</details>
+**Privacy & how it works:** This page is only a guide—nothing you search passes through it. When you switch a connector on, your AI app sends only the web search query directly to the independent search provider you pick (not your full chat history). Start with public topics on free tiers rather than private personal or client data.
 
 ### 2. Pick a ready-made test and run it twice (connector ON vs. OFF)
 
