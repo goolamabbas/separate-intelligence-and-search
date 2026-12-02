@@ -124,7 +124,7 @@ When you are ready, the free **[multi-provider-research](https://github.com/gool
 - **Coordinates multiple providers cleanly:** Gives each tool a distinct job when you connect more than one, without duplicating searches or blurring sources.
 - **Warns before paid runs and checks evidence:** Flags failed reads or gaps honestly, keeps primary sources separate from provider-written summaries, and warns before launching paid delegated research or partner datasets.
 
-It is an instruction package only (you still connect your own free or paid provider) and works in any app supporting the open Agent Skills standard or single-skill ZIP uploads.
+It is plain-text Markdown instructions only—zero code, zero telemetry, and no server run by the author (your prompts and queries stay strictly between your AI app and the search providers you connect, under their own plans and privacy terms). It works in any app supporting the open Agent Skills standard or single-skill ZIP uploads, and you can read every file in the ZIP before loading it.
 
 **[Explore multi-provider-research on GitHub →](https://github.com/goolamabbas/multi-provider-research)**
 
