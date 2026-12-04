@@ -93,7 +93,7 @@ Every provider below offers a hosted remote MCP server, which is the simplest cr
 | **Exa** | `https://mcp.exa.ai/mcp` (`?login` for OAuth) | Keyless Search/Fetch at free limits (requires direct IPv4). Free account gives **$10/mo credits + $10 bonus (no card)** and unlocks Agent. | [Exa MCP](https://exa.ai/docs/reference/exa-mcp) |
 | **Parallel** | `https://mcp.parallel.ai/mcp` (`?login` for OAuth) | **No key / no account** for Search, Fetch, Decisions, fast Image Search, and Verticals. Sign in for `web_research` ($5/mo credits with card on file). | [Parallel MCP](https://docs.parallel.ai/integrations/mcp/quickstart) |
 | **Keenable** | `https://api.keenable.ai/mcp` (`/mcp-oauth` for browser sign-in; `/mcp-public` for keyless Codex/Antigravity) | Keyless: **1,000 req/hr per IP**. Free account (no card): **100,000 req/mo** plus Monitors tools. | [Keenable MCP](https://docs.keenable.ai/mcp-server) |
-| **Octen** | `https://mcp.octen.ai/mcp` | Requires account sign-in or API key. New accounts start with **$5 free balance**. | [Octen MCP](https://docs.octen.ai/integrations/octen-mcp-server) |
+| **Octen** | `https://mcp.octen.ai/mcp` (or `?toolsets=search` for search/extract only) | Requires account sign-in (also in Claude Directory as `OctenAI` and ChatGPT Plugins) or API key. New accounts start with **$5 free balance**. | [Octen MCP](https://docs.octen.ai/integrations/octen-mcp-server) |
 | **Perplexity** | `https://api.perplexity.ai/mcp` | Requires OAuth sign-in or API key billed to a **funded API organization** (consumer Pro does not cover MCP/API). | [Perplexity MCP](https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server) |
 | **X (optional)** | `https://api.x.com/mcp?read_only=true` or `xurl` | Read-only MCP omits write tools; requires X OAuth scopes and developer account billing. | [X MCP](https://docs.x.com/tools/mcp) · [xurl](https://github.com/xdevplatform/xurl) |
 
@@ -109,8 +109,8 @@ Skip this section if 1-click connectors already cover what you need.
 
 ### Provider CLIs & custom MCP options
 
-- **Provider CLIs:** Agents with terminal access can combine MCP with a provider's CLI (for example, [Parallel CLI](https://docs.parallel.ai/integrations/cli) for `FindAll` list-building or `keenable configure-mcp --all` to wire up multiple editors at once).
-- **Custom tool lists & headers:** Both Exa (`?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa,agent_run`) and Parallel (`?tools=...` plus the `x-parallel-mcp-config` header for session-wide overrides) let power users customize exposed tools and defaults. Keep API keys in environment variables, never in prompts or checked-in repo files.
+- **Provider CLIs:** Agents with terminal access can combine MCP with a provider's CLI (for example, [Parallel CLI](https://docs.parallel.ai/integrations/cli) for `FindAll` list-building, `keenable configure-mcp --all`, or [Octen CLI](https://docs.octen.ai/integrations/octen-cli) (`octen configure-mcp --all` and direct search/extract commands)).
+- **Custom tool lists & headers:** Exa (`?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa,agent_run`), Parallel (`?tools=...` plus `x-parallel-mcp-config`), and Octen (`?toolsets=search` or `?tools=...`) let power users customize exposed tools and defaults. Keep API keys in environment variables, never in prompts or checked-in repo files.
 - <span id="verify-ultra-controls-before-starting"></span>**Budget controls for delegated runs:** Before launching high-effort provider research (such as Exa Agent Ultra or Parallel Deep Research), inspect whether your MCP integration exposes budget or stop controls. A spending cap written in prompt text is not an enforced API limit.
 
 ### Optional `AGENTS.md` / `CLAUDE.md` snippet
