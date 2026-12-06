@@ -19,13 +19,13 @@ Start with the capability your question actually needs:
 | If you need… | Good starting point | Why it fits |
 | --- | --- | --- |
 | Primary engineering write-ups, technical forums/notes, company lists, people/role discovery, research papers, conference/podcast transcripts, or live flight schedules/status | **Exa** | Built-in semantic search plus structured company, people, paper, podcast, and flight indexes; $10/month free credits with no card. |
-| Clean web/PDF excerpts, specialized registries, or structured batch list enrichment | **Parallel** | Keyless MCP and 1-click app installs; strong technical/financial/legal excerpts, PDF/JS page fetch, vertical dataset lookup, and FindAll / Task Group batch tools. |
+| Clean web/PDF excerpts, specialized registries, or structured batch list enrichment | **Parallel** | No-account ("keyless") MCP and 1-click app installs; strong technical/financial/legal excerpts, PDF/JS page fetch, vertical dataset lookup, and FindAll / Task Group batch tools. |
 | High-recall general web search, long-document passages, clean PDF/JS page fetch, or point-in-time index queries | **Keenable** | Dynamic passage selection across long pages, clean PDF and JS-page fetch, `query_time` historical index search, and 100,000 free monthly requests (no card). |
 | Broad multi-angle discovery, harder fact lookups, current news, business cards, local places, UI/slide design references, or image search | **Octen** | Dedicated tools for Broad Search, Premier deeper retrieval, News, Business, Place, Design (screenshots, styles, HTML), Image, and fast URL lookup (Pulse). |
 | A quick cited answer/reasoning pass, or archived URL snapshots (`snapshot_as_of`) | **Perplexity** | Combines raw Search + URL Context reading (including archived snapshots) with optional Ask, Reason, and Research synthesis modes. |
 | Original posts, thread clarifications, trends, or your own saved bookmarks on X | [**Authenticated X**](#optional-authenticated-x-native-evidence) | Web search cannot reliably substitute for authenticated X data or your personal bookmarks. |
 
-**Just want to try the concept in two minutes without a credit card?** Start with **Exa**, **Parallel**, or **Keenable**. All three work through 1-click connectors or keyless MCP endpoints with no payment method required.
+**Just want to try the concept in two minutes without a credit card?** Start with **Exa**, **Parallel**, or **Keenable**. All three work through 1-click connectors or no-account (keyless) MCP endpoints with no payment method required.
 
 ## Retrieval and provider-side synthesis
 
