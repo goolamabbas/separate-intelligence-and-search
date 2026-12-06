@@ -21,12 +21,12 @@ Pick the page that matches where you are:
 | [**Choosing providers**](choosing-providers.md) | Compare what Exa, Parallel, Keenable, Octen, Perplexity, and authenticated X each do well, without vendor hype or rankings. |
 | [**Connecting providers**](connecting-providers.md) | Set up a free provider in ChatGPT, Claude, OpenCode, Command Code, Cursor, Grok Bot, or any other MCP-capable app or agent, plus optional advanced MCP configuration. |
 | [**Research prompts**](research-prompts.md) | Copy practical prompts for everyday research, provider-specific tasks, or stricter audit boundaries. |
-| [**Costs and access**](costs.md) | Compare free recurring tiers, keyless endpoints, low-cost global workspaces, and when paying is worth it. |
+| [**Costs and access**](costs.md) | Compare free recurring tiers, no-account endpoints, low-cost global workspaces, and when paying is worth it. |
 
 ## The simple 3-step workflow
 
 1. **Keep the assistant you already use.** Your application (ChatGPT, Claude, OpenCode, Command Code, Cursor, Claude Code, Codex, or any other MCP-capable app) and model stay the same.
-2. **Connect one provider for the gap you have.** Start with a free or keyless route such as Exa, Parallel, or Keenable. Add another provider only when a distinct capability calls for it.
+2. **Connect one provider for the gap you have.** Start with a free or no-account route such as Exa, Parallel, or Keenable. Add another provider only when a distinct capability calls for it.
 3. **Inspect the evidence, not just the prose.** Open one or two returned links, check dates and qualifications, and confirm the connected provider actually handled the search.
 
 ![Research workflow: choose permitted tools, retrieve evidence, then report contributions and gaps.](assets/research-workflow.svg)
