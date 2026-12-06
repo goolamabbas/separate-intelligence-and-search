@@ -62,7 +62,7 @@ The full guide compares five web search providers (Exa, Parallel, Keenable, Octe
 
 **Nothing downloads to your computer or phone, no credit card, and you can switch it off in one click:**
 
-- **ChatGPT (Web, Desktop, Mobile — including Free):** Open [Exa](https://chatgpt.com/plugins/exa?open_in_app) *(best for sales & company lists — free account, no card)* or [Parallel](https://openai.com/business/plugins/parallel-search/) *(general web search — no account)* in ChatGPT’s directory and turn it on, then start a new chat. Done. **Keenable** (100k free requests/month, no card; stick to public topics on the free tier) is also in ChatGPT’s directory. For Parallel’s free live registries (ClinicalTrials.gov, PubMed), add `https://mcp.parallel.ai/mcp` as a custom connector (ChatGPT web requires a paid plan for custom MCP URLs).
+- **ChatGPT (Web, Desktop, Mobile — including Free):** Open [Exa](https://chatgpt.com/plugins/exa?open_in_app) *(best for sales & company lists — free account, no card)* or [Parallel](https://openai.com/business/plugins/parallel-search/) *(general web search — no account)* in **ChatGPT’s Plugins directory** and turn the plugin on, then start a new chat. Done. **Keenable** (100k free requests/month, no card; stick to public topics on the free tier) is also in ChatGPT’s Plugins directory. For Parallel’s free live registries (ClinicalTrials.gov, PubMed), add `https://mcp.parallel.ai/mcp` as a custom connector (ChatGPT web requires a paid plan for custom MCP URLs).
 - **Claude (Web, Desktop, Cowork, Mobile — including Free):** Start a new chat → click **+** → **Add connector** → switch on [Parallel Search](https://claude.com/marketplace/connectors/parallel-search) *(no account)* or **Exa** *(free account, no card)*. Done. **Keenable Web Search** (100k free requests/month, no card; stick to public topics on the free tier) is also in Claude’s connectors, and `https://mcp.parallel.ai/mcp` adds free live registries on **Claude Free** too.
 - **Other AI apps & CLIs (OpenCode, Command Code, Cursor, Grok Bot, Codex, Claude Code, Droid):** Paste `https://mcp.parallel.ai/mcp` *(general search, PDFs, and free live registries — no account)*, `https://mcp.exa.ai/mcp` *(company & people indexes — $10/month free credits, no card)*, or `https://api.keenable.ai/mcp` *(100k free requests/month, no card; public topics on free tier)* into your app’s MCP settings, or see the [full connection guide](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/).
 
@@ -77,7 +77,7 @@ No need to invent a topic from scratch—pick one of the ready-to-paste tests be
 **Test 1 — Everyday local shopping (works with Parallel, Exa, or Keenable):**
 
 ```text
-Use my connected external search provider (not built-in web search). If none is connected, stop and tell me.
+Use my connected search plugin/provider (e.g., Parallel or Exa, not built-in web search). If none is connected, stop and tell me.
 
 Find currently in-stock roasted decaf whole coffee beans sold directly on local specialty coffee roasters' own online stores in Singapore (no marketplaces or blog listicles; swap in your own city if you prefer). Give a table with roaster name, exact coffee name, direct product URL, decaffeination method quoted from the page, smallest 150g–250g whole-bean bag price, and stock status. Only include product pages you actually opened and verified.
 ```
@@ -85,7 +85,7 @@ Find currently in-stock roasted decaf whole coffee beans sold directly on local 
 **Test 2 — Sales & ICP company list (best with Exa’s free company index):**
 
 ```text
-Use my connected external search provider (not built-in web search). If none is connected, stop and tell me.
+Use my connected search plugin/provider (e.g., Parallel or Exa, not built-in web search). If none is connected, stop and tell me.
 
 Build a market map of 15 UK startups founded in 2023 or later with fewer than 50 employees building AI tools for compliance, anti-fraud (KYC/AML), or accounting teams (swap in your own target region or ICP if you prefer). For each company, give the website, founding year, employee count, 1-year headcount growth if available, and a 1-sentence summary of what the product does.
 ```
@@ -93,7 +93,7 @@ Build a market map of 15 UK startups founded in 2023 or later with fewer than 50
 **Test 3 — Live public registry check (Parallel custom MCP `https://mcp.parallel.ai/mcp` — Claude Free & MCP apps; paid ChatGPT plans):**
 
 ```text
-Use my connected external search provider (not built-in web search). If none is connected, stop and tell me.
+Use my connected search plugin/provider (e.g., Parallel or Exa, not built-in web search). If none is connected, stop and tell me.
 
 Query ClinicalTrials.gov for Phase 3 interventional clinical trials for Type 2 diabetes that are currently RECRUITING in India. Give the exact total count of matching recruiting studies right now (or state explicitly if you cannot verify the exact count), plus a table with exact NCT ID, brief title, lead sponsor, start date, and direct clinicaltrials.gov/study/NCT... link. Do not guess counts or NCT IDs.
 ```
@@ -101,14 +101,14 @@ Query ClinicalTrials.gov for Phase 3 interventional clinical trials for Type 2 d
 **Test 4 — Your own topic (any connected provider):**
 
 ```text
-Use my connected external search provider (not built-in web search). If none is connected, stop and tell me.
+Use my connected search plugin/provider (e.g., Parallel or Exa, not built-in web search). If none is connected, stop and tell me.
 
 Research: [MY TOPIC — e.g., kids' STEM toys: what parents complain about most, what is trending right now, and how the top 5 brands position their products].
 
 Prefer primary sources (real customer discussions, official product or policy pages, or firsthand interviews) over generic blog listicles. Include direct links, keep verified facts separate from estimates, and tell me if anything could not be verified.
 ```
 
-- **Chat 1 (connector ON):** Open a fresh chat with your connector enabled, paste the prompt, and check the tool activity above the answer to confirm your provider ran (not generic “Searched the web”).
+- **Chat 1 (plugin/connector ON):** Open a fresh chat with your plugin or connector enabled and paste the prompt. In ChatGPT, if it still falls back to built-in search, name the plugin directly (e.g., “Use Parallel…” or “Use Exa…”), and check the tool activity above the answer to confirm your provider ran (not generic “Searched the web”).
 - **Chat 2 (connector OFF):** Open a fresh chat with the connector turned off, paste the same prompt **without that first line**, and compare what each list found.
 
 Once you see how it compares on your own work, browse the [26 copyable prompts](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/) or the [provider reference](https://goolamabbas.github.io/separate-intelligence-and-search/guide/choosing-providers/). When you use external search regularly and want your assistant to choose better parameters automatically, you can add the [free optional skill below](#what-the-optional-skill-adds).
