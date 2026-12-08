@@ -110,7 +110,7 @@ Use [my connected search provider] to find 10 businesses in [region or market] t
 
 ### Check local places and current hours
 
-Generic web search repeats stale “Top 10” blog roundups that ignore day-of-week closures and kitchen hours. Dedicated local search—such as [Octen Place Search](choosing-providers.md#octen) ($5 free signup balance; includes recent review excerpts) or [Parallel Places](choosing-providers.md#parallel) (keyless `places.search` on `mcp.parallel.ai/mcp`; returns hours, ratings, and distance without reviews)—gives structured place cards to verify against the venue's official page.
+Generic web search repeats stale “Top 10” blog roundups that ignore day-of-week closures and kitchen hours. Dedicated local search—such as [Octen Place Search](choosing-providers.md#octen) ($5 free signup balance; structured hours, open/closed status, ratings, review counts, and optional web pages) or [Parallel Places](choosing-providers.md#parallel) (no-account `fast`-mode `places.search` on `mcp.parallel.ai/mcp`; returns hours, ratings, and distance)—gives structured place cards to verify against the venue's official page.
 
 ```text
 Use [Octen Place Search / Parallel Places / my connected search provider] to find 5 [type of venue, e.g. historic English pubs near Paddington or Chiswick, or quiet specialty coffee shops in Indiranagar] open during [exact day and time window, e.g. Monday 11:00–13:30 or Sunday morning]. Verify day-of-week bar/kitchen hours on each venue's official site, include rating, address, and recent visitor review caveats where available, and list any nearby venues you excluded for being closed or opening too late.
