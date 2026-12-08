@@ -154,7 +154,7 @@ Use Exa Agent with [Similarweb / Fiber / Financial Datasets / Baselayer / Partic
 
 ### Look up a structured registry record
 
-Uses [Parallel's public registry tools](choosing-providers.md#parallel) (`find_verticals` -> `search_vertical`) to query live public registries directly—including **ClinicalTrials.gov**, **PubMed**, **bioRxiv**, **ChEMBL**, and **CMS Medicare** for **free**—instead of relying on second-hand blog posts. *(Requires Parallel’s direct MCP 2.0 URL `https://mcp.parallel.ai/mcp`, not the legacy Search-only directory connector.)*
+Uses [Parallel's public registry tools](choosing-providers.md#parallel) (`find_verticals` -> `search_vertical`) to query live public registries directly—including **ClinicalTrials.gov**, **PubMed**, **bioRxiv**, **ChEMBL**, and **CMS Medicare** for **free**—instead of relying on second-hand blog posts. *(Requires Parallel’s direct MCP URL `https://mcp.parallel.ai/mcp`, not the 1-click Search/Fetch directory connector.)*
 
 ```text
 Use Parallel's public registry dataset tools (not web search) to list all active Phase 3 Type 2 diabetes clinical trials currently recruiting in India on ClinicalTrials.gov. Check the matching tool and its price first, give the total count returned by the registry, and list each trial's NCT ID, title, sponsor, start date, and direct clinicaltrials.gov link. If those registry tools are unavailable on this connection, stop and tell me.
@@ -194,21 +194,23 @@ I want a deep multi-source investigation using [Exa Agent Ultra / Parallel Deep 
 
 ## Calibrated decisions (judgment over evidence)
 
-Ordinary search prompts rarely trigger calibrated decision tools—even when connected in Claude or ChatGPT—because providers wait for explicit probability, choice, or rubric questions. Three providers in this guide support calibrated decisions, each at a different stage:
+Normal AI answers sound equally certain whether the live web has solid proof or conflicting crumbs. Calibrated decision tools return honest probabilities—or refuse when sources disagree—so shortlists do not drift and policy checks catch hidden exceptions. Ordinary search prompts rarely trigger them because providers wait for explicit probability, choice, or rating questions. Three providers here support them at different stages:
 
-| Provider & tool | Where it runs | Best fit |
+| Provider & tool | Access route | Best fit |
 | --- | --- | --- |
-| **Parallel (`web_decisions`)** | Standalone search-and-decide tool on no-account `mcp.parallel.ai/mcp` | Quick no-account judgments (up to 100 questions + citations) without configuring search filters. |
-| **Exa (`web_search_advanced_exa` `decisions`)** | Uniquely integrated directly into Search (`?tools=...,web_search_advanced_exa` or signed in) | Filtered Search (domain, date, category, freshness) returning both ranked results and up to 100 calibrated answers in one call at `$0` extra Search charge. |
-| **Perplexity (`perplexity_context` `criteria`)** | Integrated into known-URL Fetch (funded API org) | Yes/no scoring over 1–50 specific URLs you already hold, without running web search. |
+| **Parallel (`web_decisions`)** | Standalone on custom MCP `https://mcp.parallel.ai/mcp` (no account) | Quick no-account judgments (up to 100 yes/no, choice, or rating questions + citations) without setting search filters. |
+| **Exa (`web_search_advanced_exa` `decisions`)** | Integrated directly into Search via custom MCP `?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa` (keyless or `&login`) | Filtered Search (domain, date, category, freshness) returning ranked links and up to 100 calibrated answers in one call at `$0` extra Search fee. |
+| **Perplexity (`perplexity_context` `criteria`)** | Integrated into known-URL Fetch on `https://api.perplexity.ai/mcp` (funded API org) | 1–5 yes/no probability checks over 1–50 specific URLs you already hold, without running web search. |
 
-You do not need JSON, code syntax, or numeric formulas—the assistant translates normal English into structured questions behind the scenes. Three simple ingredients are enough:
+**Access note:** 1-click directory connectors for Exa and Parallel expose Search and Fetch only—connect the custom MCP URL above ([setup & 10-second check](connecting-providers.md#verify-it-actually-ran); works on Claude Free and MCP apps, paid plans on ChatGPT web).
+
+You do not need JSON, code syntax, or numeric formulas—your assistant translates plain English behind the scenes. Three simple ingredients are enough:
 
 1. **Name the subject clearly (ideally with its website)** so lookalikes do not blur the answer.
-2. **Ask closed questions** (yes/no probabilities, a pick among clear options, or a 0-to-3 rating, plus a quick check on whether the sources actually covered every point)—not open-ended summaries.
-3. **Say how cautious to be in normal words** (*"only recommend strong, high-confidence matches, rule out clear fails, and flag anything uncertain so we can double-check it"*—only add an exact number like 85%+ if you want a strict cutoff).
+2. **Ask closed questions** (yes/no probabilities, a pick among clear options, or a 0-to-3 rating, plus a quick check on whether the sources covered every point)—not open-ended summaries.
+3. **Say how cautious to be in normal words** (*"only recommend strong, high-confidence matches, rule out clear fails, and flag anything uncertain so we can double-check it"*—only add a number like 85%+ if you want a strict cutoff).
 
-*With the optional `multi-provider-research` skill (`v0.12.11+`) installed, you can omit the bracketed tool names below—the skill automatically triggers Exa Decisions, Parallel `web_decisions`, or Perplexity Context `criteria` when it sees shortlist-screening or likelihood-check intent.*
+**Without the skill:** Keep the bracketed tool name below so your assistant does not fall back to ordinary search. **With `multi-provider-research` (`v0.12.11+`):** Omit the tool name and describe the shortlist or policy check in plain English—the skill picks the right connected decision tool automatically.
 
 ### Screen a shortlist with probability thresholds
 
@@ -218,7 +220,7 @@ Pairs with **[Exa Decisions](choosing-providers.md#exa)** (when you want domain/
 Use [Exa Decisions / Parallel Decisions] to compare these options: [list 4–6 tools, startups, or vendors with their websites]. For each one, tell me:
 1. How likely it is that [yes/no requirement, e.g. the project is actively maintained in 2026].
 2. How likely it is that [second yes/no requirement, e.g. it uses a commercial-friendly license like MIT, Apache, or BSD rather than AGPL/GPL].
-3. A 0-to-3 rating on [quality criterion, e.g. production maturity, from 0 = abandoned to 3 = widely adopted standard].
+3. A 0-to-3 rating on [quality check, e.g. production maturity, from 0 = abandoned to 3 = widely adopted standard].
 4. How completely the sources actually answered all three points (0 to 3).
 
 Only recommend strong, high-confidence matches, rule out clear fails, and flag anything uncertain or incomplete for a targeted follow-up search. Return a compact comparison table with probabilities and top source links.
@@ -226,10 +228,10 @@ Only recommend strong, high-confidence matches, rule out clear fails, and flag a
 
 ### Check a fast-changing policy or rule for hidden catches
 
-Pairs with **[Exa Decisions](choosing-providers.md#exa)**, **[Parallel `web_decisions`](choosing-providers.md#parallel)**, or **[Perplexity Context `criteria`](choosing-providers.md#perplexity)** (when you already have the exact official policy URLs). Useful for travel/visa rules, fee hikes, warranties, or software licensing changes where older blog posts contradict current official notices.
+Pairs with **[Exa Decisions](choosing-providers.md#exa)** or **[Parallel `web_decisions`](choosing-providers.md#parallel)** for travel/visa rules, fee hikes, warranties, or software license changes where old blog posts contradict official notices. *(Already holding the exact official URLs with **[Perplexity Context](choosing-providers.md#perplexity)**? Phrase all checks as 1–5 yes/no questions—Perplexity `criteria` scores yes/no checks only.)*
 
 ```text
-Use [Exa Decisions / Parallel Decisions / Perplexity Context on these official URLs] to check the current [month/year] rules for [policy or rule, e.g. UK ETA and EU ETIAS entry requirements for a US tourist visiting London and Paris]. Give me probabilities on these questions strictly as of today:
+Use [Exa Decisions / Parallel Decisions] to check the current [month/year] rules for [policy or rule, e.g. UK ETA and EU ETIAS entry requirements for a US tourist visiting London and Paris]. Give me probabilities on these questions strictly as of today:
 1. Is [Requirement A] currently enforced today? (yes/no)
 2. Which official fee tier applies right now: [Option A, Option B, Option C, or Free]?
 3. Does [Exception X] still apply? (yes/no)
