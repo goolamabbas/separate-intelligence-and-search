@@ -10,7 +10,7 @@ Connect one search provider to the AI assistant you already use, run one real qu
 
 ## Quick setup by assistant
 
-Already signed in to your assistant? Pick a route below to try your first free search with no credit card when starting with Exa, Parallel, or Keenable. The apps below are common examples—any other MCP-capable AI app or agent can connect using the hosted URLs in [Choose an access route](#choose-an-access-route).
+Already signed in to your assistant? Start at **Level 1** below (30-second 1-click connectors, no URL to paste) to try your first free search. When you later want calibrated decisions, free public registries, or advanced filters, jump straight to **[Level 2 (custom MCP URLs)](#choose-an-access-route)**.
 
 ### ChatGPT (Web, Desktop, or Codex)
 
@@ -18,7 +18,7 @@ Already signed in to your assistant? Pick a route below to try your first free s
 - **Parallel (no account required):** Open [Parallel in OpenAI’s directory](https://openai.com/business/plugins/parallel-search/) and click Install to use Search and Fetch without creating a Parallel account.
 - **Keenable:** Search for **Keenable** in OpenAI's Plugins Directory, or connect via custom MCP if your workspace supports it.
 
-*Plan & feature note:* 1-click directory plugins work across plans including ChatGPT Free and Go (subject to plan limits), but both Exa’s and Parallel’s directory plugins expose Search and Fetch only. Adding a custom remote MCP URL on ChatGPT web—needed for Parallel’s free registries and `web_decisions` (`https://mcp.parallel.ai/mcp`) or Exa’s filters and Decisions (`https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa`)—requires a paid ChatGPT plan.
+*Level 1 note:* Directory plugins work across plans including ChatGPT Free and Go (subject to plan limits). Signed-in Exa plugins also include billable Exa Agent tools, while **both** Exa’s and Parallel’s 1-click plugins omit calibrated decisions, Parallel's free registries, and Exa's advanced filters—see **[Level 2](#choose-an-access-route)** when you want those (custom remote MCP URLs on ChatGPT web require a paid plan).
 
 ### Claude (Web, Desktop, or Cowork)
 
@@ -26,7 +26,7 @@ Already signed in to your assistant? Pick a route below to try your first free s
 2. Search for **Exa**, **Parallel**, or **Keenable Web Search** and click **Connect**.
 3. Start a new chat and toggle the connector on if needed.
 
-In Claude's directory, 1-click **Exa** (free account) and **Parallel Search** (no account) expose Search and Fetch only—they omit calibrated decisions and Exa’s advanced filters. To unlock them, choose **Add custom connector** and paste `https://mcp.parallel.ai/mcp` (free public registries, `fast` image search, and standalone `web_decisions`, no account) or `https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa` (adds Exa filters and Decisions; append `&login` for OAuth and your $10/month free credits). The same custom-connector route works for Perplexity (`https://api.perplexity.ai/mcp`) or any other remote MCP server below. *Free-plan note:* Claude Free includes directory connectors plus one custom remote MCP connector, subject to Free message limits.
+In Claude's directory, 1-click **Parallel Search** (no account) exposes Search and Fetch, while 1-click **Exa** (free account) exposes Search, Fetch, and billable Agent tools—both omit calibrated decisions, Parallel's free registries, and Exa's advanced filters. When you want those, choose **Add custom connector** and follow **[Level 2 below](#choose-an-access-route)** *(Claude Free includes directory connectors plus one custom remote MCP connector, so pick one)*.
 
 ### Cursor & VS Code
 
@@ -74,13 +74,12 @@ opencode mcp add exa --global --url 'https://mcp.exa.ai/mcp?tools=web_search_exa
 An installed connector can still be bypassed if your assistant quietly falls back to its built-in web search. Start a **fresh chat** and paste this ready-to-run prompt (works with any connected search provider):
 
 ```text
-Use my connected external search provider (not built-in web search) to build a market map of 10 UK startups founded in 2023 or later with fewer than 50 employees building AI tools for compliance, KYC/AML, or accounting teams. For each company, give the website, founding year, employee count, 1-year headcount growth if available, and a 1-sentence summary of what the product does. If no external search provider is connected, stop and tell me instead of falling back to built-in search.
+Use my connected external search provider (not built-in web search) to build a market map of 15 UK startups founded in 2023 or later with fewer than 50 employees building AI tools for compliance, KYC/AML, or accounting teams. For each company, give the website, founding year, employee count, 1-year headcount growth if available, and a 1-sentence summary of what the product does. If no external search provider is connected, stop and tell me instead of falling back to built-in search.
 ```
 
 **How to confirm it worked:**
 - Look at the tool activity pill above the answer: you should see the provider's name (such as **Exa**, **Parallel**, or **Keenable**) or a tool name like `web_search_exa`, `web_search`, or `search_web_pages`—not a generic "Searched the web" label.
 - Open two returned links and verify the company details match what the assistant wrote.
-- **10-second calibrated-decisions check:** Ask *"Which tools are exposed on my connected Exa, Parallel, or Perplexity MCP servers right now?"* Look for `web_search_advanced_exa` (Exa Decisions — missing on bare `mcp.exa.ai/mcp` and 1-click directory connectors), `web_decisions` (Parallel — missing on 1-click directory connectors), or `perplexity_context` (Perplexity — supports 1–5 yes/no `criteria`).
 
 ## Choose an access route
 
@@ -89,16 +88,20 @@ Use my connected external search provider (not built-in web search) to build a m
 <span id="octen-setup"></span>
 Most readers start at **Level 1** (30-second 1-click connectors) and upgrade to **Level 2** (custom hosted MCP URL) when they want calibrated decisions, free public registries, or advanced filters:
 
-| Stage | How you connect | What you get on Exa & Parallel |
+| Stage | How you connect | What you get |
 | --- | --- | --- |
-| **Level 1: 30-second start** *(all free plans)* | 1-click directory plugin or connector | Wider web coverage, clean PDF/page fetch, and Exa company/people records—enough for the `6 -> 15` roaster and `15 -> 34` startup tests. |
-| **Level 2: Full capability** *(Claude Free & MCP apps; paid ChatGPT web)* | Custom hosted MCP URL (`mcp.parallel.ai/mcp` and Exa `?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa`) | Unlocks **Calibrated Decisions** (Exa Decisions + Parallel `web_decisions`), **free public registries** (ClinicalTrials.gov, PubMed), **Places & Image Search**, and **Exa domain/date/category/freshness filters**. |
+| **Level 1: 30-second start** *(all free plans)* | 1-click directory plugin or connector | Wider web coverage, clean PDF/page fetch, and Exa company/people records (plus billable Exa Agent on signed-in Exa connectors)—enough for the `6 -> 15` roaster and `15 -> 34` startup tests. |
+| **Level 2: Full capability** *(Claude Free—one custom connector—& MCP apps; paid ChatGPT web)* | Custom hosted MCP URL (`mcp.parallel.ai/mcp` and Exa `?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa`) | Unlocks **Calibrated Decisions** (Exa Decisions + Parallel `web_decisions`), **free public registries** (ClinicalTrials.gov, PubMed), **Places & Image Search**, and **Exa domain/date/category/freshness filters**. |
+
+**Other providers:** **Keenable** and **Octen** expose their full core search tools on both directory connectors and hosted MCP; **Perplexity** and read-only **X** use hosted MCP URLs directly.
+
+**10-second Level 2 check:** Ask *"Which tools are exposed on my connected Exa, Parallel, or Perplexity MCP servers right now? Do not run any billable calls."* Look for `web_search_advanced_exa` (Exa Decisions — omitted by default on bare `mcp.exa.ai/mcp` and 1-click connectors), `web_decisions` (Parallel — omitted on 1-click directory connectors), or `perplexity_context` (Perplexity — 1–5 yes/no `criteria`). Using a local agent across several apps? Use the [local MCP self-audit prompt](#mcp-self-audit) below.
 
 Every provider below offers a hosted remote MCP server, which is the simplest cross-app setup because you do not need to run a local process.
 
 | Provider | Hosted MCP URL | Auth & free-access boundary | Official setup docs |
 | --- | --- | --- | --- |
-| **Exa** | `https://mcp.exa.ai/mcp` (opt-in URL for filters & Decisions: `?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa`; add `,agent_tools&login` for OAuth + Agent) | Bare URL and 1-click connectors expose Search/Fetch only. Opting into `web_search_advanced_exa` works keyless (direct IPv4) or authenticated. Free account gives **$10/mo credits + $10 bonus (no card)** and unlocks Agent. | [Exa MCP](https://exa.ai/docs/reference/exa-mcp) |
+| **Exa** | `https://mcp.exa.ai/mcp` (opt-in URL for filters & Decisions: `?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa`; add `,agent_tools&login` for OAuth + Agent) | Keyless bare URL exposes Search/Fetch only; signed-in 1-click/OAuth connections enable billable Agent tools by default while still omitting `web_search_advanced_exa`. Opting into `web_search_advanced_exa` works keyless (direct IPv4) or authenticated. Free account gives **$10/mo credits + $10 bonus (no card)**. | [Exa MCP](https://exa.ai/docs/reference/exa-mcp) |
 | **Parallel** | `https://mcp.parallel.ai/mcp` (`?login` for OAuth) | **No account / no key** for Search, Fetch, Decisions, `fast` Image Search, free public registries, and `fast` Places. Sign in for `web_research`, Shopping, Flights, and Hotels ($5/mo credits with card on file). | [Parallel MCP](https://docs.parallel.ai/integrations/mcp/quickstart) |
 | **Keenable** | `https://api.keenable.ai/mcp` (`/mcp-oauth` for browser sign-in; `/mcp-public` for no-account Codex/Antigravity) | No-account ("keyless"): shared per-IP hourly limits (may change). Free account (no card): **100,000 req/mo** with no hourly cap. | [Keenable MCP](https://docs.keenable.ai/mcp-server) |
 | **Octen** | `https://mcp.octen.ai/mcp` (or `?toolsets=search` for search/extract only) | Requires account sign-in (also in Claude Directory as `OctenAI` and ChatGPT Plugins) or API key. New accounts start with **$5 free balance**. | [Octen MCP](https://docs.octen.ai/integrations/octen-mcp-server) |
@@ -122,20 +125,21 @@ Skip this section if 1-click connectors already cover what you need.
 - **Custom tool lists & headers:** Exa (`?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa,agent_tools&login` — omit `,agent_tools&login` for keyless Search/Fetch/Decisions), Parallel (`?tools=...` plus `x-parallel-mcp-config`), and Octen (`?toolsets=search` or `?tools=...`) let power users customize exposed tools and defaults. Quote URLs containing `?` or `&` in shells, and keep API keys in environment variables—never in prompts or repo files.
 - <span id="verify-ultra-controls-before-starting"></span>**Budget controls for delegated runs:** Before launching high-effort provider research (such as Exa Agent Ultra or Parallel Deep Research), inspect whether your MCP integration exposes budget or stop controls. A spending cap written in prompt text is not an enforced API limit.
 
+<span id="mcp-self-audit"></span>
 ### Let your local agent audit and fix your MCP setup
 
 Configuring multiple search providers cleanly across desktop apps and terminals is tedious because each app handles plugins, OAuth, and environment variables differently. If you use a local agent (such as Claude Code, Codex, Droid, Grok Build, OpenCode, or Command Code), paste this prompt and let it inspect your configs first—without changing anything until you approve:
 
 ```text
-Audit my local MCP setup for [list the AI apps you use, e.g. Codex / ChatGPT Desktop Work tab, Grok Build Desktop & TUI, Droid, Claude Code, OpenCode, or Command Code] across the search providers I want to use: [Exa, Parallel, Keenable, Octen, Perplexity, and authenticated X].
+Audit my local MCP setup for [list the AI apps you use, e.g. Codex / ChatGPT Desktop Work tab, Grok Build Desktop & TUI, Droid, Claude Code, OpenCode, or Command Code] across the search providers I want to use: [Exa, Parallel, Keenable, Octen, Perplexity, and authenticated X]. Do not make any billable search or fetch calls during this audit—inspect configs and tool lists only.
 
 1. Inspect my local MCP config files, plugin overrides, and disabled-server lists—never print any API keys, tokens, or secrets.
-2. Check whether each provider exposes its full tool set rather than a stripped 1-click default:
-   - Exa: confirm advanced search and Exa Decisions are enabled (opt-in URL with web_search_advanced_exa, not the bare URL or a shadowing plugin).
-   - Parallel: confirm standalone decisions and free public registries are exposed (direct mcp.parallel.ai/mcp, not a Search-only directory plugin).
-   - Keenable, Octen, Perplexity, and X: confirm each is healthy and check whether duplicate plugin and user MCP entries are colliding or doubling tool counts.
+2. Check whether each provider exposes its expected tool set rather than a stripped 1-click default:
+   - Exa: confirm web_search_advanced_exa (filters and Exa Decisions) is exposed (opt-in URL with web_search_advanced_exa, not the bare URL or a shadowing plugin).
+   - Parallel: confirm web_decisions and free public registries are exposed (direct mcp.parallel.ai/mcp, not a Search-only directory plugin).
+   - Keenable, Octen, Perplexity, and X: confirm expected tools are present (search_web_pages for Keenable, search for Octen, perplexity_search and perplexity_context for Perplexity, ?read_only=true for X) and check whether duplicate plugin and user MCP entries are colliding or doubling tool counts.
 3. Catch common auth clashes: static Authorization headers overriding saved OAuth tokens, API keys placed under env instead of headers on HTTP servers, hardcoded keys that can use environment variables (prefer bearer_token_env_var in Codex), or OAuth clashes on keyless Keenable (/mcp-public).
-4. Run each app's built-in MCP doctor or list command (or a read-only tool-list check) and give me a clean summary table plus exact proposed fixes before changing any config file.
+4. Run each app's built-in MCP doctor or list command (read-only tool-list check only, no billable calls) and give me a clean summary table plus exact proposed fixes before changing any config file.
 ```
 
 ### Optional `AGENTS.md` / `CLAUDE.md` snippet

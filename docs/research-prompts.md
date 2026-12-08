@@ -20,7 +20,7 @@ Start here right after connecting a provider. All four work without the optional
 Ready to paste as-is with no brackets to fill in. Swap `Exa Search` for whichever provider you connected, or change the country and industry to match your own work.
 
 ```text
-Use Exa Search to build a market map of 10 UK startups founded in 2023 or later with fewer than 50 employees building AI tools for compliance, KYC/AML, or accounting teams. For each company, give the website, founding year, employee count, 1-year headcount growth if available, and a 1-sentence summary of what the product does. If Exa is unavailable, tell me instead of falling back to built-in search.
+Use Exa Search to build a market map of 15 UK startups founded in 2023 or later with fewer than 50 employees building AI tools for compliance, KYC/AML, or accounting teams. For each company, give the website, founding year, employee count, 1-year headcount growth if available, and a 1-sentence summary of what the product does. If Exa is unavailable, tell me instead of falling back to built-in search.
 ```
 
 ### Check an upgrade or policy before acting
@@ -194,19 +194,19 @@ I want a deep multi-source investigation using [Exa Agent Ultra / Parallel Deep 
 
 ## Calibrated decisions (judgment over evidence)
 
-Normal AI answers sound equally certain whether the live web has solid proof or conflicting crumbs. Calibrated decision tools return honest probabilities—or refuse when sources disagree—so shortlists do not drift and policy checks catch hidden exceptions. Ordinary search prompts rarely trigger them because providers wait for explicit probability, choice, or rating questions. Three providers here support them at different stages:
+Normal AI answers sound equally certain whether the live web has solid proof or conflicting crumbs. Calibrated decision tools return calibrated probabilities—or refuse when sources disagree—so shortlists do not drift and policy checks catch hidden exceptions. Ordinary search prompts rarely trigger them because providers wait for explicit probability, choice, or rating questions. Three providers here support them at different stages:
 
 | Provider & tool | Access route | Best fit |
 | --- | --- | --- |
-| **Parallel (`web_decisions`)** | Standalone on custom MCP `https://mcp.parallel.ai/mcp` (no account) | Quick no-account judgments (up to 100 yes/no, choice, or rating questions + citations) without setting search filters. |
-| **Exa (`web_search_advanced_exa` `decisions`)** | Integrated directly into Search via custom MCP `?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa` (keyless or `&login`) | Filtered Search (domain, date, category, freshness) returning ranked links and up to 100 calibrated answers in one call at `$0` extra Search fee. |
-| **Perplexity (`perplexity_context` `criteria`)** | Integrated into known-URL Fetch on `https://api.perplexity.ai/mcp` (funded API org) | 1–5 yes/no probability checks over 1–50 specific URLs you already hold, without running web search. |
+| **Parallel (`web_decisions`)** | Standalone on custom MCP `https://mcp.parallel.ai/mcp` (early release: free keyless, `$1/1k` signed in; Parallel recommends naming it explicitly) | Quick no-account judgments (up to 100 yes/no, choice, or rating questions + citations) without setting search filters. |
+| **Exa (`web_search_advanced_exa` `decisions`)** | Integrated directly into Search via custom MCP `?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa` (keyless or `&login`; `$0` added to Search) | Filtered Search (domain, date, category, freshness) returning ranked links and up to 100 calibrated answers in one call. |
+| **Perplexity (`perplexity_context` `criteria`)** | Integrated into known-URL Fetch on `https://api.perplexity.ai/mcp` (funded API org; Decisions input tokens on top of per-URL fee) | 1–5 yes/no probability checks over 1–50 specific URLs you already hold, without running web search. |
 
-**Access note:** 1-click directory connectors for Exa and Parallel expose Search and Fetch only—connect the custom MCP URL above ([Level 1 vs. Level 2 setup & 10-second check](connecting-providers.md#choose-an-access-route); works on Claude Free and MCP apps, paid plans on ChatGPT web).
+**Access note:** Keyless and 1-click directory connectors omit calibrated decisions and Exa's advanced filters (signed-in Exa connections also list billable Agent tools by default)—connect the custom MCP URL above ([Level 1 vs. Level 2 setup & 10-second check](connecting-providers.md#choose-an-access-route); works on Claude Free—one custom connector—and MCP apps; paid plans on ChatGPT web).
 
 **What this looks like in practice (8 December 2026 live checks):**
-- **Hidden-catch travel check (UK ETA & EU ETIAS):** A retrieval-only search (`Keenable pro`, 23.2 KB) led with an undated `europa.eu` snippet claiming ETIAS was *"starting from the last quarter of this year."* Calibrated decisions (`Exa web_search_advanced_exa`, 774 ms, `$0.007`, 7.9 KB) caught the live **£20** UK ETA fee (`0.88`, verified on `gov.uk/eta`), scored EU ETIAS as not live (`0.18`), and flagged `1.96 / 3` source completeness on the conflicting dates.
-- **4-tool open-source shortlist (`$0.028` across 32 pages):** Screening Playwright, Crawl4AI, Lightpanda, and PhantomJS on identical maintenance, license, and maturity checks passed Playwright (`1.00 / 1.00 / 2.82`) and Crawl4AI (`1.00 / 1.00 / 2.00`) while auto-rejecting Lightpanda (`0.00` AGPL-3.0) and PhantomJS (`0.00` archived).
+- **Hidden-catch travel check (UK ETA & EU ETIAS — `Parallel web_decisions`, 788 ms, free keyless / `$1/1k` signed in):** Returned 10 official `gov.uk` and travel citations, caught the live **£20** UK ETA fee (`1.00`, verified on `gov.uk/eta`), confirmed UK ETA required (`0.90`) and airside transit exempt (`0.90`), and scored EU ETIAS as not live (`0.18`)—whereas a retrieval-only search returned 23.2 KB of snippets led by an undated `europa.eu` page saying ETIAS was *"starting from the last quarter of this year."* *(An Exa Decisions run on the same question scored the same direction: UK ETA `1.00`, £20+ `0.88`, ETIAS `0.18`, source completeness `1.96 / 3`.)*
+- **4-tool open-source shortlist (`Exa web_search_advanced_exa` `decisions`, `$0.028` across 32 pages):** Screening Playwright, Crawl4AI, Lightpanda, and PhantomJS on identical maintenance, license, and maturity checks passed Playwright (`1.00 / 1.00 / 2.82`) and Crawl4AI (`1.00 / 1.00 / 2.00`) while auto-rejecting Lightpanda (`0.00` AGPL-3.0) and PhantomJS (`0.00` archived).
 
 You do not need JSON, code syntax, or numeric formulas—your assistant translates plain English behind the scenes. Three simple ingredients are enough:
 
@@ -214,7 +214,7 @@ You do not need JSON, code syntax, or numeric formulas—your assistant translat
 2. **Ask closed questions** (yes/no probabilities, a pick among clear options, or a 0-to-3 rating, plus a quick check on whether the sources covered every point)—not open-ended summaries.
 3. **Say how cautious to be in normal words** (*"only recommend strong, high-confidence matches, rule out clear fails, and flag anything uncertain so we can double-check it"*—only add a number like 85%+ if you want a strict cutoff).
 
-**Without the skill:** Keep the bracketed tool name below so your assistant does not fall back to ordinary search. **With `multi-provider-research` (`v0.12.11+`):** Omit the tool name and describe the shortlist or policy check in plain English—the skill picks the right connected decision tool automatically.
+**Without the skill:** Keep the bracketed tool name below so your assistant does not fall back to ordinary search. **With `multi-provider-research` (`v0.12.13`):** Omit the tool name and describe the shortlist or policy check in plain English—the skill picks the right connected decision tool automatically.
 
 ### Screen a shortlist with probability thresholds
 
