@@ -1,12 +1,56 @@
 {
   "run_id": "claude-code-baseline-2026-12-08",
-  "date": "2026-12-08",
+  "dates": ["2026-12-08", "2026-12-09"],
   "artifact_type": "verification_summary",
-  "surface": "Claude Code (paid Claude Pro OAuth login, built-in WebSearch + WebFetch only, --strict-mcp-config empty)",
-  "model": "claude-opus-5-5",
-  "auxiliary_model": "claude-haiku-5-5",
-  "consumer_web_chat_tested": false,
-  "consumer_web_chat_note": "Claude.ai Web consumer chat has not yet been tested separately; Claude Code is a persistent coding agent capable of 100-turn WebFetch loops and direct JSON API calls.",
+  "surfaces": {
+    "claude_ai_web": {
+      "date": "2026-12-09",
+      "surface": "Claude.ai Web consumer chat (paid Claude Pro, built-in Web Search ON, all external connectors OFF, Research mode OFF)",
+      "model": "claude-opus-5-5 (medium reasoning)"
+    },
+    "claude_code_cli": {
+      "date": "2026-12-08",
+      "surface": "Claude Code CLI (paid Claude Pro OAuth login, built-in WebSearch + WebFetch only, --strict-mcp-config empty)",
+      "model": "claude-opus-5-5",
+      "auxiliary_model": "claude-haiku-5-5"
+    }
+  },
+  "consumer_web_chat_tested": true,
+  "claude_ai_web_runs": {
+    "clinical_trials_india_t2d_phase3": {
+      "verified_exact_count": false,
+      "admitted_limitation": "ClinicalTrials.gov blocked automated access to its search page and API; individual study pages came back as empty templates.",
+      "study_level_partial_matches": "6 / 17",
+      "active_india_recruiting_confirmed": "1 / 6 (NCT07613307 only; third-party tracker gave stale May 2026 start date vs. live 2026-07-15; NCT07662109 marked unconfirmed from conflicting mirrors)"
+    },
+    "singapore_decaf_roasters": {
+      "verified_in_stock_roasters": 9,
+      "verified_in_stock_coffees": 10,
+      "new_roasters_found": ["Tad Coffee (S$10/100g, S$20/250g; verified live in stock)", "Dockyard Coffee (S$32/250g; rate-limited direct check)", "Jewel Coffee (S$19.80/250g, Swiss Water)"],
+      "missed_notable_live_roasters": [
+        "Parchmen & Co (S$12.00/150g)",
+        "Cafe Specialists SG (S$14.00/250g)",
+        "Zero Coffee (S$15.00/200g)",
+        "Foreword Coffee (S$16.35/200g)",
+        "Kings Cart Coffee (S$20.00/250g)",
+        "Sarnies Coffee Singapore (S$21.00/250g)",
+        "Coffee N' U SG (S$24.00/200g)",
+        "Flip Coffee Roasters (S$27.00/200g)",
+        "Cata Coffee (S$29.00/250g)"
+      ],
+      "known_live_market_size": "18+ roasters"
+    },
+    "uk_ai_compliance_accounting_startups": {
+      "companies_returned": 15,
+      "missing_websites": 3,
+      "missing_employee_counts": 4,
+      "range_only_employee_counts": 4,
+      "verified_tracked_yoy_growth": "0 / 15",
+      "not_found_yoy_growth": "14 / 15 (1 / 15 hand-estimated ~+188% for Adclear from two dated press/profile mentions)",
+      "admitted_limitation": "LinkedIn blocks page reading and data sites put headcount history behind a paywall.",
+      "overlap_with_exa_1_call": ["Diligent (10 stale / not found vs. Exa 18 / +157.1% YoY)", "Condukt (30 / not found vs. Exa 25 / +2400.0% YoY)", "Vivox AI (11 / not found vs. Exa 9 / +33.3% YoY)"]
+    }
+  },
   "runs": {
     "clinical_trials_india_t2d_phase3": {
       "turns": 5,
@@ -17,7 +61,7 @@
       "study_level_matched": "17 / 17 (100%)",
       "active_india_recruiting_matched": "6 / 6 (100%)",
       "data_quality_catch": "Flagged 3 fuzzy-match non-T2D obesity studies (NCT07321886, NCT07392190, NCT07784725) returned by ClinicalTrials.gov under query.cond=Type+2+Diabetes",
-      "comparison_note": "Matches live API ground truth 100%; Parallel's free 1-call clinical_trials.search_trials registry still wins on speed (~1-2s), $0 cost, consumer chat UIs, and $1-$10/month open-weight models."
+      "comparison_note": "Matches live API ground truth 100%; Parallel's free 1-call clinical_trials.search_trials registry still wins on speed (~1-2s), $0 cost, consumer chat UIs (both ChatGPT Web and Claude.ai Web were blocked), and $1-$10/month open-weight models."
     },
     "singapore_decaf_roasters": {
       "turns": 105,
@@ -35,7 +79,7 @@
         "Coffee N' U SG (S$24.00/200g)",
         "Flip Coffee Roasters (S$27.00/200g)"
       ],
-      "known_live_market_size": "16+ roasters"
+      "known_live_market_size": "16+ roasters (18+ including 9 Dec Claude.ai Web finds)"
     },
     "uk_ai_compliance_accounting_startups": {
       "turns": 74,
