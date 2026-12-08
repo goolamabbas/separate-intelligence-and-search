@@ -1,0 +1,143 @@
+{
+  "run_id": "uk-startups-2026-12-08",
+  "date": "2026-12-08",
+  "artifact_type": "verification_summary",
+  "task": "15 UK startups founded >= 2023, < 50 employees, building AI tools for compliance, anti-fraud (KYC/AML), or accounting teams",
+  "arm_a_claude_code_builtin": {
+    "harness": "Claude Code (built-in WebSearch + WebFetch only, --strict-mcp-config empty)",
+    "model": "claude-opus-5-5",
+    "auxiliary_model": "claude-haiku-5-5",
+    "num_turns": 74,
+    "duration_ms": 204454,
+    "duration_api_ms": 424561,
+    "total_cost_usd": 1.1456117,
+    "cost_breakdown_usd": {
+      "claude-opus-5-5": 0.8460556,
+      "claude-haiku-5-5": 0.2995561
+    },
+    "tool_calls": {
+      "WebSearch": 18,
+      "WebFetch": 55,
+      "total": 73
+    },
+    "companies_returned": 15,
+    "strict_qualifying_count": 12,
+    "judgement_call_or_excluded_count": 3,
+    "judgement_calls": [
+      {
+        "company": "Falkin",
+        "website": "falkin.com",
+        "reason": "Founding year unverified from startup/press pages; Companies House match (Sept 2024, St Albans) not confirmed as same entity."
+      },
+      {
+        "company": "Acorda",
+        "website": "acorda.io",
+        "reason": "Fraud-signal data-sharing network; neither site nor coverage explicitly describes AI tooling."
+      },
+      {
+        "company": "Balance",
+        "website": "getbalance.ai",
+        "reason": "AI-enabled accounting firm/service for clients, not software sold to accounting teams."
+      }
+    ],
+    "verified_yoy_headcount_growth_count": 0,
+    "verified_mom_headcount_growth_count": 0
+  },
+  "arm_b_exa_call_1_web_search_exa": {
+    "tool": "mcp.exa.web_search_exa",
+    "query": "category:company UK startups founded 2023 or later under 50 employees building AI tools for compliance anti-fraud KYC AML or accounting",
+    "num_results_requested": 20,
+    "num_results_returned": 20,
+    "tool_calls": 1,
+    "duration_ms": 816,
+    "uk_hq_count": 20,
+    "founded_2023_plus_count": 20,
+    "under_50_employees_count": 20,
+    "strict_qualifying_count": 16,
+    "strict_qualifying_excluding_light_ai_firmcheck": 15,
+    "excluded_or_borderline_count": 4,
+    "excluded_or_borderline": [
+      {
+        "company": "AI Kapital",
+        "website": "aikapital.co.uk",
+        "status": "excluded",
+        "reason": "Website returned HTTP 503 during live verification; exact employee count missing (only 1-10 band)."
+      },
+      {
+        "company": "eyeDP",
+        "website": "eyedp.com",
+        "status": "excluded",
+        "reason": "General AI document verification/processing platform rather than dedicated compliance, KYC/AML, or accounting software."
+      },
+      {
+        "company": "Validat Limited",
+        "website": "validat.co.uk",
+        "status": "borderline",
+        "reason": "UK payment infrastructure, reconciliation, and AML compliance platform (13 emp, +180.0% YoY), but does not emphasize AI as core product."
+      },
+      {
+        "company": "ComplyControl",
+        "website": "complycontrol.com",
+        "status": "borderline",
+        "reason": "AI compliance and fraud detection (2023, 4 emp, -50.0% YoY), but homepage title reads 'ComplyControl | Xdata Group Ltd', indicating a product line/subsidiary rather than clearly standalone startup."
+      }
+    ],
+    "notes_on_included": [
+      {
+        "company": "Firmcheck",
+        "website": "firmcheck.com",
+        "note": "Strong UK AML compliance software for UK accountants (2023, 12 emp, +8.3% YoY, HTTP 200), though less explicitly AI-agent-led than peers."
+      }
+    ],
+    "overlap_with_arm_a": [
+      {
+        "company": "Diligent",
+        "website": "godiligent.ai",
+        "arm_a": { "founded": 2023, "employees": "10 (YC)", "yoy_growth": "not found" },
+        "arm_b": { "founded": 2023, "employees": 18, "yoy_growth": "+157.1%", "funding": "USD 3,060,300" }
+      },
+      {
+        "company": "Condukt",
+        "website": "condukt.co",
+        "arm_a": { "founded": 2023, "employees": "26 (LI)", "yoy_growth": "not found" },
+        "arm_b": { "founded": 2023, "employees": 25, "yoy_growth": "+2400.0%", "mom_growth": "+8.7%" }
+      },
+      {
+        "company": "Vivox AI",
+        "website": "vivox.ai",
+        "arm_a": { "founded": 2024, "employees": "8 (LI)", "yoy_growth": "not found" },
+        "arm_b": { "founded": 2024, "employees": 9, "yoy_growth": "+33.3%" }
+      }
+    ],
+    "overlap_count": 3,
+    "new_unique_strict_qualifying_count": 13,
+    "combined_unique_strict_qualifying_count": 25,
+    "verified_yoy_headcount_growth_in_strict_qualifiers": 11,
+    "verified_yoy_or_mom_headcount_growth_in_strict_qualifiers": 13,
+    "verified_yoy_headcount_growth_in_all_20": 14,
+    "verified_yoy_or_mom_headcount_growth_in_all_20": 16
+  },
+  "arm_b_exa_call_2_web_search_advanced_exa": {
+    "tool": "mcp.exa.web_search_advanced_exa",
+    "category": "company",
+    "num_results_requested": 20,
+    "num_results_returned": 20,
+    "tool_calls": 1,
+    "duration_ms": 1241,
+    "overlap_with_call_1": 18,
+    "strict_qualifying_count": 15,
+    "diff_vs_call_1": {
+      "removed": ["Gentek.ai", "TitanAxe Solutions"],
+      "added": ["VALUE TECH FACTOR LTD (valuetechfactor.co.uk)", "AML Wizard (amlwizard.com)"]
+    },
+    "note": "Returns richer full-profile metadata (department breakdown, seniority, talent sources, web traffic) for the same entity graph, while Call 1 alone already returned all required fields including YoY headcount growth."
+  },
+  "live_verification": {
+    "urls_checked": 23,
+    "exa_call_1_urls_checked": 20,
+    "exa_call_1_http_200": 19,
+    "exa_call_1_failed": ["https://aikapital.co.uk/ (HTTP 503)"],
+    "arm_a_judgement_call_urls_checked": 3,
+    "arm_a_judgement_call_http_200": 3
+  }
+}

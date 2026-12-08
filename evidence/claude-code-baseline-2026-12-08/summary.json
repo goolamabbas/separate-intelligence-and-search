@@ -1,0 +1,57 @@
+{
+  "run_id": "claude-code-baseline-2026-12-08",
+  "date": "2026-12-08",
+  "artifact_type": "verification_summary",
+  "surface": "Claude Code (paid Claude Pro OAuth login, built-in WebSearch + WebFetch only, --strict-mcp-config empty)",
+  "model": "claude-opus-5-5",
+  "auxiliary_model": "claude-haiku-5-5",
+  "consumer_web_chat_tested": false,
+  "consumer_web_chat_note": "Claude.ai Web consumer chat has not yet been tested separately; Claude Code is a persistent coding agent capable of 100-turn WebFetch loops and direct JSON API calls.",
+  "runs": {
+    "clinical_trials_india_t2d_phase3": {
+      "turns": 5,
+      "tool_calls": { "WebSearch": 0, "WebFetch": 4, "total": 4 },
+      "duration_s": 66.1,
+      "cost_usd": 0.189,
+      "method": "Queried clinicaltrials.gov/api/v2/studies JSON API directly via WebFetch",
+      "study_level_matched": "17 / 17 (100%)",
+      "active_india_recruiting_matched": "6 / 6 (100%)",
+      "data_quality_catch": "Flagged 3 fuzzy-match non-T2D obesity studies (NCT07321886, NCT07392190, NCT07784725) returned by ClinicalTrials.gov under query.cond=Type+2+Diabetes",
+      "comparison_note": "Matches live API ground truth 100%; Parallel's free 1-call clinical_trials.search_trials registry still wins on speed (~1-2s), $0 cost, consumer chat UIs, and $1-$10/month open-weight models."
+    },
+    "singapore_decaf_roasters": {
+      "turns": 105,
+      "tool_calls": { "WebSearch": 11, "WebFetch": 93, "total": 104 },
+      "duration_s": 195.4,
+      "cost_usd": 1.1911,
+      "verified_in_stock_roasters": 12,
+      "verified_in_stock_coffees": 14,
+      "new_valid_roasters_found_vs_nov30": ["Cata Coffee (S$29/250g)", "Jewel Coffee (S$19.80/250g, Swiss Water)"],
+      "caught_dead_listing": "Cowpresso Decaf Colombia Maragogipe (HTTP 404 on 2026-12-08)",
+      "conservatively_excluded_after_reading": ["Huggs Coffee", "Gumption Coffee"],
+      "live_in_stock_roasters_missed": [
+        "Foreword Coffee (S$16.35/200g)",
+        "Allpress Espresso Singapore (S$21.00/250g)",
+        "Coffee N' U SG (S$24.00/200g)",
+        "Flip Coffee Roasters (S$27.00/200g)"
+      ],
+      "known_live_market_size": "16+ roasters"
+    },
+    "uk_ai_compliance_accounting_startups": {
+      "turns": 74,
+      "tool_calls": { "WebSearch": 18, "WebFetch": 55, "total": 73 },
+      "duration_s": 204.5,
+      "cost_usd": 1.1456,
+      "companies_returned": 15,
+      "strict_qualifying_count": 12,
+      "verified_yoy_headcount_growth": "0 / 15",
+      "vs_exa_1_call": {
+        "duration_s": 0.82,
+        "strict_qualifying_count": 16,
+        "new_unique_strict_qualifiers": 13,
+        "verified_yoy_headcount_growth": "11 / 16 (+2 MoM = 13 / 16)"
+      },
+      "full_summary_path": "../uk-startups-2026-12-08/"
+    }
+  }
+}
