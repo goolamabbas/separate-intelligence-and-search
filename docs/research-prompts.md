@@ -202,24 +202,24 @@ Ordinary search prompts rarely trigger calibrated decision tools—even when con
 | **Exa (`web_search_advanced_exa` `decisions`)** | Uniquely integrated directly into Search (`?tools=...,web_search_advanced_exa` or signed in) | Filtered Search (domain, date, category, freshness) returning both ranked results and up to 100 calibrated answers in one call at `$0` extra Search charge. |
 | **Perplexity (`perplexity_context` `criteria`)** | Integrated into known-URL Fetch (funded API org) | Yes/no scoring over 1–50 specific URLs you already hold, without running web search. |
 
-You do not need to write JSON. Write your prompt in plain English with three ingredients:
+You do not need JSON, code syntax, or numeric formulas—the assistant translates normal English into structured questions behind the scenes. Three simple ingredients are enough:
 
-1. **Pin the subject by domain** (for example, `playwright.dev` or `gov.uk/eta`) so unrelated lookalikes do not dilute the score.
-2. **Ask closed questions** (`yes/no` probability, fixed `choice` buckets, or a `0–3` rubric `score`, plus an `evidence_sufficiency` check)—not open-ended summaries or raw fact lookups.
-3. **State a three-band action rule:** pass or act at `>= 0.85`, reject below `0.30`, and run a targeted follow-up or inspect primary sources for anything between `0.30` and `0.85` (or an explicit `refusal`).
+1. **Name the subject clearly (ideally with its website)** so lookalikes do not blur the answer.
+2. **Ask closed questions** (yes/no probabilities, a pick among clear options, or a 0-to-3 rating, plus a quick check on whether the sources actually covered every point)—not open-ended summaries.
+3. **Say how cautious to be in normal words** (*"only recommend strong, high-confidence matches, rule out clear fails, and flag anything uncertain so we can double-check it"*—only add an exact number like 85%+ if you want a strict cutoff).
 
 ### Screen a shortlist with probability thresholds
 
 Pairs with **[Exa Decisions](choosing-providers.md#exa)** (when you want domain/date filters plus ranked links alongside the scores) or **[Parallel `web_decisions`](choosing-providers.md#parallel)** (no-account standalone screening on `mcp.parallel.ai/mcp`). Prevents chat models from drifting between item #1 and item #8.
 
 ```text
-Use [Exa Decisions on web_search_advanced_exa / Parallel web_decisions] to screen these candidates: [list 4–6 tools, startups, or vendors with their website domains]. Evaluate every candidate on the exact same criteria:
-1. [Yes/no criterion, e.g. actively maintained in 2026]
-2. [Yes/no criterion, e.g. permissive open-source license (MIT/Apache/BSD, not AGPL/GPL)]
-3. [0–3 rubric score, e.g. production maturity from 0 = abandoned to 3 = widely adopted standard]
-4. Evidence sufficiency (0–3): how completely the retrieved pages establish criteria 1–3.
+Use [Exa Decisions / Parallel Decisions] to compare these options: [list 4–6 tools, startups, or vendors with their websites]. For each one, tell me:
+1. How likely it is that [yes/no requirement, e.g. the project is actively maintained in 2026].
+2. How likely it is that [second yes/no requirement, e.g. it uses a commercial-friendly license like MIT, Apache, or BSD rather than AGPL/GPL].
+3. A 0-to-3 rating on [quality criterion, e.g. production maturity, from 0 = abandoned to 3 = widely adopted standard].
+4. How completely the sources actually answered all three points (0 to 3).
 
-Apply this threshold rule: PASS only if criteria 1 and 2 are >= 0.85 and criterion 3 is >= 2.0/3; AUTO-REJECT if any required yes/no criterion is < 0.30; FLAG anything between 0.30 and 0.85 (or refusal) for a targeted follow-up search. Return a compact comparison table with probabilities and top source links.
+Only recommend strong, high-confidence matches, rule out clear fails, and flag anything uncertain or incomplete for a targeted follow-up search. Return a compact comparison table with probabilities and top source links.
 ```
 
 ### Check a fast-changing policy or rule for hidden catches
@@ -227,13 +227,13 @@ Apply this threshold rule: PASS only if criteria 1 and 2 are >= 0.85 and criteri
 Pairs with **[Exa Decisions](choosing-providers.md#exa)**, **[Parallel `web_decisions`](choosing-providers.md#parallel)**, or **[Perplexity Context `criteria`](choosing-providers.md#perplexity)** (when you already have the exact official policy URLs). Useful for travel/visa rules, fee hikes, warranties, or software licensing changes where older blog posts contradict current official notices.
 
 ```text
-Use [Exa Decisions on web_search_advanced_exa / Parallel web_decisions / Perplexity Context with criteria on these official URLs] to verify the current [month/year] rules for [policy or rule, e.g. UK ETA and EU ETIAS entry requirements for a US tourist visiting London and Paris]. Evaluate these closed questions strictly as of today:
-1. [Yes/no: Is Requirement A currently enforced today?]
-2. [Choice: What is the current official fee tier — Option A, Option B, Option C, or Free?]
-3. [Yes/no: Does Exception X still apply?]
-4. Evidence sufficiency (0–3): do official or current sources clearly establish all points without conflicting dates?
+Use [Exa Decisions / Parallel Decisions / Perplexity Context on these official URLs] to check the current [month/year] rules for [policy or rule, e.g. UK ETA and EU ETIAS entry requirements for a US tourist visiting London and Paris]. Give me probabilities on these questions strictly as of today:
+1. Is [Requirement A] currently enforced today? (yes/no)
+2. Which official fee tier applies right now: [Option A, Option B, Option C, or Free]?
+3. Does [Exception X] still apply? (yes/no)
+4. How clearly do current official sources answer all three points without conflicting dates? (0 to 3)
 
-Treat any score between 0.30 and 0.85 (or low evidence sufficiency) as unsettled, run one targeted follow-up on official government or vendor pages for unsettled points only, and link every primary source.
+Treat anything uncertain or conflicting as unsettled, run one targeted follow-up on official government or vendor pages for the unsettled points only, and link every primary source.
 ```
 ## Using the optional routing skill
 
