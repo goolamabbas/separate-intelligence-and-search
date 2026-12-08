@@ -202,7 +202,11 @@ Normal AI answers sound equally certain whether the live web has solid proof or 
 | **Exa (`web_search_advanced_exa` `decisions`)** | Integrated directly into Search via custom MCP `?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa` (keyless or `&login`) | Filtered Search (domain, date, category, freshness) returning ranked links and up to 100 calibrated answers in one call at `$0` extra Search fee. |
 | **Perplexity (`perplexity_context` `criteria`)** | Integrated into known-URL Fetch on `https://api.perplexity.ai/mcp` (funded API org) | 1–5 yes/no probability checks over 1–50 specific URLs you already hold, without running web search. |
 
-**Access note:** 1-click directory connectors for Exa and Parallel expose Search and Fetch only—connect the custom MCP URL above ([setup & 10-second check](connecting-providers.md#verify-it-actually-ran); works on Claude Free and MCP apps, paid plans on ChatGPT web).
+**Access note:** 1-click directory connectors for Exa and Parallel expose Search and Fetch only—connect the custom MCP URL above ([Level 1 vs. Level 2 setup & 10-second check](connecting-providers.md#choose-an-access-route); works on Claude Free and MCP apps, paid plans on ChatGPT web).
+
+**What this looks like in practice (8 December 2026 live checks):**
+- **Hidden-catch travel check (UK ETA & EU ETIAS):** A retrieval-only search (`Keenable pro`, 23.2 KB) led with an undated `europa.eu` snippet claiming ETIAS was *"starting from the last quarter of this year."* Calibrated decisions (`Exa web_search_advanced_exa`, 774 ms, `$0.007`, 7.9 KB) caught the live **£20** UK ETA fee (`0.88`, verified on `gov.uk/eta`), scored EU ETIAS as not live (`0.18`), and flagged `1.96 / 3` source completeness on the conflicting dates.
+- **4-tool open-source shortlist (`$0.028` across 32 pages):** Screening Playwright, Crawl4AI, Lightpanda, and PhantomJS on identical maintenance, license, and maturity checks passed Playwright (`1.00 / 1.00 / 2.82`) and Crawl4AI (`1.00 / 1.00 / 2.00`) while auto-rejecting Lightpanda (`0.00` AGPL-3.0) and PhantomJS (`0.00` archived).
 
 You do not need JSON, code syntax, or numeric formulas—your assistant translates plain English behind the scenes. Three simple ingredients are enough:
 
