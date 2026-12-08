@@ -53,7 +53,7 @@ Use [my connected search provider] to answer this question: [YOUR QUESTION]
 Prefer primary and official sources. Link the exact pages you relied on, keep reported facts separate from interpretation, and tell me if anything important could not be verified.
 ```
 
-For ready-to-paste examples across everyday topics, see the [Prompt library](research-prompts.md#four-starters) or the introduction's [four domain examples](../README.md#examples).
+For ready-to-paste examples across everyday topics, see the [Prompt library](research-prompts.md#four-starters) or the introduction's [four domain examples](../README.md#four-questions-to-try).
 
 ## Add the optional research skill
 
@@ -82,13 +82,13 @@ See the [GitHub repository](https://github.com/goolamabbas/multi-provider-resear
 
 Real runs help show what connected research looks like in practice, including where tools overlap and where they fall short:
 
-- **[30 November 2026 everyday local shopping & registry tests](../README.md#idea):** Side-by-side comparisons of ChatGPT built-in search against free dedicated providers—expanding a Singapore decaf coffee roaster shortlist from **6 → 15 (`2.5×`)** in standard 150g–250g bags (**7 → 15** counting Bacha’s 100g sachets) using pure general web search across Parallel, Exa, and Keenable ([verification summary](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/singapore-decaf-2026-11-30)), plus **17/17 study-level ClinicalTrials.gov matches (5 with India sites actively recruiting)** via Parallel’s free custom MCP where built-in search returned 3 mirror links ([verification summary](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/clinical-trials-2026-11-30)), alongside our 28 Nov UK startup market-map check (`15 → 34` via Exa).
-- **[Controlled A/B/C/D test: OpenCode + open-weight model + v0.12.2](https://goolamabbas.github.io/separate-intelligence-and-search/guide/clean-energy-case-study/):** Same `DeepSeek-V4.1-Flash-1017-Fast` model across bare, OpenCode native Parallel `websearch`, OpenCode native Exa `websearch`, and Parallel + Exa MCP with `multi-provider-research` `v0.12.2` on a Singapore + India clean-energy and EV brief (9 turns, $0.020 model cost, 0 PDF/JS fetch errors, 10/10 YoY startup growth, and exact tool logs).
+- **[30 November 2026 everyday local shopping & registry tests](../README.md):** Side-by-side comparisons of ChatGPT built-in search against free dedicated providers—expanding a Singapore decaf coffee roaster shortlist from **6 → 15 (`2.5×`)** in standard 150g–250g bags (**7 → 15** counting Bacha’s 100g sachets) using pure general web search across Parallel, Exa, and Keenable ([verification summary](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/singapore-decaf-2026-11-30)), plus **5 trials actively recruiting in India (from 17 study-level ClinicalTrials.gov matches)** via Parallel’s free custom MCP where built-in search returned 3 mirror links ([verification summary](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/clinical-trials-2026-11-30)), alongside our unpublished 28 Nov UK startup spot-check (`15 → 34` via Exa).
+- **[Controlled A/B/C/D test: OpenCode + open-weight model + v0.12.2](https://goolamabbas.github.io/separate-intelligence-and-search/guide/clean-energy-case-study/):** Same `DeepSeek-V4.1-Flash-1017-Fast` model across bare, OpenCode native Parallel `websearch`, OpenCode native Exa `websearch`, and Parallel + Exa MCP with `multi-provider-research` `v0.12.2` (measured before calibrated-decision routing was added) on a Singapore + India clean-energy and EV brief (9 turns, $0.020 model cost, 0 PDF/JS fetch errors, 10/10 YoY startup growth, and exact tool logs).
 - **[Understanding Glamsterdam (published multi-provider guide)](https://goolamabbas.github.io/understanding-glamsterdam/) ([method breakdown](https://goolamabbas.github.io/understanding-glamsterdam/method.html)):** A full technical protocol guide built in one AI app with one model using **2 of 6 connected providers** (Exa and authenticated X) in **6 retrieval calls**—showing the smallest-sufficient-subset principle in practice and catching stale official roadmap copy, expanded EIP scope, and primary audit numbers vs. vague headlines.
 
 ## Continue reading
 
-- **Compare the five providers:** [Choosing an external research provider](choosing-providers.md)
+- **Compare the five web providers and X:** [Choosing an external research provider](choosing-providers.md)
 - **Set one up in your app:** [Installing and testing external research providers](connecting-providers.md)
 - **Copy a prompt:** [Research prompt cookbook](research-prompts.md)
 - **Compare free tiers and budgets:** [Plan your research budget](https://goolamabbas.github.io/separate-intelligence-and-search/guide/costs/)
