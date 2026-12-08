@@ -122,7 +122,7 @@ for (const sf of sourceFiles) {
   });
 }
 
-// 6. Standing invariants: Everyday shopping default tab + synchronized 26-prompt count + og-card.png exists
+// 6. Standing invariants: Everyday shopping default tab + synchronized 28-prompt count + og-card.png exists
 const indexHtml = fs.readFileSync(path.join(siteDir, 'index.html'), 'utf8');
 if (!indexHtml.includes('id="tab-case-shopping" aria-selected="true"')) {
   errors.push('_site/index.html: Everyday shopping must remain the default active comparison tab');
@@ -132,8 +132,8 @@ if (!fs.existsSync(path.join(siteDir, 'assets/og-card.png'))) {
 }
 const cookbookHtml = fs.readFileSync(path.join(siteDir, 'guide/research-prompts/index.html'), 'utf8');
 const patternCount = (cookbookHtml.match(/class="pattern"/g) || []).length;
-if (patternCount !== 26) {
-  errors.push(`_site/guide/research-prompts/index.html: expected 26 indexed prompts, found ${patternCount}`);
+if (patternCount !== 28) {
+  errors.push(`_site/guide/research-prompts/index.html: expected 28 indexed prompts, found ${patternCount}`);
 }
 
 if (errors.length > 0) {
