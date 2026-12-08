@@ -18,7 +18,7 @@ Already signed in to your assistant? Pick a route below to try your first free s
 - **Parallel (no account required):** Open [Parallel in OpenAI’s directory](https://openai.com/business/plugins/parallel-search/) and click Install to use Search and Fetch without creating a Parallel account.
 - **Keenable:** Search for **Keenable** in OpenAI's Plugins Directory, or connect via custom MCP if your workspace supports it.
 
-*Free-plan note:* Directory plugins are available across plans including ChatGPT Free and Go (subject to each plan's usage and feature limits), while adding a custom remote MCP server on ChatGPT web requires higher plans.
+*Plan & feature note:* 1-click directory plugins work across plans including ChatGPT Free and Go (subject to plan limits), but both Exa’s and Parallel’s directory plugins expose Search and Fetch only. Adding a custom remote MCP URL on ChatGPT web—needed for Parallel’s free registries and `web_decisions` (`https://mcp.parallel.ai/mcp`) or Exa’s filters and Decisions (`https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa`)—requires a paid ChatGPT plan.
 
 ### Claude (Web, Desktop, or Cowork)
 
@@ -26,7 +26,7 @@ Already signed in to your assistant? Pick a route below to try your first free s
 2. Search for **Exa**, **Parallel**, or **Keenable Web Search** and click **Connect**.
 3. Start a new chat and toggle the connector on if needed.
 
-In Claude's directory, **Exa** asks you to sign in to a free account, while the 1-click **Parallel Search** connector lets you search and read pages with no Parallel account. If you later want Parallel's free public registries, image search, or decisions tools, choose **Add custom connector** and paste `https://mcp.parallel.ai/mcp` (the same custom-connector route works for Perplexity or any other remote MCP server in the table below). *Free-plan note:* Claude Free includes directory connectors plus one custom remote MCP connector, subject to Free message limits.
+In Claude's directory, 1-click **Exa** (free account) and **Parallel Search** (no account) expose Search and Fetch only—they omit calibrated decisions and Exa’s advanced filters. To unlock them, choose **Add custom connector** and paste `https://mcp.parallel.ai/mcp` (free public registries, `fast` image search, and standalone `web_decisions`, no account) or `https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa` (adds Exa filters and Decisions; append `&login` for OAuth and your $10/month free credits). The same custom-connector route works for Perplexity (`https://api.perplexity.ai/mcp`) or any other remote MCP server below. *Free-plan note:* Claude Free includes directory connectors plus one custom remote MCP connector, subject to Free message limits.
 
 ### Cursor & VS Code
 
@@ -43,25 +43,25 @@ In Claude's directory, **Exa** asks you to sign in to a free account, while the 
 
 Any app or agent that supports remote MCP servers can paste the hosted URLs in [Choose an access route](#choose-an-access-route) directly—no local server process required. Non-programmers can use a regular desktop GUI without touching a terminal:
 
-- **Command Code** ([desktop app](https://commandcode.ai/docs/desktop) for macOS, Windows, Linux, plus CLI): Open the account menu -> **Settings -> MCP**, paste a hosted remote MCP URL (`https://mcp.parallel.ai/mcp` or `https://mcp.exa.ai/mcp`), and test the connection.
+- **Command Code** ([desktop app](https://commandcode.ai/docs/desktop) for macOS, Windows, Linux, plus CLI): Open the account menu -> **Settings -> MCP**, paste a hosted remote MCP URL (`https://mcp.parallel.ai/mcp` or `https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa`), and test the connection.
 - **OpenCode** ([desktop app](https://opencode.ai/desktop) for macOS, Windows, Linux, plus TUI/CLI): Start with free built-in models (no account needed) or connect a plan, then run `/mcps` in a chat to manage MCP servers (or `/connect` for native web search).
-- **Any other MCP-capable app or IDE** (such as Cursor, VS Code, Droid, Windsurf, Goose, or Cherry Studio): Add a Streamable HTTP / remote MCP server using the same hosted URL (`https://mcp.parallel.ai/mcp`, `https://mcp.exa.ai/mcp`, `https://api.keenable.ai/mcp`, etc.).
+- **Any other MCP-capable app or IDE** (such as Cursor, VS Code, Droid, Windsurf, Goose, or Cherry Studio): Add a Streamable HTTP / remote MCP server using the same hosted URL (`https://mcp.parallel.ai/mcp`, `https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa`, `https://api.keenable.ai/mcp`, etc.).
 
 Prefer a terminal? Connect a hosted remote MCP server in one command (or add the same URL to your client's MCP config):
 
 ```bash
-# Claude Code (keyless; use ?login on Exa for OAuth + Agent)
+# Claude Code (keyless; Exa URL opts into filters + Decisions — add ,agent_tools&login for OAuth + Agent)
 claude mcp add --transport http parallel https://mcp.parallel.ai/mcp
-claude mcp add --transport http exa https://mcp.exa.ai/mcp
+claude mcp add --transport http exa 'https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa'
 claude mcp add --transport http keenable https://api.keenable.ai/mcp
 
 # Command Code (add --scope user for all projects; run /mcp inside a session for OAuth/status)
 cmd mcp add --transport http --scope user parallel https://mcp.parallel.ai/mcp
-cmd mcp add --transport http --scope user exa https://mcp.exa.ai/mcp
+cmd mcp add --transport http --scope user exa 'https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa'
 
 # OpenCode (add --global for all projects; check status with `opencode mcp list` or `/mcps`)
 opencode mcp add parallel --global --url https://mcp.parallel.ai/mcp
-opencode mcp add exa --global --url https://mcp.exa.ai/mcp
+opencode mcp add exa --global --url 'https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa'
 ```
 
 - **Codex CLI:** Use `codex mcp add <name> --url <url>` (for keyless Keenable in Codex, use `https://api.keenable.ai/mcp-public`).
@@ -80,6 +80,7 @@ Use my connected external search provider (not built-in web search) to build a m
 **How to confirm it worked:**
 - Look at the tool activity pill above the answer: you should see the provider's name (such as **Exa**, **Parallel**, or **Keenable**) or a tool name like `web_search_exa`, `web_search`, or `search_web_pages`—not a generic "Searched the web" label.
 - Open two returned links and verify the company details match what the assistant wrote.
+- **10-second calibrated-decisions check:** Ask *"Which tools are exposed on my connected Exa, Parallel, or Perplexity MCP servers right now?"* Look for `web_search_advanced_exa` (Exa Decisions — missing on bare `mcp.exa.ai/mcp` and 1-click directory connectors), `web_decisions` (Parallel — missing on 1-click directory connectors), or `perplexity_context` (Perplexity — supports 1–5 yes/no `criteria`).
 
 ## Choose an access route
 
@@ -90,7 +91,7 @@ Every provider below offers a hosted remote MCP server, which is the simplest cr
 
 | Provider | Hosted MCP URL | Auth & free-access boundary | Official setup docs |
 | --- | --- | --- | --- |
-| **Exa** | `https://mcp.exa.ai/mcp` (`?login` for OAuth) | No-account ("keyless") Search/Fetch at free limits (requires direct IPv4; add `?tools=...,web_search_advanced_exa` for filters & Decisions). Free account gives **$10/mo credits + $10 bonus (no card)** and unlocks Agent. | [Exa MCP](https://exa.ai/docs/reference/exa-mcp) |
+| **Exa** | `https://mcp.exa.ai/mcp` (opt-in URL for filters & Decisions: `?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa`; add `,agent_tools&login` for OAuth + Agent) | Bare URL and 1-click connectors expose Search/Fetch only. Opting into `web_search_advanced_exa` works keyless (direct IPv4) or authenticated. Free account gives **$10/mo credits + $10 bonus (no card)** and unlocks Agent. | [Exa MCP](https://exa.ai/docs/reference/exa-mcp) |
 | **Parallel** | `https://mcp.parallel.ai/mcp` (`?login` for OAuth) | **No account / no key** for Search, Fetch, Decisions, `fast` Image Search, free public registries, and `fast` Places. Sign in for `web_research`, Shopping, Flights, and Hotels ($5/mo credits with card on file). | [Parallel MCP](https://docs.parallel.ai/integrations/mcp/quickstart) |
 | **Keenable** | `https://api.keenable.ai/mcp` (`/mcp-oauth` for browser sign-in; `/mcp-public` for no-account Codex/Antigravity) | No-account ("keyless"): shared per-IP hourly limits (may change). Free account (no card): **100,000 req/mo** with no hourly cap. | [Keenable MCP](https://docs.keenable.ai/mcp-server) |
 | **Octen** | `https://mcp.octen.ai/mcp` (or `?toolsets=search` for search/extract only) | Requires account sign-in (also in Claude Directory as `OctenAI` and ChatGPT Plugins) or API key. New accounts start with **$5 free balance**. | [Octen MCP](https://docs.octen.ai/integrations/octen-mcp-server) |
@@ -110,7 +111,7 @@ Skip this section if 1-click connectors already cover what you need.
 ### Provider CLIs & custom MCP options
 
 - **Provider CLIs:** Agents with terminal access can combine MCP with a provider's CLI (for example, [Parallel CLI](https://docs.parallel.ai/integrations/cli) for `FindAll` list-building, `keenable configure-mcp --all`, or [Octen CLI](https://docs.octen.ai/integrations/octen-cli) (`octen configure-mcp --all` and direct search/extract commands)).
-- **Custom tool lists & headers:** Exa (`?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa,agent_run`), Parallel (`?tools=...` plus `x-parallel-mcp-config`), and Octen (`?toolsets=search` or `?tools=...`) let power users customize exposed tools and defaults. Keep API keys in environment variables, never in prompts or checked-in repo files.
+- **Custom tool lists & headers:** Exa (`?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa,agent_tools&login` — omit `,agent_tools&login` for keyless Search/Fetch/Decisions), Parallel (`?tools=...` plus `x-parallel-mcp-config`), and Octen (`?toolsets=search` or `?tools=...`) let power users customize exposed tools and defaults. Quote URLs containing `?` or `&` in shells, and keep API keys in environment variables—never in prompts or repo files.
 - <span id="verify-ultra-controls-before-starting"></span>**Budget controls for delegated runs:** Before launching high-effort provider research (such as Exa Agent Ultra or Parallel Deep Research), inspect whether your MCP integration exposes budget or stop controls. A spending cap written in prompt text is not an enforced API limit.
 
 ### Optional `AGENTS.md` / `CLAUDE.md` snippet

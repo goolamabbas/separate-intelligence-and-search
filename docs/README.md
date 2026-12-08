@@ -6,11 +6,11 @@
 
 Choose the best intelligence you can afford (from a free chat plan or a $1–$10/month workspace to a $20–$200/month frontier subscription) and never let that choice restrict the web coverage or datasets you can reach. Dedicated search providers plug into any of them for free or pennies, and you only pay for deeper search or commercial datasets if and when you need them.
 
-Flagship AI assistants already ship with capable built-in web search for quick lookups. Dedicated research providers become valuable when you need wider market coverage, structured company or registry records, stricter date and domain controls, or better search inside any MCP-capable app or lower-cost workspace.
+Flagship AI assistants already ship with capable built-in web search for quick lookups. Dedicated research providers become valuable when you need wider market coverage, structured company or registry records, calibrated probability checks over conflicting pages, stricter date and domain controls, or better search inside any MCP-capable app or lower-cost workspace.
 
 Start with one provider that fits your app and question, verify that it actually ran, and inspect the links it returns. You do not need the optional routing skill to use any provider.
 
-**Guide refreshed:** 30 November 2026. Check each provider's linked documentation for live schemas and current rates.
+**Guide refreshed:** 8 December 2026. Check each provider's linked documentation for live schemas and current rates.
 
 ## How the guide is organized
 
@@ -33,9 +33,10 @@ Pick the page that matches where you are:
 
 ### Source retrieval vs. provider-written answers
 
-Most providers offer two distinct kinds of operations:
+Most providers offer up to three distinct kinds of operations:
 
 - **Search and fetch (retrieval):** The provider finds relevant pages or structured records and hands the evidence to your chosen model to read and write the answer. This is the right default when you want your own assistant doing the reasoning.
+- **Calibrated decisions (judgment over evidence):** Rather than dumping raw text into a chat model that sounds 100% confident even on thin or conflicting pages, specialized decision layers (Parallel `web_decisions`, Exa Decisions, or Perplexity Context `criteria`) return calibrated probabilities—or explicit refusals—so your assistant knows what the live web actually supports before recommending or searching deeper.
 - **Agent or research modes (provider-side synthesis):** The provider runs its own internal model and workflow to produce a report, structured table, or cited answer (for example, Exa Agent, Parallel `web_research` / Deep Research, or Perplexity Ask / Reason / Research). These can be powerful for deep multi-step work, but they use the provider's model rather than yours and often carry higher per-run charges.
 
 ![Source preparation and provider-generated analysis are distinct operations; inspect the selected output mode.](assets/source-processing-and-answer-generation.svg)
