@@ -208,6 +208,8 @@ You do not need JSON, code syntax, or numeric formulas—the assistant translate
 2. **Ask closed questions** (yes/no probabilities, a pick among clear options, or a 0-to-3 rating, plus a quick check on whether the sources actually covered every point)—not open-ended summaries.
 3. **Say how cautious to be in normal words** (*"only recommend strong, high-confidence matches, rule out clear fails, and flag anything uncertain so we can double-check it"*—only add an exact number like 85%+ if you want a strict cutoff).
 
+*With the optional `multi-provider-research` skill (`v0.12.11+`) installed, you can omit the bracketed tool names below—the skill automatically triggers Exa Decisions, Parallel `web_decisions`, or Perplexity Context `criteria` when it sees shortlist-screening or likelihood-check intent.*
+
 ### Screen a shortlist with probability thresholds
 
 Pairs with **[Exa Decisions](choosing-providers.md#exa)** (when you want domain/date filters plus ranked links alongside the scores) or **[Parallel `web_decisions`](choosing-providers.md#parallel)** (no-account standalone screening on `mcp.parallel.ai/mcp`). Prevents chat models from drifting between item #1 and item #8.
