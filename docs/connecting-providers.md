@@ -64,7 +64,7 @@ opencode mcp add parallel --global --url https://mcp.parallel.ai/mcp
 opencode mcp add exa --global --url 'https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa'
 ```
 
-- **Codex CLI:** Use `codex mcp add <name> --url <url>` (for keyless Keenable in Codex, use `https://api.keenable.ai/mcp-public`).
+- **Codex CLI & ChatGPT Desktop Work tab (`~/.codex/config.toml`):** Use `codex mcp add <name> --url <url> --bearer-token-env-var <ENV_VAR>` (for example `EXA_API_KEY` or `PARALLEL_API_KEY` in `~/.zshenv`). Prefer `bearer_token_env_var` over `env_http_headers` so ChatGPT Desktop's Work tab uses Bearer auth cleanly instead of falling back to an empty OAuth keychain entry. For keyless Keenable in Codex, use `https://api.keenable.ai/mcp-public`.
 - **Claude Code plugin:** Exa is also available as an official plugin (`claude plugin install exa@claude-plugins-official`).
 - **OpenCode native web search (quick shortcut vs. MCP):** For quick single-provider lookups without MCP, OpenCode natively supports Exa (`EXA_API_KEY`) and Parallel (`PARALLEL_API_KEY`) via `/connect` or environment variables—see [OpenCode Web Search](https://opencode.ai/docs/websearch/). For multi-page research, government/PDF reading, or combining two providers in one session, connect them via **MCP** instead (see our [OpenCode A/B/C/D worked example](https://goolamabbas.github.io/separate-intelligence-and-search/guide/clean-energy-case-study/#what-this-4-arm-test-separated)).
 - **No-account ("keyless") vs. OAuth note:** Keyless endpoints (no account or API key needed: `mcp.parallel.ai/mcp`, `mcp.exa.ai/mcp`, `api.keenable.ai/mcp`) connect without signing in. If a client flags `needs authentication` or you want an account's free monthly allowance, switch to the `?login` URL and sign in via `/mcp` (Command Code) or `/mcps` (OpenCode). Note that Command Code hides MCP tools while in `plan` mode.
@@ -87,6 +87,13 @@ Use my connected external search provider (not built-in web search) to build a m
 <span id="keenable-connection-readiness"></span>
 <span id="parallel-connection-readiness"></span>
 <span id="octen-setup"></span>
+Most readers start at **Level 1** (30-second 1-click connectors) and upgrade to **Level 2** (custom hosted MCP URL) when they want calibrated decisions, free public registries, or advanced filters:
+
+| Stage | How you connect | What you get on Exa & Parallel |
+| --- | --- | --- |
+| **Level 1: 30-second start** *(all free plans)* | 1-click directory plugin or connector | Wider web coverage, clean PDF/page fetch, and Exa company/people records—enough for the `6 -> 15` roaster and `15 -> 34` startup tests. |
+| **Level 2: Full capability** *(Claude Free & MCP apps; paid ChatGPT web)* | Custom hosted MCP URL (`mcp.parallel.ai/mcp` and Exa `?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa`) | Unlocks **Calibrated Decisions** (Exa Decisions + Parallel `web_decisions`), **free public registries** (ClinicalTrials.gov, PubMed), **Places & Image Search**, and **Exa domain/date/category/freshness filters**. |
+
 Every provider below offers a hosted remote MCP server, which is the simplest cross-app setup because you do not need to run a local process.
 
 | Provider | Hosted MCP URL | Auth & free-access boundary | Official setup docs |
@@ -98,11 +105,12 @@ Every provider below offers a hosted remote MCP server, which is the simplest cr
 | **Perplexity** | `https://api.perplexity.ai/mcp` | Requires OAuth sign-in or API key billed to a **funded API organization** (consumer Pro does not cover MCP/API). | [Perplexity MCP](https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server) |
 | **X (optional)** | `https://api.x.com/mcp?read_only=true` or `xurl` | Read-only MCP omits write tools; requires X OAuth scopes and developer account billing. | [X MCP](https://docs.x.com/tools/mcp) · [xurl](https://github.com/xdevplatform/xurl) |
 
-### Troubleshooting the 3 most common hiccups
+### Troubleshooting common hiccups
 
 1. **Assistant still used built-in search:** Start a brand-new chat, confirm the connector is toggled on in that chat, and name the provider explicitly in your prompt (e.g., *"Use Exa Search..."*).
-2. **403 / 429 on keyless Exa MCP:** Keyless Exa requires direct IPv4 and uses shared free rate limits. Switch to OAuth (`https://mcp.exa.ai/mcp?login`) or create a free API key ($10/mo credits, no card).
+2. **403 / 429 on keyless Exa MCP:** Keyless Exa requires direct IPv4 and uses shared free rate limits. Switch to OAuth (`&login`) or create a free API key ($10/mo credits, no card).
 3. **Tools missing after editing a config file:** Fully restart your app or reload MCP servers, and check whether an explicit `?tools=...` query parameter replaced the server's default tool list.
+4. **ChatGPT custom MCP naming, `@`, and Work vs. Chat tabs:** ChatGPT reserves exact directory names like `Exa`—give a custom Exa MCP plugin a distinct name (such as `Exa Advanced`), install it under **Plugins**, and select it with `@` in a fresh regular chat. In ChatGPT Desktop, the **Work** tab reads local `~/.codex/config.toml` (use `bearer_token_env_var` rather than `env_http_headers`), whereas the **Chat** tab uses cloud **Plugins**.
 
 ## Advanced setup (agents with local file access, custom MCP, and project rules)
 
