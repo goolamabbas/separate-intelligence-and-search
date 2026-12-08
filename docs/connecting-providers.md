@@ -122,6 +122,22 @@ Skip this section if 1-click connectors already cover what you need.
 - **Custom tool lists & headers:** Exa (`?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa,agent_tools&login` — omit `,agent_tools&login` for keyless Search/Fetch/Decisions), Parallel (`?tools=...` plus `x-parallel-mcp-config`), and Octen (`?toolsets=search` or `?tools=...`) let power users customize exposed tools and defaults. Quote URLs containing `?` or `&` in shells, and keep API keys in environment variables—never in prompts or repo files.
 - <span id="verify-ultra-controls-before-starting"></span>**Budget controls for delegated runs:** Before launching high-effort provider research (such as Exa Agent Ultra or Parallel Deep Research), inspect whether your MCP integration exposes budget or stop controls. A spending cap written in prompt text is not an enforced API limit.
 
+### Let your local agent audit and fix your MCP setup
+
+Configuring multiple search providers cleanly across desktop apps and terminals is tedious because each app handles plugins, OAuth, and environment variables differently. If you use a local agent (such as Claude Code, Codex, Droid, Grok Build, OpenCode, or Command Code), paste this prompt and let it inspect your configs first—without changing anything until you approve:
+
+```text
+Audit my local MCP setup for [list the AI apps you use, e.g. Codex / ChatGPT Desktop Work tab, Grok Build Desktop & TUI, Droid, Claude Code, OpenCode, or Command Code] across the search providers I want to use: [Exa, Parallel, Keenable, Octen, Perplexity, and authenticated X].
+
+1. Inspect my local MCP config files, plugin overrides, and disabled-server lists—never print any API keys, tokens, or secrets.
+2. Check whether each provider exposes its full tool set rather than a stripped 1-click default:
+   - Exa: confirm advanced search and Exa Decisions are enabled (opt-in URL with web_search_advanced_exa, not the bare URL or a shadowing plugin).
+   - Parallel: confirm standalone decisions and free public registries are exposed (direct mcp.parallel.ai/mcp, not a Search-only directory plugin).
+   - Keenable, Octen, Perplexity, and X: confirm each is healthy and check whether duplicate plugin and user MCP entries are colliding or doubling tool counts.
+3. Catch common auth clashes: static Authorization headers overriding saved OAuth tokens, API keys placed under env instead of headers on HTTP servers, hardcoded keys that can use environment variables (prefer bearer_token_env_var in Codex), or OAuth clashes on keyless Keenable (/mcp-public).
+4. Run each app's built-in MCP doctor or list command (or a read-only tool-list check) and give me a clean summary table plus exact proposed fixes before changing any config file.
+```
+
 ### Optional `AGENTS.md` / `CLAUDE.md` snippet
 
 If you use a project-based agent with the optional `multi-provider-research` skill, you can add this short block to your project instructions file (`AGENTS.md` or `CLAUDE.md`) so the agent respects provider restrictions and skips the skill on unrelated tasks:
