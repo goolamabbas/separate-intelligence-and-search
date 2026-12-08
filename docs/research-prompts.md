@@ -154,10 +154,10 @@ Use Exa Agent with [Similarweb / Fiber / Financial Datasets / Baselayer / Partic
 
 ### Look up a structured registry record
 
-Uses [Parallel's vertical tools](choosing-providers.md#parallel) (`find_verticals` -> `search_vertical`) to query live public registries directly—including **ClinicalTrials.gov**, **PubMed**, **bioRxiv**, **ChEMBL**, and **CMS Medicare** for **free**—instead of relying on second-hand blog posts. *(Requires Parallel’s direct MCP 2.0 URL `https://mcp.parallel.ai/mcp`, not the legacy Search-only directory connector.)*
+Uses [Parallel's public registry tools](choosing-providers.md#parallel) (`find_verticals` -> `search_vertical`) to query live public registries directly—including **ClinicalTrials.gov**, **PubMed**, **bioRxiv**, **ChEMBL**, and **CMS Medicare** for **free**—instead of relying on second-hand blog posts. *(Requires Parallel’s direct MCP 2.0 URL `https://mcp.parallel.ai/mcp`, not the legacy Search-only directory connector.)*
 
 ```text
-Use Parallel's vertical dataset tools (not web search) to list all active Phase 3 Type 2 diabetes clinical trials currently recruiting in India on ClinicalTrials.gov. Check the matching tool and its price first, give the total count returned by the registry, and list each trial's NCT ID, title, sponsor, start date, and direct clinicaltrials.gov link. If vertical tools are unavailable on this connection, stop and tell me.
+Use Parallel's public registry dataset tools (not web search) to list all active Phase 3 Type 2 diabetes clinical trials currently recruiting in India on ClinicalTrials.gov. Check the matching tool and its price first, give the total count returned by the registry, and list each trial's NCT ID, title, sponsor, start date, and direct clinicaltrials.gov link. If those registry tools are unavailable on this connection, stop and tell me.
 ```
 
 ### Check what the web or a page said before a past date
@@ -192,6 +192,49 @@ For high-effort research runs ([Exa Agent Ultra](choosing-providers.md#when-agen
 I want a deep multi-source investigation using [Exa Agent Ultra / Parallel Deep Research / Perplexity Research] on: [my research question]. Before starting the run, check whether this connection exposes a spending or effort cap and confirm the expected cost boundary with me (target max: [$X]). Once complete, separate verified primary evidence from provider-generated synthesis and flag remaining gaps.
 ```
 
+## Calibrated decisions (judgment over evidence)
+
+Ordinary search prompts rarely trigger calibrated decision tools—even when connected in Claude or ChatGPT—because providers wait for explicit probability, choice, or rubric questions. Three providers in this guide support calibrated decisions, each at a different stage:
+
+| Provider & tool | Where it runs | Best fit |
+| --- | --- | --- |
+| **Parallel (`web_decisions`)** | Standalone search-and-decide tool on no-account `mcp.parallel.ai/mcp` | Quick no-account judgments (up to 100 questions + citations) without configuring search filters. |
+| **Exa (`web_search_advanced_exa` `decisions`)** | Uniquely integrated directly into Search (`?tools=...,web_search_advanced_exa` or signed in) | Filtered Search (domain, date, category, freshness) returning both ranked results and up to 100 calibrated answers in one call at `$0` extra Search charge. |
+| **Perplexity (`perplexity_context` `criteria`)** | Integrated into known-URL Fetch (funded API org) | Yes/no scoring over 1–50 specific URLs you already hold, without running web search. |
+
+You do not need to write JSON. Write your prompt in plain English with three ingredients:
+
+1. **Pin the subject by domain** (for example, `playwright.dev` or `gov.uk/eta`) so unrelated lookalikes do not dilute the score.
+2. **Ask closed questions** (`yes/no` probability, fixed `choice` buckets, or a `0–3` rubric `score`, plus an `evidence_sufficiency` check)—not open-ended summaries or raw fact lookups.
+3. **State a three-band action rule:** pass or act at `>= 0.85`, reject below `0.30`, and run a targeted follow-up or inspect primary sources for anything between `0.30` and `0.85` (or an explicit `refusal`).
+
+### Screen a shortlist with probability thresholds
+
+Pairs with **[Exa Decisions](choosing-providers.md#exa)** (when you want domain/date filters plus ranked links alongside the scores) or **[Parallel `web_decisions`](choosing-providers.md#parallel)** (no-account standalone screening on `mcp.parallel.ai/mcp`). Prevents chat models from drifting between item #1 and item #8.
+
+```text
+Use [Exa Decisions on web_search_advanced_exa / Parallel web_decisions] to screen these candidates: [list 4–6 tools, startups, or vendors with their website domains]. Evaluate every candidate on the exact same criteria:
+1. [Yes/no criterion, e.g. actively maintained in 2026]
+2. [Yes/no criterion, e.g. permissive open-source license (MIT/Apache/BSD, not AGPL/GPL)]
+3. [0–3 rubric score, e.g. production maturity from 0 = abandoned to 3 = widely adopted standard]
+4. Evidence sufficiency (0–3): how completely the retrieved pages establish criteria 1–3.
+
+Apply this threshold rule: PASS only if criteria 1 and 2 are >= 0.85 and criterion 3 is >= 2.0/3; AUTO-REJECT if any required yes/no criterion is < 0.30; FLAG anything between 0.30 and 0.85 (or refusal) for a targeted follow-up search. Return a compact comparison table with probabilities and top source links.
+```
+
+### Check a fast-changing policy or rule for hidden catches
+
+Pairs with **[Exa Decisions](choosing-providers.md#exa)**, **[Parallel `web_decisions`](choosing-providers.md#parallel)**, or **[Perplexity Context `criteria`](choosing-providers.md#perplexity)** (when you already have the exact official policy URLs). Useful for travel/visa rules, fee hikes, warranties, or software licensing changes where older blog posts contradict current official notices.
+
+```text
+Use [Exa Decisions on web_search_advanced_exa / Parallel web_decisions / Perplexity Context with criteria on these official URLs] to verify the current [month/year] rules for [policy or rule, e.g. UK ETA and EU ETIAS entry requirements for a US tourist visiting London and Paris]. Evaluate these closed questions strictly as of today:
+1. [Yes/no: Is Requirement A currently enforced today?]
+2. [Choice: What is the current official fee tier — Option A, Option B, Option C, or Free?]
+3. [Yes/no: Does Exception X still apply?]
+4. Evidence sufficiency (0–3): do official or current sources clearly establish all points without conflicting dates?
+
+Treat any score between 0.30 and 0.85 (or low evidence sufficiency) as unsettled, run one targeted follow-up on official government or vendor pages for unsettled points only, and link every primary source.
+```
 ## Using the optional routing skill
 
 If you installed the optional **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill in any app or agent that supports skills, keep your prompts short—the skill already supplies the routing and verification rules.
