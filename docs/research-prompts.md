@@ -196,7 +196,16 @@ I want a deep multi-source investigation using [Exa Agent Ultra / Parallel Deep 
 
 ## Calibrated decisions (judgment over evidence)
 
-Calibrated decision layers return probabilities—or refuse when sources disagree—inside a search or fetch call so shortlists stay consistent and policy checks catch hidden exceptions. Requires a [hosted MCP URL](connecting-providers.md#choose-an-access-route):
+Calibrated decision layers shift the question from **"tell me about X"** to **"given live web evidence, classify, qualify, or score X with confidence I can act on."** Instead of dumping raw snippets into your assistant and hoping it notices thin or conflicting sources, you describe the criteria in plain English (no JSON required) and get back calibrated probabilities—or explicit refusals—so your assistant acts on high-confidence matches, drops clear fails, and re-searches or flags the uncertain middle band.
+
+Five classes of questions this unlocks:
+- **Entity status & classification:** *"Still independent, acquired, or shut down?"* or *"Does it primarily sell to businesses?"*
+- **Qualification & fit scoring:** *"How central is AI to its positioning (0–3)?"* or *"Which funding stage best matches?"*
+- **Self-checking research loops:** *"How strongly do these results answer my question?"*—automatically re-search or widen domains when confidence is low instead of summarizing thin snippets.
+- **Risk, compliance & hidden-catch signals:** *"Any public litigation or regulatory action in the last 3 years?"* or *"Does this policy have an exception that changes my plan?"*
+- **Threshold-gated shortlist filtering:** *"Only surface candidates with strong fit and complete evidence; flag anything uncertain."*
+
+Requires a [hosted MCP URL](connecting-providers.md#choose-an-access-route) (for deeper Exa Decisions workflows and API pipelines, see the [Exa Decisions guide](https://goolamabbas.github.io/curated-skills/skills/exa-decision/index.html)):
 
 | Provider & tool | Access & pricing | Best fit |
 | --- | --- | --- |
