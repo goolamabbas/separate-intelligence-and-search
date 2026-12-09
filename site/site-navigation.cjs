@@ -36,9 +36,7 @@ function visit(dir) {
     }).join('');
     html = html.replace(/(<nav class="guide-nav"[^>]*>)[\s\S]*?<\/nav>/g, `$1${nav}</nav>`);
     html = html.replace(/(<details class="mobile-navigation">[\s\S]*?<\/summary>)<nav[^>]*>[\s\S]*?<\/nav>/g, `$1<nav aria-label="Guide pages">${nav}</nav>`);
-    if (current.includes('exa-ultra-case-study')) {
-      html = html.replace('<article>', `<details class="mobile-navigation"><summary>Explore the guide <span>+</span></summary><nav aria-label="Guide pages">${nav}</nav></details><article>`);
-    }
+
     // All internal navigation stays inside this build, including a localhost preview.
     html = html.replace(/<a\b([^>]*\bhref="([^"]+)"[^>]*)>([\s\S]*?)<\/a>/g, (whole,attrs,href,content) => {
       if (!href.startsWith(base.href)) return whole;
@@ -51,9 +49,7 @@ function visit(dir) {
     // Same-page permalinks are not external destinations either.
     html = html.replace(/(Link to this example) ↗/g,'$1');
     html = html.replace('</head>', `<link rel="icon" type="image/svg+xml" href="${relative(current,base.href+'favicon.svg')}"><style>.guide-nav a{padding:8px 10px}.guide-nav .nav-label{margin-bottom:10px}.template-status{font-size:12px;color:var(--muted);margin:4px 0 14px}.mobile-navigation .nav-label{display:none}</style></head>`);
-    if (current === 'guide/research-prompts/index.html') {
-      html = html.replace('Harness-neutral research prompts for everyday questions, specific providers, and deeper investigations.','Research prompts for everyday questions, specific providers, and deeper investigations.');
-    }
+
     fs.writeFileSync(f,html);
   }
 }
