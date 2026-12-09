@@ -136,6 +136,47 @@ if (patternCount !== 28) {
   errors.push(`_site/guide/research-prompts/index.html: expected 28 indexed prompts, found ${patternCount}`);
 }
 
+// 7. Rendered-HTML Markdown leaks, retired terminology drift, and homepage H1/title/OG parity
+for (const f of htmlFiles) {
+  const rel = path.relative(siteDir, f);
+  if (retiredRelPaths.has(rel)) continue;
+  const html = fs.readFileSync(f, 'utf8');
+  const noCode = html.replace(/<pre\b[^>]*>[\s\S]*?<\/pre>/gi, '').replace(/<code\b[^>]*>[\s\S]*?<\/code>/gi, '');
+  for (const m of noCode.matchAll(/<(title|h[1-3])\b[^>]*>([\s\S]*?)<\/\1>/gi)) {
+    const visible = m[2].replace(/<[^>]+>/g, '');
+    if (visible.includes('`')) {
+      errors.push(`${rel}: literal backtick inside <${m[1]}> (${visible.slice(0, 80)})`);
+    }
+  }
+  const strayItalic = noCode.match(/\*\([^)<>\n]{3,160}\)\*/);
+  if (strayItalic) {
+    errors.push(`${rel}: unrendered Markdown italic in HTML (${strayItalic[0].slice(0, 80)})`);
+  }
+}
+
+const retiredTermRe = /\b(Level\s+[12]|Grok\s+Bot|harness-neutral)\b/gi;
+const driftFiles = [
+  path.join(root, 'README.md'),
+  ...fs.readdirSync(path.join(root, 'site')).filter((n) => n.startsWith('build') && n.endsWith('.cjs') && n !== 'build-retired-pages.cjs').map((n) => path.join(root, 'site', n)),
+  ...fs.readdirSync(path.join(root, 'docs')).filter((n) => n.endsWith('.md')).map((n) => path.join(root, 'docs', n)),
+];
+for (const df of driftFiles) {
+  const lines = fs.readFileSync(df, 'utf8').split('\n');
+  lines.forEach((line, idx) => {
+    const matches = [...line.matchAll(retiredTermRe)];
+    if (matches.length > 0) {
+      errors.push(`${path.relative(root, df)}:${idx + 1}: retired phrasing drift (${matches.map((x) => x[0]).join(', ')})`);
+    }
+  });
+}
+
+const normHeading = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().toLowerCase();
+const homeH1 = indexHtml.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1];
+const homeTitle = indexHtml.match(/<title>([\s\S]*?)<\/title>/i)?.[1];
+const homeOgTitle = indexHtml.match(/<meta\s+property="og:title"\s+content="([^"]+)"/i)?.[1];
+if (!homeH1 || !homeTitle || !homeOgTitle || normHeading(homeH1) !== normHeading(homeTitle) || normHeading(homeH1) !== normHeading(homeOgTitle)) {
+  errors.push(`_site/index.html: homepage <h1>, <title>, and og:title must stay aligned (h1="${homeH1 || ''}", title="${homeTitle || ''}", og:title="${homeOgTitle || ''}")`);
+}
 if (errors.length > 0) {
   console.error(`Site QA FAILED with ${errors.length} error(s):`);
   for (const e of errors) console.error(' -', e);
