@@ -1,0 +1,185 @@
+{
+  "audit_id": "uk-startups-2026-12-08",
+  "checked_at": "2026-12-08",
+  "method": "Independent verification of 5 strict qualifying UK AI startups from exa-search.json (3 overlaps with Claude Code built-in + 2 additional strong qualifiers) using Parallel web_search/web_fetch and Keenable search_web_pages against LinkedIn, Companies House, Y Combinator, PitchBook, Dealroom, TipRanks, ICAEW, and company announcements.",
+  "companies": [
+    {
+      "company": "Diligent",
+      "website": "https://godiligent.ai/",
+      "overlap_with_claude_code": true,
+      "exa": {
+        "founded": 2023,
+        "employees": 18,
+        "yoy_growth": "+157.1%",
+        "yoy_delta_people": "+11",
+        "implied_prior_year_headcount": 7,
+        "funding_reported": "USD 3,060,300 (Seed $2.4M Mar 2026)"
+      },
+      "independent_sources": [
+        {
+          "source": "LinkedIn (linkedin.com/company/101573469)",
+          "date": "2026-05-21",
+          "finding": "19 employees listed on LinkedIn."
+        },
+        {
+          "source": "TipRanks Private Companies (tipranks.com/private-companies/diligent-ai)",
+          "date": "2026-11-30",
+          "finding": "19 employees as of Nov 30, 2026 (4,321 LinkedIn followers vs Exa 4,281)."
+        },
+        {
+          "source": "Y Combinator (ycombinator.com/companies/diligent)",
+          "date": "2026",
+          "finding": "YC Summer 2023 batch, active and hiring (2 open roles); earlier YC profile snapshot showed 10 team members (cited by Arm A)."
+        },
+        {
+          "source": "Company blog & PitchBook",
+          "date": "2026-03-04",
+          "finding": "$2.5M ($2.95M on PitchBook) Seed round led by Speedinvest & Shapers with YC participation."
+        }
+      ],
+      "headcount_verdict": "Accurate (18 vs 19 on LinkedIn/TipRanks; within 1 person).",
+      "growth_verdict": "Corroborated (+157.1% YoY / ~7 -> 18 aligns with YC ~10 earlier snapshot growing to 19 following March 2026 Seed round).",
+      "overall_status": "verified"
+    },
+    {
+      "company": "Condukt",
+      "website": "https://condukt.co/",
+      "overlap_with_claude_code": true,
+      "exa": {
+        "founded": 2023,
+        "employees": 25,
+        "yoy_growth": "+2400.0%",
+        "yoy_delta_people": "+24",
+        "mom_growth": "+8.7%",
+        "implied_prior_year_headcount": 1,
+        "funding_reported": "Seed USD 10.0M (Nov 2025), Seed GBP 2.5M (Apr 2024)"
+      },
+      "independent_sources": [
+        {
+          "source": "Condukt blog & Lightspeed Venture Partners (condukt.co/company/blog/funding)",
+          "date": "2025-11-18",
+          "finding": "Announced $10M seed round; explicitly states \"Started in May 2023 and operating quietly in stealth until now\" across London and Porto."
+        },
+        {
+          "source": "Companies House (CRN 14526763, CONDUKT LTD) via Alion/Endole",
+          "date": "2025",
+          "finding": "Incorporated 7 Dec 2022; 2025 UK Companies House filing reports 10 employees (UK entity only, excluding Porto team)."
+        },
+        {
+          "source": "PitchBook & Dealroom",
+          "date": "2026-09 to 2026-11",
+          "finding": "PitchBook reports 20 employees (Sep 2026); Dealroom reports 19 employees (Nov 2026)."
+        },
+        {
+          "source": "LinkedIn (cited in Arm A, Dec 2026)",
+          "date": "2026-12",
+          "finding": "26 employees on LinkedIn."
+        }
+      ],
+      "headcount_verdict": "Accurate (25 vs 26 on LinkedIn; slightly ahead of lagging PitchBook 20 / Dealroom 19 snapshots).",
+      "growth_verdict": "Base-effect distortion: +2400.0% (1 -> 25) is a stealth-mode LinkedIn artifact. Condukt exited stealth in Nov 2025, when staff publicly listed Condukt on LinkedIn; Companies House already showed 10 UK employees in 2025. Rapid post-seed hiring is real, but +2400% should not be cited raw without noting the 1->25 stealth base effect.",
+      "overall_status": "headcount_verified_yoy_base_effect_distorted"
+    },
+    {
+      "company": "Vivox AI",
+      "website": "https://vivox.ai/",
+      "overlap_with_claude_code": true,
+      "exa": {
+        "founded": 2024,
+        "employees": 9,
+        "yoy_growth": "+33.3%",
+        "yoy_delta_people": "+2",
+        "implied_prior_year_headcount": 6,
+        "funding_reported": "not listed in call_1"
+      },
+      "independent_sources": [
+        {
+          "source": "LinkedIn (linkedin.com/company/105801156)",
+          "date": "2026-11-19",
+          "finding": "8 employees on LinkedIn (matches Arm A)."
+        },
+        {
+          "source": "Companies House / The Gazette / BritDB (CRN 15567874, DIGITAL INTELLIGENT SOLUTIONS LTD)",
+          "date": "2024-03-16",
+          "finding": "Active UK private limited company incorporated 16 March 2024 in London EC2A 4NE."
+        },
+        {
+          "source": "Seedtable & Tracxn & RegTech100",
+          "date": "2025-12 to 2026-03",
+          "finding": "$1.6M-$1.8M total funding raised (latest round Mar 2026); named to RegTech100 2026 (Dec 2025)."
+        }
+      ],
+      "headcount_verdict": "Accurate (9 vs 8 on LinkedIn; within 1 person).",
+      "growth_verdict": "Plausible with minor snapshot/rounding lag (+33.3%, +2 people implies 6->8 or 7->9; modest expansion consistent with a March 2024 seed-stage startup).",
+      "overall_status": "verified"
+    },
+    {
+      "company": "AuditBot",
+      "website": "https://auditbot.co/",
+      "overlap_with_claude_code": false,
+      "exa": {
+        "founded": 2024,
+        "employees": 10,
+        "yoy_growth": "+233.3%",
+        "yoy_delta_people": "+7",
+        "implied_prior_year_headcount": 3,
+        "funding_reported": "not listed in call_1"
+      },
+      "independent_sources": [
+        {
+          "source": "LinkedIn (linkedin.com/company/auditbot-ltd)",
+          "date": "2026-11-10",
+          "finding": "10 employees on LinkedIn (exact match to Exa)."
+        },
+        {
+          "source": "Companies House / OpenCompanies (CRN 15415170, AUDITBOT LTD)",
+          "date": "2025-06-30",
+          "finding": "Incorporated 16 Jan 2024; statutory accounts for FY ended 30 Jun 2025 report 2 employees."
+        },
+        {
+          "source": "AuditBot About page & ICAEW Accreditation Report",
+          "date": "2025-07 to 2026-11",
+          "finding": "Co-founded in 2024 by Jack Johnston & Shiran Wynter; ICAEW Technology Accredited since July 2025; ISO/IEC 27001:2022 certified."
+        }
+      ],
+      "headcount_verdict": "Exact match (10 vs 10 on LinkedIn).",
+      "growth_verdict": "Strongly corroborated by statutory filings: Companies House accounts show 2 average employees for FY ended Jun 2025, directly supporting Exa's +233.3% YoY (+7 people, ~3 -> 10) expansion into late 2026.",
+      "overall_status": "verified"
+    },
+    {
+      "company": "Sax AI",
+      "website": "https://hiresax.ai/",
+      "overlap_with_claude_code": false,
+      "exa": {
+        "founded": 2024,
+        "employees": 11,
+        "yoy_growth": "+57.1%",
+        "yoy_delta_people": "+4",
+        "mom_growth": "-8.3%",
+        "implied_prior_year_headcount": 7,
+        "funding_reported": "USD 1,700,000 (Seed Oct 2025)"
+      },
+      "independent_sources": [
+        {
+          "source": "LinkedIn (linkedin.com/company/103237680 / sax-ai)",
+          "date": "2026-11-01",
+          "finding": "12 employees on LinkedIn (note: older alias slug sax-technologies shows 8 employees). Exa's 11 with -8.3% MoM matches 12 -> 11 (-1/12 = -8.33%)."
+        },
+        {
+          "source": "Companies House / Endole (CRN 16190451, SAX AI LIMITED)",
+          "date": "2025-01-17",
+          "finding": "Incorporated 17 January 2025 in London (LinkedIn lists founded 2024; both qualify for >=2023)."
+        },
+        {
+          "source": "StartupSeeker",
+          "date": "2025-09",
+          "finding": "$1.7M raised (€1.5M Seed announced Sep 2025)."
+        }
+      ],
+      "headcount_verdict": "Accurate (11 vs 12 on Nov 2026 LinkedIn; Exa's -8.3% MoM directly reflects 12 -> 11).",
+      "growth_verdict": "Plausible (+57.1% YoY, ~7 -> 11 aligns with Sep 2025 €1.5M seed round and earlier 8-person sax-technologies profile).",
+      "overall_status": "verified"
+    }
+  ],
+  "summary_takeaway": "All 5 Exa current headcount figures match independent LinkedIn/directory counts within 0-1 employees. Four of five YoY growth figures are corroborated or plausible (AuditBot is directly backed by Companies House statutory accounts showing 2 employees in FY25 -> 10 in late 2026). Condukt's +2400.0% YoY is a classic stealth-to-public LinkedIn base-effect distortion (1 -> 25 after exiting stealth in Nov 2025, whereas Companies House already showed 10 UK employees in 2025) and must be caveated whenever cited."
+}

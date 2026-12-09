@@ -1,37 +1,37 @@
-# UK AI Compliance, KYC/AML & Accounting Startups (8 December 2026) — Verification Summary
+# UK AI Compliance, KYC/AML & Accounting Startups (8–9 December 2026) — Raw Log & Verification Summary
 
-This folder is a **verification summary** (not a full raw transcript log) comparing paid **Claude Code (`claude-opus-5-5`, built-in `WebSearch`/`WebFetch` only)** against a **single Exa company-index call (`web_search_exa`, `category:company`)** on the exact same market-map prompt (`BRIEF.txt`) on **8 December 2026**.
+This folder publishes sanitized raw transcripts (`transcript-claude-code-builtin.md`, `transcript-codex-exa-e2e.md`), a 5-company independent public spot-check (`growth-spotcheck.json`), and structured counts (`summary.json`) across **four** ways of running the exact UK startup market-map brief (`BRIEF.txt`):
 
-## Head-to-head results
+1. **Claude.ai Web built-in (`Claude Opus 5.5` medium, 9 Dec):** consumer web chat, web search ON, connectors OFF.
+2. **Claude Code CLI built-in (`claude-opus-5-5`, 8 Dec):** persistent coding agent, built-in `WebSearch` + `WebFetch` only, `--strict-mcp-config` empty.
+3. **Claude.ai Web + 1-click Exa directory connector (`Opus 5.5` medium, 9 Dec):** default signed-in directory plugin.
+4. **Scoped Exa Search MCP (`web_search_exa` / `web_search_advanced_exa`, 0 `agent_run`):** tested both as a **1-call raw index lookup** (`0.82 s`, 8 Dec) and **end-to-end inside Codex CLI (`gpt-6.2-sol`)** (`303.4 s`, 9 Dec, balancing 5 Accounting / 5 KYC-AML / 5 RegTech).
 
-| Metric | Claude Code built-in (`WebSearch` + `WebFetch`) | Exa 1-call (`web_search_exa`, `category:company`) |
-| --- | --- | --- |
-| **Model / engine** | `claude-opus-5-5` (aux `claude-haiku-5-5`), `--strict-mcp-config` empty | Exa Company Index (`web_search_exa`) |
-| **Turns / tool calls** | **74 turns / 73 calls** (`18` WebSearch + `55` WebFetch) | **1 call** |
-| **Wall-clock time** | **204.5 s** (3m 24s) | **0.82 s** (816 ms) |
-| **Direct run cost** | **$1.15** (`$1.1456`) | **1 Exa search call** (inside free starter credits) |
-| **Companies returned** | 15 | 20 (**19/20** live HTTP 200; 1 HTTP 503 excluded) |
-| **Strict qualifying startups** | **12** (3 judgement calls/excluded: `Falkin`, `Acorda`, `Balance`) | **16** (4 borderline/down excluded: `AI Kapital`, `eyeDP`, `Validat`, `ComplyControl`) |
-| **Overlap (`A ∩ B`)** | — | **3** (`Diligent`, `Condukt`, `Vivox AI`) |
-| **New unique strict qualifiers** | — | **13** (**25** combined unique strict qualifiers: `12 + 16 − 3`) |
-| **1-year (YoY) headcount growth** | **0 / 15** (`not found` on all 15) | **11 / 16** strict qualifiers (**+ 2 MoM = 13 / 16** tracked growth) |
+## Four-arm comparison
 
-## Side-by-side on the 3 overlapping startups
+| Arm | Strict qualifying startups | Verified 1-yr (YoY) growth | Wall-clock time & cost | Key finding |
+| --- | --- | --- | --- | --- |
+| **Claude.ai Web built-in** (`Opus 5.5` medium, 9 Dec) | 15 returned *(3 missing URLs, 4 missing headcounts, 4 ranges)* | **0 / 15 tracked** (`14/15` `not found`; 1 hand-estimated `≈ +188%` for Adclear) | Consumer chat | Explicitly stated *"LinkedIn blocks page reading and the data sites put headcount history behind a paywall."* |
+| **Claude Code built-in** (`Opus 5.5`, 8 Dec) | **12 / 15** *(3 borderline/excluded: `Falkin`, `Acorda`, `Balance`)* | **0 / 15** (`not found` on all 15) | **204.5 s** · 74 turns / 73 calls · **$1.15** | Did not fabricate growth; hit the same open-web paywall after 74 turns. |
+| **Claude.ai Web + 1-click Exa plugin** (`Opus 5.5` medium, 9 Dec) | 15 returned *(hit iteration cap)* | **10 / 15** YoY | **~195 s** · **60 searches · $0.50** | Reached LinkedIn-derived growth, **but** signed-in 1-click Exa exposes billable `agent_run` by default, so Claude escalated to a `high`-effort Agent run instead of ordinary Search. |
+| **Scoped Exa Search MCP** *(0 `agent_run`)* | **15 / 15** E2E Codex *(16 / 20 in 1 raw call, 19/20 HTTP 200)* | **13 / 15** E2E *(11 / 16 YoY + 2 MoM in 1 raw call)* | **303.4 s** E2E Codex (18 Search calls) · **0.82 s** raw 1-call (~`$0.007`, free starter credits) | Reaches structured company growth without silent `$0.50` Agent escalation; Codex E2E ran 18 queries to enforce a balanced 5/5/5 split and verify founding dates. |
 
-| Company | Website | Claude Code built-in | Exa 1-call |
+## Independent 5-company spot-check (`growth-spotcheck.json`)
+
+We independently checked all 3 overlap companies (`Diligent`, `Condukt`, `Vivox AI`) plus `AuditBot` and `Sax AI` against LinkedIn, UK Companies House, Y Combinator, PitchBook, Dealroom, and funding announcements:
+
+| Company | Exa headcount & YoY | Independent public evidence | Honest verdict |
 | --- | --- | --- | --- |
-| **Diligent** | `godiligent.ai` | 2023 · 10 emp (YC — stale) · `not found` | 2023 · **18 emp** · **+157.1% YoY** · `$3.06M` funding |
-| **Condukt** | `condukt.co` | 2023 · 26 emp (LI) · `not found` | 2023 · **25 emp** · **+2400.0% YoY** (`+8.7% MoM`) |
-| **Vivox AI** | `vivox.ai` | 2024 · 8 emp (LI) · `not found` | 2024 · **9 emp** · **+33.3% YoY** |
-
-## Transparent exclusions & notes
-
-- **Claude Code built-in (3 of 15 excluded from strict count):** `Falkin` (founding year unverified on startup/press pages), `Acorda` (fraud-signal network, not explicitly AI), and `Balance` (AI-enabled accounting firm rather than software for accounting teams). Claude Code did not fabricate growth figures and explicitly reported `not found` on all 15 rows.
-- **Exa 1-call (4 of 20 excluded from strict count):** `AI Kapital` (`aikapital.co.uk` returned HTTP 503; band-only headcount), `eyeDP` (general AI document verification rather than dedicated compliance/KYC/AML/accounting), `Validat Limited` (payment infrastructure + AML, AI not emphasized), and `ComplyControl` (`Xdata Group Ltd` product line/subsidiary). One included startup (`Firmcheck`, `+8.3% YoY`) is strong UK AML software for accountants with lighter AI framing (15 strict qualifiers if excluded).
-- **Reference check (`web_search_advanced_exa`):** A second 1-call reference check ran in `1.24s` and returned 18/20 identical entities (15 strict qualifiers) with deeper profile metadata; single-call `web_search_exa` already returned every required field.
-- **Estimate caveat:** Exa's headcount and growth figures are tracked profile estimates, not audited filings—verify key accounts before outreach.
+| **Diligent** (`godiligent.ai`) | **18** (`+157.1%` YoY) | LinkedIn/TipRanks Nov 2026: **19**; earlier YC S23: **10**; $2.5M–$2.95M Seed Mar 2026 | **Verified** (within 1 person; post-seed growth corroborated) |
+| **AuditBot** (`auditbot.co`) | **10** (`+233.3%` YoY) | LinkedIn Nov 2026: **10** (exact); Companies House CRN `15415170` FY25 accounts: **2 staff** | **Verified** (directly backed by statutory accounts) |
+| **Sax AI** (`hiresax.ai`) | **11** (`+57.1%` YoY, `-8.3%` MoM) | LinkedIn Nov 2026: **12**; Companies House CRN `16190451` (inc. Jan 2025) | **Verified** (matches LinkedIn `12 -> 11` MoM) |
+| **Vivox AI** (`vivox.ai`) | **9** (`+33.3%` YoY) | LinkedIn Nov 2026: **8**; Companies House CRN `15567874` (inc. Mar 2024) | **Verified** (within 1 person; plausible for seed team) |
+| **Condukt** (`condukt.co`) | **25** (`+2400.0%` YoY) | LinkedIn Dec 2026: **26**; Companies House CRN `14526763` FY25: **10 staff**; exited stealth Nov 2025 | **Headcount accurate (25 vs. 26); `+2400%` is a stealth-exit base effect** (`1 -> 25` public LinkedIn profiles, not 25× payroll). Do not cite raw without this caveat. |
 
 ## Files in this folder
 
-- `BRIEF.txt` — exact prompt run on both arms.
-- `summary.json` — structured counts, exclusions, overlap table, and live URL checks.
+- `BRIEF.txt` — exact prompt.
+- `summary.json` — structured metrics across all four arms and exclusions.
+- `growth-spotcheck.json` — independent 5-company verification record.
+- `transcript-claude-code-builtin.md` — sanitized raw transcript of the 8 Dec Claude Code built-in run.
+- `transcript-codex-exa-e2e.md` — sanitized raw transcript of the 9 Dec Codex + scoped Exa Search MCP end-to-end run.

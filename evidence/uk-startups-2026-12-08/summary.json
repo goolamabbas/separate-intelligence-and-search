@@ -1,7 +1,7 @@
 {
   "run_id": "uk-startups-2026-12-08",
   "date": "2026-12-08",
-  "artifact_type": "verification_summary",
+  "artifact_type": "raw_log_and_verification_summary",
   "task": "15 UK startups founded >= 2023, < 50 employees, building AI tools for compliance, anti-fraud (KYC/AML), or accounting teams",
   "arm_a_claude_code_builtin": {
     "harness": "Claude Code (built-in WebSearch + WebFetch only, --strict-mcp-config empty)",
@@ -93,20 +93,46 @@
       {
         "company": "Diligent",
         "website": "godiligent.ai",
-        "arm_a": { "founded": 2023, "employees": "10 (YC)", "yoy_growth": "not found" },
-        "arm_b": { "founded": 2023, "employees": 18, "yoy_growth": "+157.1%", "funding": "USD 3,060,300" }
+        "arm_a": {
+          "founded": 2023,
+          "employees": "10 (YC)",
+          "yoy_growth": "not found"
+        },
+        "arm_b": {
+          "founded": 2023,
+          "employees": 18,
+          "yoy_growth": "+157.1%",
+          "funding": "USD 3,060,300"
+        }
       },
       {
         "company": "Condukt",
         "website": "condukt.co",
-        "arm_a": { "founded": 2023, "employees": "26 (LI)", "yoy_growth": "not found" },
-        "arm_b": { "founded": 2023, "employees": 25, "yoy_growth": "+2400.0%", "mom_growth": "+8.7%" }
+        "arm_a": {
+          "founded": 2023,
+          "employees": "26 (LI)",
+          "yoy_growth": "not found"
+        },
+        "arm_b": {
+          "founded": 2023,
+          "employees": 25,
+          "yoy_growth": "+2400.0%",
+          "mom_growth": "+8.7%"
+        }
       },
       {
         "company": "Vivox AI",
         "website": "vivox.ai",
-        "arm_a": { "founded": 2024, "employees": "8 (LI)", "yoy_growth": "not found" },
-        "arm_b": { "founded": 2024, "employees": 9, "yoy_growth": "+33.3%" }
+        "arm_a": {
+          "founded": 2024,
+          "employees": "8 (LI)",
+          "yoy_growth": "not found"
+        },
+        "arm_b": {
+          "founded": 2024,
+          "employees": 9,
+          "yoy_growth": "+33.3%"
+        }
       }
     ],
     "overlap_count": 3,
@@ -127,8 +153,14 @@
     "overlap_with_call_1": 18,
     "strict_qualifying_count": 15,
     "diff_vs_call_1": {
-      "removed": ["Gentek.ai", "TitanAxe Solutions"],
-      "added": ["VALUE TECH FACTOR LTD (valuetechfactor.co.uk)", "AML Wizard (amlwizard.com)"]
+      "removed": [
+        "Gentek.ai",
+        "TitanAxe Solutions"
+      ],
+      "added": [
+        "VALUE TECH FACTOR LTD (valuetechfactor.co.uk)",
+        "AML Wizard (amlwizard.com)"
+      ]
     },
     "note": "Returns richer full-profile metadata (department breakdown, seniority, talent sources, web traffic) for the same entity graph, while Call 1 alone already returned all required fields including YoY headcount growth."
   },
@@ -136,8 +168,48 @@
     "urls_checked": 23,
     "exa_call_1_urls_checked": 20,
     "exa_call_1_http_200": 19,
-    "exa_call_1_failed": ["https://aikapital.co.uk/ (HTTP 503)"],
+    "exa_call_1_failed": [
+      "https://aikapital.co.uk/ (HTTP 503)"
+    ],
     "arm_a_judgement_call_urls_checked": 3,
     "arm_a_judgement_call_http_200": 3
-  }
+  },
+  "dates": [
+    "2026-12-08",
+    "2026-12-09"
+  ],
+  "claude_ai_web_builtin": {
+    "date": "2026-12-09",
+    "model": "claude-opus-5-5 (medium reasoning)",
+    "companies_returned": 15,
+    "missing_websites": 3,
+    "missing_employee_counts": 4,
+    "tracked_yoy_growth": "0 / 15",
+    "not_found_yoy_growth": "14 / 15 (1 / 15 hand-estimated ~+188% for Adclear from two press/profile mentions)"
+  },
+  "claude_ai_web_1click_exa": {
+    "date": "2026-12-09",
+    "model": "claude-opus-5-5 (medium reasoning)",
+    "tools_invoked": [
+      "mcp__Exa__agent_run (effort: high) x1",
+      "mcp__Exa__agent_run_status x2"
+    ],
+    "searches_reported": 60,
+    "cost_usd": 0.5,
+    "duration_s_approx": 195,
+    "companies_returned": 15,
+    "yoy_growth_count": "10 / 15",
+    "note": "Signed-in 1-click Exa directory connector exposes billable agent_run by default, causing Claude to escalate to a $0.50 high-effort Agent run instead of ordinary Search."
+  },
+  "codex_exa_search_e2e": {
+    "date": "2026-12-09",
+    "model": "gpt-6.2-sol (Codex CLI)",
+    "tools_invoked": "18 Exa Search calls (7 web_search_exa + 11 web_search_advanced_exa; 0 agent_run, 0 built-in search)",
+    "duration_s": 303.4,
+    "strict_qualifying_count": 15,
+    "verified_yoy_growth": "13 / 15",
+    "transcript_file": "transcript-codex-exa-e2e.md"
+  },
+  "spot_check_file": "growth-spotcheck.json",
+  "spot_check_summary": "5/5 current headcounts within 0-1 people of public LinkedIn/filings; 4/5 YoY growth corroborated (AuditBot +233.3% backed by UK Companies House FY25 statutory accounts; Diligent +157.1% corroborated); Condukt +2400% flagged as stealth-exit base effect (1->25 public profiles; Companies House FY25 showed 10 UK staff)."
 }

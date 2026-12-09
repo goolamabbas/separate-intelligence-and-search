@@ -10,22 +10,21 @@ Connect one search provider to your assistant, run one real question, and confir
 
 ## Quick setup by assistant
 
-Start at **Level 1** below (30-second 1-click connectors) for your first free search. Upgrade to **[Level 2 (custom MCP URLs)](#choose-an-access-route)** whenever you want calibrated decisions, free public registries, or Exa's advanced filters.
-
-### ChatGPT (Web, Desktop, or Codex)
-
-- **Exa:** Install [chatgpt.com/plugins/exa](https://chatgpt.com/plugins/exa?open_in_app) and sign in (free Starter account: $10/month credits, no card).
-- **Parallel (no account):** Install [Parallel in OpenAI’s directory](https://openai.com/business/plugins/parallel-search/) for Search and Fetch without an account.
-- **Keenable:** Search **Keenable** in OpenAI's Plugins Directory.
-
-*Plan boundary:* Directory plugins work on all plans including ChatGPT Free and Go (subject to plan limits). Signed-in Exa plugins include billable Agent tools; **both** Exa and Parallel 1-click plugins omit calibrated decisions, Parallel's free registries, and Exa's advanced filters—use **[Level 2](#choose-an-access-route)** for those (custom MCP URLs on ChatGPT web require a paid plan).
+Lead with **hosted MCP URLs ([Level 2](#choose-an-access-route))** whenever your app supports custom remote MCP—directory plugins for Parallel omit live registries and `web_decisions`, and signed-in 1-click Exa omits `web_search_advanced_exa` while exposing billable `agent_run` by default (in our 9 Dec Claude.ai Web test, 1-click Exa silently escalated a startup prompt to a `$0.50` `high`-effort Agent run).
 
 ### Claude (Web, Desktop, or Cowork)
 
-1. New chat → **+** (bottom left) → **Add connector** (or **Customize → Connectors**).
-2. Connect **Exa**, **Parallel**, or **Keenable Web Search**, then toggle it on in a new chat.
+1. Open **Customize → Connectors → Add custom connector**.
+2. Paste **`https://mcp.parallel.ai/mcp`** (no account; Search, PDF/JS Fetch, free public registries, standalone `web_decisions`) or **`https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa&login`** (Search, Fetch, filters, Exa Decisions, **$10/month free credits**, excluding billable `agent_tools`).
+3. Toggle the connector on in a fresh chat.
 
-Directory connectors cover Search/Fetch (plus billable Agent on Exa) and omit calibrated decisions, Parallel registries, and Exa filters. For those, pick **Add custom connector** and follow **[Level 2](#choose-an-access-route)** *(Claude Free supports directory connectors plus one custom remote MCP connector)*.
+*Claude Free 1-slot rule:* Claude Free includes **one** custom remote MCP slot—spend it on **Parallel** for blocked registries/PDFs/`web_decisions`, or on **Scoped Exa** for company/headcount maps and filtered Decisions.
+
+<span id="start-simple-1-click-directory-connectors"></span>
+### ChatGPT (Web, Desktop, or Codex) & 1-click directory fallback
+
+- **Paid ChatGPT Web / ChatGPT Desktop Work tab:** Add hosted MCP URLs directly (name custom Exa distinctly, e.g. `Exa Advanced`, and invoke with `@`; Desktop's **Work** tab reads local `~/.codex/config.toml`).
+- **Start simple (1-click directory plugins — ChatGPT Free/Go & casual Claude setups):** Install [Exa](https://chatgpt.com/plugins/exa?open_in_app), [Parallel](https://openai.com/business/plugins/parallel-search/), or **Keenable** from ChatGPT's Plugins directory (or Claude's Connectors directory). Note that 1-click plugins omit Parallel registries, calibrated decisions, and Exa's advanced filters, and signed-in 1-click Exa exposes billable Agent tools by default.
 
 ### Cursor & VS Code
 
@@ -82,12 +81,12 @@ Confirm the tool activity pill names your provider (`Exa`, `Parallel`, `Keenable
 <span id="keenable-connection-readiness"></span>
 <span id="parallel-connection-readiness"></span>
 <span id="octen-setup"></span>
-Start at **Level 1** (1-click connectors) and move to **Level 2** (custom hosted MCP URL) when you want calibrated decisions, free registries, or Exa's advanced filters:
+Prefer **Level 2 (hosted MCP URL)** directly; use **Level 1 (1-click directory)** only when your plan blocks custom MCP URLs (such as ChatGPT Free/Go):
 
-| Stage | How you connect | What you get |
+| Route | How you connect | What you get (and watch out for) |
 | --- | --- | --- |
-| **Level 1: 30-second start** *(all free plans)* | 1-click directory plugin or connector | Wider web coverage, clean PDF/page fetch, and Exa company/people records (plus billable Exa Agent on signed-in Exa)—enough for the `6 -> 15` roaster and `12 -> 25` startup tests. |
-| **Level 2: Full capability** *(Claude Free—one custom connector—& MCP apps; paid ChatGPT web)* | Custom hosted MCP URL (`mcp.parallel.ai/mcp` and Exa `?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa`) | Unlocks **Calibrated Decisions** (Exa + Parallel `web_decisions`), **free public registries** (ClinicalTrials.gov, PubMed), **Places & Image Search**, and **Exa domain/date/category/freshness filters**. |
+| **Level 2: Hosted MCP URL (recommended)** *(Claude Free—1 custom slot—& MCP apps; paid ChatGPT web)* | Scoped remote URL (`mcp.parallel.ai/mcp` or Exa `?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa`) | Full **Calibrated Decisions** (Exa + Parallel `web_decisions`), **free public registries** (ClinicalTrials.gov, PubMed), **Exa filters**, and **explicit control over billable `agent_tools`**. |
+| **Level 1: 1-click directory fallback** *(ChatGPT Free/Go & casual trials)* | Directory plugin or connector | Basic web search/fetch without pasting a URL—omits Parallel registries, calibrated decisions, and Exa filters; signed-in 1-click Exa enables billable `agent_run` by default. |
 
 **Keenable** and **Octen** expose full core tools on both directory connectors and hosted MCP; **Perplexity** and read-only **X** use hosted MCP directly.
 

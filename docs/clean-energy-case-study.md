@@ -1,8 +1,10 @@
-# Controlled A/B/C/D test: OpenCode + an open-weight model + v0.12.2
+# Controlled A/B/C/D test: OpenCode + an open-weight model (`v0.12.15` & `v0.12.2`)
 
 [← Start with the introduction](../README.md)
 
-What actually changes when you hold a fast, low-cost open-weight model constant and compare OpenCode's built-in environment-variable search shortcuts (both **Parallel** and **Exa**) against **Parallel + Exa over MCP with `multi-provider-research` `v0.12.2`**?
+> **9 December 2026 rerun on `v0.12.15` ([raw logs & memos](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/clean-energy-abcd-2026-12-09)):** Re-running the exact same brief on **OpenCode `v2.4.5`** + **`DeepSeek-V4.1-Flash-1017-Fast`** confirmed the core gap and widened the efficiency win—**Arm D (Parallel + Scoped Exa MCP + `v0.12.15`)** finished in **41 s, 6 turns, 10 calls, `$0.0100` model cost, `0 / 4` fetch errors** (live MNRE PDF + `pmsuryaghar.gov.in` in 1 batch), and **`10 / 10` YoY startup growth**, vs. **Arm B (native Parallel):** `106 s`, `15` turns, `40` calls, `$0.0325`, `2 / 8` fetch failures, `3 / 10` YoY, and **Arm C (native Exa):** `104 s`, `19` turns, `32` calls, `$0.0240`, `3 / 8` fetch failures (`403` portal + `Unsupported application/pdf`), `9 / 10` YoY. *(An initial 9 Dec `v0.12.14` run caught Parallel's new `companies.search` diverting Part 3 to `3/10` YoY; an 18-word routing fix shipped in `v0.12.15` produced the `41 s / 6 turns / 10/10 YoY` result above. The full original 29 November `v0.12.2` study is preserved below for historical continuity.)*
+
+What actually changes when you hold a fast, low-cost open-weight model constant and compare OpenCode's built-in environment-variable search shortcuts (both **Parallel** and **Exa**) against **Parallel + Exa over MCP with `multi-provider-research`**?
 
 On **29 November 2026**, we ran the same three-part Singapore and India clean-energy and EV research brief four times in **OpenCode v2.4.2** using **`DeepSeek-V4.1-Flash-1017-Fast`** (`isoquant/deepseek-v4.1-flash-1017-fast`, 1M context, tools and reasoning enabled):
 
