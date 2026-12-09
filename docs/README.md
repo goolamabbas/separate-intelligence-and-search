@@ -1,10 +1,10 @@
 # Choosing research tools for your AI assistant
 
-*Reference guide for pairing any AI harness (Claude, Codex/ChatGPT, OpenCode, Command Code, Cursor, Grok Build, or Droid) with hosted MCP search and retrieval.*
+*Reference guide for pairing any MCP-capable AI app or coding tool (Claude, Codex/ChatGPT, OpenCode, Command Code, Cursor, Grok Build, or Droid) with hosted MCP search and retrieval.*
 
 [← Home & 5-minute setup](../README.md)
 
-Use the [5-minute hosted MCP setup on the homepage](../README.md#wire-hosted-mcp-directly) to get running; the pages below are the deeper reference for comparing providers, troubleshooting multi-harness configs, copying prompts, and estimating costs across `$0–$10/month` open-weight workspaces and `$20–$200/month` frontier plans.
+Use the [5-minute hosted MCP setup on the homepage](../README.md#wire-hosted-mcp-directly) to get running; the pages below are the deeper reference for comparing providers, troubleshooting multi-app configs, copying prompts, and estimating costs across `$0–$10/month` open-weight workspaces and `$20–$200/month` frontier plans.
 
 **Guide refreshed:** 9 December 2026. Check each provider's linked docs for live schemas and current rates.
 
@@ -13,14 +13,14 @@ Use the [5-minute hosted MCP setup on the homepage](../README.md#wire-hosted-mcp
 | Page | Use it when you want to… |
 | --- | --- |
 | [**Choosing providers**](choosing-providers.md) | Compare Exa, Parallel, Keenable, Octen, Perplexity, and authenticated X neutrally by capability. |
-| [**Connecting providers**](connecting-providers.md) | Copy hosted MCP URLs, CLI commands, Codex/Work-tab config fixes, and the local multi-harness self-audit prompt. |
+| [**Connecting providers**](connecting-providers.md) | Copy hosted MCP URLs, CLI commands, Codex/Work-tab config fixes, and the local multi-app self-audit prompt. |
 | [**Research prompts**](research-prompts.md) | Copy 28 task-ready prompts, calibrated decision templates, and strict retrieval-only audit clauses. |
 | [**Costs and access**](costs.md) | Compare free starter tiers, `$0–$10/month` global workspaces, and when paid/delegated modes are worth it. |
 
 ## Workflow
 
 1. **Wire hosted MCP directly for the gap you have.** Start with one or two scoped remote URLs ([homepage setup](../README.md#wire-hosted-mcp-directly)) rather than stripped 1-click directory plugins.
-2. **Confirm the provider actually ran.** Check the tool activity pill (not generic built-in search or a silent `agent_run`), and open two returned primary links.
+2. **Confirm the provider actually ran.** Check the tool activity indicator (not built-in web search or an unexpected paid agent run), and open two returned primary links.
 3. **Add the optional skill when running repeatable or multi-provider research.** You do not need the skill to start.
 
 ![Research workflow: choose permitted tools, retrieve evidence, then report contributions and gaps.](assets/research-workflow.svg)

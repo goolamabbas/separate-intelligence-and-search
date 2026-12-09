@@ -8,14 +8,16 @@ You do not need the optional `multi-provider-research` skill outside **Using the
 
 | Start with… | What it gives you | Good providers |
 | --- | --- | --- |
-| [Build a startup market map](#build-a-startup-market-map) | 15 qualifying startups with founding year, headcount, and YoY growth (no silent `agent_run`) | [Exa](choosing-providers.md#exa) scoped MCP ($10/mo free credits) |
+| [Screen companies by criteria](#screen-companies-by-criteria) | Ready-to-run startup map with founding year, headcount, and growth (no unexpected paid agent runs) | [Exa](choosing-providers.md#exa) scoped MCP ($10/mo free credits) |
 | [Check an upgrade or policy before acting](#check-an-upgrade-or-policy-before-acting) | Official release notes, deprecations, and action items with primary links | Any connected provider |
 | [Compare two tools from official docs](#compare-two-tools-from-official-docs) | Side-by-side limits and pricing from primary docs, not blog listicles | Any connected provider |
 | [Read one long page or PDF cleanly](#read-one-long-page-or-pdf-cleanly) | Exact quoted passage and plain-English explanation from a URL or PDF | [Parallel](choosing-providers.md#parallel), [Keenable](choosing-providers.md#keenable), [Octen](choosing-providers.md#octen), [Exa](choosing-providers.md#exa), or [Perplexity](choosing-providers.md#perplexity) |
 
-### Build a startup market map
+### Screen companies by criteria
 
-Ready to paste as-is (guards against built-in fallback and silent `agent_run`); swap country or segment as needed.
+<span id="build-a-startup-market-map"></span>
+
+Ready-to-run startup example (guards against built-in fallback and unexpected paid agent runs); swap country, criteria, or sector as needed.
 
 ```text
 Use my connected Exa Search tool only (web_search_exa or web_search_advanced_exa—do not call agent_run and do not use built-in web search). If Exa Search is not connected, stop and tell me.
