@@ -143,3 +143,16 @@ nav{font-size:14.5px}
 .provider-grid-compact{gap:18px 24px}
 .provider-grid-compact .provider-card p{margin-bottom:8px}
 @media(max-width:480px){.skip-callout{padding:12px 14px;font-size:14px}.provider-section{padding-top:36px}.baseline-table{font-size:13.5px}}
+
+.compare-note-line{margin:0 0 14px;font-size:14px;line-height:1.6;color:var(--muted)}
+.compare-note-line strong{color:var(--ink)}
+.compare-note-line a{color:var(--green);font-weight:600}
+.url-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 18px 47px}
+.url-card{border:1px solid #53656c;border-radius:5px;background:#213b44;overflow:hidden}
+.url-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #53656c;font-size:10px;letter-spacing:1.1px;color:#c3d2cb}
+.url-head button{border:1px solid #7c958f;border-radius:3px;background:transparent;color:#fff;font-size:11px;padding:4px 10px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.url-head button:hover{background:#38534f}
+.url-card pre{margin:0;padding:12px 14px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:#e1eae2;white-space:pre-wrap;overflow-wrap:anywhere}
+.url-status{margin:0;padding:0 14px 8px;min-height:0;font-size:11.5px}
+@media(max-width:860px){.url-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.url-grid{margin-left:0}}
