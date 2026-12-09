@@ -1,0 +1,33 @@
+{
+  "run_id": "decisions-2026-12-08",
+  "date": "2026-12-08",
+  "artifact_type": "verification_summary",
+  "app": "Factory Droid via hosted Exa MCP (web_search_advanced_exa with decisions)",
+  "checks": {
+    "travel_policy_uk_eta_eu_etias": {
+      "tool": "exa.web_search_advanced_exa (decisions)",
+      "latency_ms": 774,
+      "estimated_cost_usd": 0.007,
+      "payload_kb": 7.9,
+      "control_retrieval_only": "Keenable pro (23.2 KB snippets) led with an undated europa.eu page saying ETIAS was 'starting from the last quarter of this year'.",
+      "answers": {
+        "uk_eta_required_now": 1.0,
+        "uk_eta_fee_gbp_20_plus": 0.88,
+        "uk_eta_airside_transit_exempt": 0.94,
+        "eu_etias_enforced_now": 0.18,
+        "source_completeness_0_to_3": 1.96
+      },
+      "primary_verification": "UK ETA £20 fee verified directly on https://www.gov.uk/eta on 2026-12-08."
+    },
+    "oss_browser_shortlist_4_tools": {
+      "tool": "exa.web_search_advanced_exa (decisions, 4 calls across 32 retrieved pages)",
+      "estimated_cost_usd": 0.028,
+      "candidates": [
+        { "name": "Playwright", "maintained": 1.0, "permissive_license": 1.0, "maturity_0_to_3": 2.82, "verdict": "PASS" },
+        { "name": "Crawl4AI", "maintained": 1.0, "permissive_license": 1.0, "maturity_0_to_3": 2.0, "verdict": "PASS (borderline maturity)" },
+        { "name": "Lightpanda", "maintained": 1.0, "permissive_license": 0.0, "maturity_0_to_3": 2.06, "verdict": "AUTO-REJECT (AGPL-3.0)" },
+        { "name": "PhantomJS", "maintained": 0.0, "permissive_license": 1.0, "maturity_0_to_3": 0.01, "verdict": "AUTO-REJECT (archived)" }
+      ]
+    }
+  }
+}

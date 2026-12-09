@@ -1,10 +1,10 @@
 # Choosing an external research provider
 
-[← Start with the introduction](../README.md)
+[← Home & 5-minute setup](../README.md)
 
 This guide compares five web search providers—[Exa](https://exa.ai/), [Parallel](https://parallel.ai/), [Keenable](https://keenable.ai/), [Octen](https://octen.ai/), and [Perplexity](https://docs.perplexity.ai/docs/getting-started/overview)—plus optional authenticated X access. Rather than declaring winners, it explains **what each provider distinctly brings**, how access works, and when to reach for it.
 
-**Scope:** Leads with **hosted MCP** so the same setup works across everyday chat apps without a terminal. Agents with shell access can pair MCP with provider CLIs—[`parallel-cli`](https://docs.parallel.ai/integrations/cli) (FindAll/enrichment), Perplexity's [`pplx`](https://docs.perplexity.ai/docs/cli/overview), or [`xurl`](https://github.com/xdevplatform/xurl) for X—when a capability lives outside MCP. Check linked official docs for live schemas and rates; see [Connecting providers](connecting-providers.md#choose-an-access-route) for setup and [Costs and access](https://goolamabbas.github.io/separate-intelligence-and-search/guide/costs/#provider-allowances-and-access) for pricing.
+**Scope:** Leads with **hosted MCP** so the same setup works in every MCP-capable app. Agents with shell access can pair MCP with provider CLIs—[`parallel-cli`](https://docs.parallel.ai/integrations/cli) (FindAll/enrichment), Perplexity's [`pplx`](https://docs.perplexity.ai/docs/cli/overview), or [`xurl`](https://github.com/xdevplatform/xurl) for X—when a capability lives outside MCP. Check linked official docs for live schemas and rates; see [Connecting providers](connecting-providers.md#choose-an-access-route) for setup and [Costs and access](https://goolamabbas.github.io/separate-intelligence-and-search/guide/costs/#provider-allowances-and-access) for pricing.
 
 [Choosing research tools for your AI assistant](README.md)
 
@@ -17,17 +17,17 @@ This guide compares five web search providers—[Exa](https://exa.ai/), [Paralle
 | High-recall web search, long-document passages, clean PDF/JS fetch, or point-in-time index queries | **Keenable** | Dynamic passage selection across long pages, PDF/JS fetch, `query_time` historical index search, and 100k free monthly requests (no card). |
 | Multi-angle discovery, harder fact lookups, current news, business cards & SEC filings, local places, UI/slide design references, or image search | **Octen** | Dedicated tools for Broad, Premier, News, Business (SEC filings), Place, Design (screenshots, styles, HTML), Image, fast URL lookup (Pulse), and optional Search Agent. |
 | Quick cited answer/reasoning, or archived URL snapshots (`snapshot_as_of`) | **Perplexity** | Combines raw Search + URL Context reading (including archived snapshots) with optional Ask, Reason, and Research synthesis. |
-| Calibrated probability checks, shortlist screening, or catching conflicting/stale pages | **Parallel**, **Exa**, or **Perplexity** | Standalone decisions (Parallel: free keyless, `$1/1k` signed in), Decisions inside filtered Search (Exa: `$0` added to Search), or yes/no checks on known URLs (Perplexity Context). |
+| Calibrated probability checks inside search/fetch, shortlist screening, or catching conflicting pages | **Exa** or **Perplexity** | Decisions inside filtered Search (Exa: `$0` added to Search) or 1–5 yes/no checks on known URLs (Perplexity Context). |
 | Original posts, thread clarifications, trends, or saved bookmarks on X | [**Authenticated X**](#optional-authenticated-x-native-evidence) | Web search cannot substitute for authenticated X data or personal bookmarks. |
 
-**Want a 2-minute no-card test?** Start with **Exa**, **Parallel**, or **Keenable** via 1-click connectors or no-account ("keyless") MCP.
+**Start with hosted MCP:** Copy the two starter hosted URLs on the [homepage](https://goolamabbas.github.io/separate-intelligence-and-search/#start) (or all five in [Connecting providers](connecting-providers.md#choose-an-access-route)) rather than stripped 1-click directory plugins.
 
 ## Retrieval and provider-side synthesis
 
 | Mode | What happens | Good default for |
 | --- | --- | --- |
-| **Search & Fetch (retrieval)** | Returns links, excerpts, structured records, or clean page text for **your chosen assistant** to read and write the answer. | Everyday lookups, comparing primary docs, keeping reasoning in your model. |
-| **Calibrated Decisions (judgment over evidence)** | Returns typed yes/no, choice, or rating probabilities plus citations—standalone (**Parallel `web_decisions`**), inside filtered Search (**Exa Decisions**), or on known URLs (**Perplexity Context `criteria`**). **Your assistant** thresholds and decides what to fetch next. | Screening shortlists on shared criteria, policy checks with hidden catches, or gating follow-ups ([examples](research-prompts.md#calibrated-decisions-judgment-over-evidence))—not open-ended summaries. |
+| **Search & Fetch (retrieval)** | Returns links, excerpts, structured records, or clean page text for **your chosen assistant** to read and write the answer. | Comparing primary docs, structured lookups, keeping reasoning in your model. |
+| **Calibrated Decisions (judgment over evidence)** | Returns typed yes/no, choice, or rating probabilities plus citations inside filtered Search (**Exa Decisions**) or on known URLs (**Perplexity Context `criteria`**). **Your assistant** thresholds and decides what to fetch next. | Screening shortlists on shared criteria, policy checks with hidden catches, or gating follow-ups ([examples](research-prompts.md#calibrated-decisions-judgment-over-evidence))—not open-ended summaries. |
 | **Agent / Research (provider synthesis)** | Provider runs its own model and multi-step workflow to return a finished report or structured table. | Deep multi-source reports, large list enrichment, or partner datasets. |
 
 **Two rules:** Watch for cost jumps on delegated runs (check budget controls first), and open primary links before relying on any provider-written summary. For strict assistant-only synthesis, see the [model boundary clause](research-prompts.md#model-boundary).
@@ -36,18 +36,19 @@ This guide compares five web search providers—[Exa](https://exa.ai/), [Paralle
 
 **Best for:** Semantic discovery (primary engineering write-ups, technical forums, audits, podcast transcripts), structured company/people/paper/flight indexes, and optional deep enrichment via Exa Agent and Connect partners.
 
-**Access:** 1-click connector in ChatGPT, Claude, Cursor, Grok Build, and VS Code, or hosted MCP ([Level 2 URL for filters & Decisions](connecting-providers.md#choose-an-access-route)). Free Starter accounts get **$10/month recurring credits + $10 bonus, no card**.
+**Access:** Scoped hosted MCP URL ([setup](connecting-providers.md#choose-an-access-route)) for filters, Decisions, and control over `agent_run` (1-click directory connectors also exist for ChatGPT/Claude/Cursor/Grok Build, but omit `web_search_advanced_exa` and may enable billable `agent_run` by default). Free Starter accounts get **$10/month recurring credits + $10 bonus, no card**.
 
 <span id="specialized-search-indexes"></span>
 <span id="describe-the-evidence-you-want"></span>
 ### Where Exa stands out
 
-- **Semantic & structured discovery:** Understands natural-language descriptions of the ideal source, not just keywords. Its built-in [Data Index](https://exa.ai/docs/search/data/overview) covers companies (`category:company` with headcount, growth, funding), people (`category:people`), filings/earnings, papers/patents/trials/FDA approvals, legal/OFAC/gov contracts, code/packages, CVE/GHSA, news, and flights inside ordinary Search. Explicit `category`, domain, date, freshness, and `decisions` controls require Level 2 `web_search_advanced_exa` ([setup](connecting-providers.md#choose-an-access-route)).
+- **Semantic & structured discovery:** Understands natural-language descriptions of the ideal source, not just keywords. Its built-in [Data Index](https://exa.ai/docs/search/data/overview) covers companies (`category:company` with LinkedIn-derived headcount, YoY growth, funding), people (`category:people`), filings/earnings, papers/patents/trials/FDA approvals, legal/OFAC/gov contracts, code/packages, CVE/GHSA, news, and flights inside ordinary Search. Explicit `category`, domain, date, freshness, and `decisions` controls require the scoped hosted MCP URL (`web_search_advanced_exa`).
 - <span id="podcast-transcripts-through-search"></span>**Podcast transcripts & primary interviews:** Ordinary Exa Search queries indexed podcast transcripts (Exa Library) for verbatim passages and timestamps (coverage varies by show).
-- **Live flight schedules, boards & status:** Ordinary Exa Search (including keyless MCP) surfaces structured [Exa Flights](https://exa.ai/blog/flights) pages (`exa.ai/library/flights/...`) covering 650 airlines, 4,200 airports, 37M rolling schedules, 4M daily live statuses (about 1-minute updates for gates, delays, baggage), departure/arrival boards, and indicative lowest economy USD fares. Re-fetch the same URL for live updates (bare flight-number queries can still rank FlightStats first).
+- **Live flight schedules, boards & status:** Ordinary Exa Search surfaces structured [Exa Flights](https://exa.ai/blog/flights) pages (`exa.ai/library/flights/...`) with live statuses, airport boards, and routes—re-fetch the same URL for live updates (bare flight numbers can still rank FlightStats first).
 - **Calibrated judgment inside Search ([Exa Decisions](https://exa.ai/docs/search/decisions)):** Runs inside `web_search_advanced_exa` alongside domain/date/category/freshness filters, returning ranked links plus up to 100 typed yes/no, choice, or rating probabilities at `$0` extra Search fee.
 - **Auto vs. Lite & Fetch:** `auto` is default; `lite` is faster/cheaper from cache. <span id="request-places-content-during-search"></span>Check that Exa Fetch returns real body text on JS-heavy SPAs (fall back to Parallel or Keenable Fetch if needed), and request content during Search for Exa Library Places results.
 - **Direct-API Snapshot & Dynamic Highlights:** Programmatic API adds [Snapshot](https://exa.ai/docs/search/snapshot) (`snapshotAsOf`, paid Developer 5-month/100-request cap or Enterprise) and [Dynamic Highlights](https://exa.ai/docs/search/highlights) (`Exa-Beta: dynamic-highlights-2026-08-28`). Neither is on default MCP.
+- **What to watch:** Company headcount and YoY growth are LinkedIn-derived estimates—tiny or post-stealth teams can show inflated percentages (verify key accounts before outreach). Signed-in 1-click Exa enables billable `agent_run` by default; use the scoped URL to keep ordinary Search predictable.
 
 <span id="when-agent-ultra-is-worth-it"></span>
 ### Exa Agent, Connect partners, and Ultra (optional)
@@ -68,8 +69,9 @@ This guide compares five web search providers—[Exa](https://exa.ai/), [Paralle
 
 - **Objective + keyword search:** `web_search` takes both a natural-language `objective` and keyword queries, returning focused excerpts tuned for AI reasoning.
 - **Strong page & PDF extraction:** `web_fetch` reads up to 20 URLs per call and handles PDFs and JS-heavy sites reliably (excerpts by default, or full Markdown).
-- **Public registries, consumer tools & connection surfaces:** 1-click directory connectors expose `web_search` and `web_fetch` only. Direct hosted MCP (`https://mcp.parallel.ai/mcp`) adds no-account `find_verticals` / `search_vertical` (free ClinicalTrials.gov, PubMed, bioRxiv, ChEMBL, CMS Medicare, NPI Registry, plus `fast`-mode Places), `fast`-mode `image_search`, and standalone `web_decisions` (up to 100 typed probability/choice/score answers + citations). Signing in unlocks full-mode image/place search plus **Shopping**, **Flights**, and **Hotels** (`web_research` also requires sign-in).
+- **Public registries, consumer tools & connection surfaces:** 1-click directory connectors expose `web_search` and `web_fetch` only. Direct hosted MCP (`https://mcp.parallel.ai/mcp`) adds no-account `find_verticals` / `search_vertical` (free ClinicalTrials.gov, PubMed, bioRxiv, ChEMBL, CMS Medicare, NPI Registry, plus `fast`-mode Places), `fast`-mode `image_search`, and an optional standalone `web_decisions` endpoint. Signing in unlocks full-mode image/place search plus **Shopping**, **Flights**, and **Hotels** (`web_research` also requires sign-in).
 - **Batch workflows:** **FindAll** (verified entity discovery), **Entity Search**, and **Task Group** / `enrich` live in [`parallel-cli`](https://docs.parallel.ai/integrations/cli) and the API rather than keyless `web_search` MCP.
+- **What to watch:** Parallel's `companies.search` vertical does not provide tracked YoY headcount growth (use Exa `category:company` when connected), and cached fetches can lag live price/policy edits—confirm fast-changing pages with live fetch enabled.
 
 **Official docs:** [Parallel MCP Hub](https://parallel.ai/mcp) · [MCP Quickstart](https://docs.parallel.ai/integrations/mcp/quickstart) · [Pricing](https://docs.parallel.ai/getting-started/pricing) · [Parallel CLI](https://docs.parallel.ai/integrations/cli)
 

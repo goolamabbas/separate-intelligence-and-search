@@ -10,7 +10,7 @@ const introduction = 'https://goolamabbas.github.io/separate-intelligence-and-se
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const slug = text => text.toLowerCase().replace(/[^\p{L}\p{N}_\- ]/gu, '').replaceAll(' ', '-');
 const title = source.match(/^# (.+)$/m)[1];
-const subtitle = 'Same open-weight model in OpenCode v2.4.2 across bare, native Parallel websearch, native Exa websearch, and Parallel + Exa MCP with v0.12.2.';
+const subtitle = 'Same open-weight model in OpenCode (v2.4.5 on v0.12.15; v2.4.2 baseline on v0.12.2) across bare, native Parallel/Exa websearch, and Parallel + Exa MCP.';
 const headings = [...source.replace(/```[\s\S]*?```/g, '').matchAll(/^## (.+)$/gm)].map(m => m[1]);
 const toc = headings.map(h => `<a href="#${slug(h)}">${escape(h)}</a>`).join('\n');
 let body = source.replace(/^# .+\n\n/, '')
@@ -47,7 +47,7 @@ const document = `<!doctype html><html lang="en"><head><meta charset="utf-8"><me
 
 <header class="header"><div class="header-inner"><a class="brand" href="${introduction}"><span class="mark" aria-hidden="true">↗</span> Separate intelligence & search</a><nav aria-label="Site navigation"><a href="${introduction}">Introduction</a><a href="${github}clean-energy-case-study.md">View source on GitHub ↗</a></nav></div></header>
 <div class="layout"><aside class="sidebar"><nav class="guide-nav" aria-label="Guide pages"><p class="nav-label">THE RESEARCH GUIDE</p>${guideNav}</nav><nav class="toc" aria-label="On this page"><p class="nav-label">ON THIS PAGE</p>${toc}</nav><a class="sidebar-bottom" href="#main">Back to top ↑</a></aside>
-<main id="main"><div class="page-heading"><div class="breadcrumb"><a href="${introduction}">Introduction</a><span aria-hidden="true">/</span><a href="${introduction}guide/">Guide</a><span aria-hidden="true">/</span><span>Worked example</span></div><p class="eyebrow">WORKED EXAMPLE · 29 NOVEMBER 2026</p><h1>${escape(title)}</h1><p class="subtitle">${escape(subtitle)}</p><div class="page-meta"><span>By Yusuf Goolamabbas</span><span>Controlled A/B/C/D test</span></div></div>
+<main id="main"><div class="page-heading"><div class="breadcrumb"><a href="${introduction}">Introduction</a><span aria-hidden="true">/</span><a href="${introduction}guide/">Guide</a><span aria-hidden="true">/</span><span>Worked example</span></div><p class="eyebrow">WORKED EXAMPLE · 9 DECEMBER &amp; 29 NOVEMBER 2026</p><h1>${escape(title)}</h1><p class="subtitle">${escape(subtitle)}</p><div class="page-meta"><span>By Yusuf Goolamabbas</span><span>Controlled A/B/C/D test</span></div></div>
 <details class="mobile-navigation"><summary>Explore the guide & this page <span aria-hidden="true">+</span></summary><nav aria-label="Mobile guide pages">${guideNav}</nav><nav class="toc" aria-label="Mobile table of contents">${toc}</nav></details>
 <article>${html}</article>
 <footer class="article-footer"><a href="${introduction}guide/">← Back to the main guide</a><a href="${github}clean-energy-case-study.md">View Markdown source ↗</a></footer></main></div><script src="guide.js"></script></body></html>`;

@@ -1,10 +1,10 @@
 # Plan your research budget
 
-[← Start with the introduction](../README.md)
+[← Home & 5-minute setup](../README.md)
 
-Pay for the best intelligence you can afford, and treat search as a separate choice. Dedicated providers let free or $1–$10/month workspaces reach wide web indexes, live registries, and structured company data—often **free on starter tiers or pennies pay-as-you-go**.
+Pay for the best intelligence you can afford, and treat search as a separate choice. Dedicated providers let free or $0–$10/month workspaces reach wide web indexes, live registries, and structured company data—often **free on starter tiers or pennies pay-as-you-go**.
 
-Count three costs separately: your AI subscription, research-provider usage, and local taxes/FX. Free search still uses your assistant's model allowance when reading returned pages.
+Count three costs separately: your AI subscription, research-provider usage, and local taxes/FX. **Free search still uses your assistant's model allowance when reading returned pages.** *(The homepage benchmarks all ran inside free starter tiers: Parallel `$0` keyless; Exa 18 searches about `$0.13` at list rate, within `$10/month` starter credits.)*
 
 [Choosing research tools for your AI assistant](README.md)
 
@@ -35,14 +35,14 @@ Do not add a card until you hit a real limit. Paid or funded accounts unlock fou
 
 ## Doing more on $0–$10/month
 
-You can start **free** on **Claude Free** (directory connectors + one custom MCP connector) or **ChatGPT Free** (directory plugins, subject to plan limits). Beyond free chat caps, global workspaces like **OpenCode** and **Command Code** ship as regular desktop chat apps (and CLIs) for everyday research and writing—powered by open-weight models at $0–$10/month entry points with local payment rails (cards, UPI, Alipay, WeChat Pay, crypto). Adding a free MCP search provider (Exa, Keenable, or Parallel) gives them clean PDF reading and structured indexes at **no extra cost**.
+You can start **free** on **Claude Free** (directory connectors + one custom MCP connector) or **ChatGPT Free** (directory plugins, subject to plan limits). Beyond free chat caps, global workspaces like **OpenCode** and **Command Code** ship as desktop apps and CLIs powered by open-weight models at $0–$10/month entry points with local payment rails (cards, UPI, Alipay, WeChat Pay, crypto). Adding a free MCP search provider (Exa, Keenable, or Parallel) gives them clean PDF reading and structured indexes at **no extra cost**.
 
 - **OpenCode (free models, no account) & OpenCode Go (US$10/month):** [Desktop app](https://opencode.ai/desktop) (macOS, Windows, Linux) plus TUI/CLI; free models with no account, or [OpenCode Go](https://opencode.ai/docs/console/go) at US$10/month globally across 30+ open-weight models.
 - **Command Code Go (US$1/month) & GOAT (US$10/month):** [Desktop app](https://commandcode.ai/docs/desktop) and CLI; [Go](https://commandcode.ai/docs/plans/go) ($1/mo + fee, $6–$10/mo credits across 60+ models) and [GOAT](https://commandcode.ai/docs/plans/goat) ($10/mo + fee, up to $100/mo credits) globally via cards, UPI, Alipay, WeChat Pay, and crypto ([payment methods](https://commandcode.ai/docs/resources/payment-methods)).
 
 *(Cursor's earlier ₹649/month India Start plan is closed to new customers under xAI's The X Subscription; Cursor remains supported via MCP in the [connection guide](connecting-providers.md#quick-setup-by-assistant).)*
 
-*Workspace plan details and Claude/ChatGPT Free connector rules were last checked on 28 November 2026; confirm current prices and terms before subscribing.*
+*Claude/ChatGPT Free connector rules verified 9 December 2026; OpenCode and Command Code workspace plans last checked 28 November 2026—confirm current prices and terms before subscribing.*
 
 ## See a real delegated-run cost
 

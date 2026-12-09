@@ -156,3 +156,7 @@ nav{font-size:14.5px}
 .url-status{margin:0;padding:0 14px 8px;min-height:0;font-size:11.5px}
 @media(max-width:860px){.url-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.url-grid{margin-left:0}}
+
+.url-more-line{margin:-6px 0 18px 47px;font-size:13.5px;color:#c3d2cb}
+.url-more-line a{color:#e1eae2;font-weight:600}
+@media(max-width:480px){.url-more-line{margin-left:0}}

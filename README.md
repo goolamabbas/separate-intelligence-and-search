@@ -1,51 +1,40 @@
 # Choose Your AI. Choose How It Searches.
 
-Built-in web search handles casual lookups fine. Spend 5 minutes wiring hosted MCP search once, and every AI app you use—from Claude and Codex to $0–$10/month OpenCode and Command Code—gets past paywalled data, blocked registries, and broken PDF fetchers.
+Built-in web search handles casual lookups fine. Spend 5 minutes wiring hosted MCP search once, and every AI app you use—from Claude, Codex, Cursor, Grok Build, and Droid to $0–$10/month OpenCode and Command Code—gets past paywalled data, blocked registries, and broken PDF fetchers.
 
 > **When to skip this guide:** On casual shopping (Singapore decaf coffee beans), built-in Claude search already found **9–12 of 18+ local roasters** ([baselines](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/claude-code-baseline-2026-12-08)). If that covers your work, skip this guide—or use [1-click directory connectors](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/#start-simple-1-click-directory-connectors).
 
-Hosted MCP search crosses those walls in 5 minutes—and travels with you across Claude, Codex, OpenCode, Command Code, Cursor, and Droid.
+Three live benchmarks show where built-in search hits a hard wall—and what hosted MCP changes.
 
 ## Three walls built-in search hits
 
-### 1. Paywalled company data (UK AI startups, 8–9 Dec 2026)
-
-Prompt: 15 UK startups (founded 2023+, under 50 staff) building AI for compliance, KYC/AML, or accounting, with 1-year headcount growth.
-
-- **Built-in search hit the paywall:** **Claude.ai Web (`Opus 5.5`)** returned `14/15` `not found` (`0/15` tracked growth), admitting LinkedIn blocks reading and growth history is paywalled. **Claude Code (`Opus 5.5`)** spent **74 turns and $1.15** and still returned **`0/15`** YoY growth. Default **1-click Exa** in Claude Web reached growth (`10/15`) but silently fired a **`$0.50` `high`-effort Agent run** (60 searches) instead of ordinary Search.
-- **Scoped Exa Search MCP unlocked it cleanly:** End-to-end Codex + scoped Exa Search (`0` `agent_run`) delivered **`15/15`** strict matches and **`13/15`** YoY growth inside starter credits—with 5/5 spot-checked headcounts matching LinkedIn/filings within 1 person (e.g., **Diligent** `+157%`, **AuditBot** `+233%` backed by UK Companies House). *Note: Exa growth figures are LinkedIn-derived estimates; tiny or post-stealth teams can show inflated percentages.* ([Raw transcripts & spot-check](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/uk-startups-2026-12-08))
-
-### 2. Blocked public registries (`ClinicalTrials.gov`, India Phase 3 T2D)
-
-- **Consumer chat apps were blocked:** **ChatGPT Web** returned 3 third-party scraper mirrors and no count; **Claude.ai Web (`Opus 5.5`)** was blocked on both search and API, confirming only **`1/6`** active India sites (`6/17` partial). *(Honest exception: **Claude Code CLI** reached the open v2 JSON API directly and got `17/17` in 66 s.)*
-- **Parallel hosted MCP returned `17/17` in 1 free call (`$0`):** Works directly inside **Claude.ai Web (including Claude Free)** and `$0–$10/month` open-weight apps, covering ClinicalTrials.gov, PubMed, bioRxiv, ChEMBL, Medicare, and NPI. ([30 Nov summary](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/clinical-trials-2026-11-30) · [8–9 Dec Claude baselines](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/claude-code-baseline-2026-12-08))
-
-### 3. Open-weight workspaces (`OpenCode`, `DeepSeek-V4.1-Flash`, 9 Dec 2026)
-
-- **Native OpenCode search struggled on PDFs & portals:** Built-in Parallel and Exa took **104–106 s** and **15–19 turns** (`$0.024–$0.033`), failed **2–3 of 8 fetches** (`403` on India's solar portal, PDF error on MNRE's guidelines, silent `0`-char shells), and pulled all quotes from one podcast.
-- **Parallel + Scoped Exa MCP + `v0.12.15` skill swept every metric:** Finished in **41 s, 6 turns, 10 calls, and $0.010**—with **0 fetch errors** across live LTA pages, India's solar portal, and the MNRE PDF in 1 batch, 3 distinct podcasts, and **`10/10`** YoY startup growth. ([Full A/B/C/D case study](https://goolamabbas.github.io/separate-intelligence-and-search/guide/clean-energy-case-study/) · [9 Dec logs](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/clean-energy-abcd-2026-12-09))
+| Wall | Built-in search | Hosted MCP | Evidence |
+| --- | --- | --- | --- |
+| **1. Paywalled company data** *(15 UK AI compliance/accounting startups, 8–9 Dec)* | **Claude.ai Web (`Opus 5.5`):** `14/15` `not found` (`0/15` tracked growth; LinkedIn paywalled). **Claude Code (`Opus 5.5`):** **74 turns, 73 calls (`55` fetches), `$1.15`** → **`0/15`** YoY. *(1-click Exa in Claude Web reached `10/15` YoY but silently escalated to a `$0.50` / 60-search `agent_run`.)* | **Codex + Scoped Exa Search MCP + skill (`0` `agent_run`):** **`15/15`** strict matches, **`12/15`** direct YoY growth (+1 undated estimate) in `303 s` across `18` Search calls (`0.82 s` raw 1-call index lookup with no skill: `16/20` qualifiers, `11/16` YoY). Spot-check: `5/5` headcounts within 1 person of LinkedIn; growth held for `4/5` (Diligent `+157%`, AuditBot `+233%` backed by Companies House; one `+2400%` stealth-exit artifact). | [Verification summary & transcripts](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/uk-startups-2026-12-08) |
+| **2. Blocked public registries** *(`ClinicalTrials.gov`, India Phase 3 T2D)* | **ChatGPT Web (30 Nov):** blocked; `3` partial matches from third-party mirrors, no count. **Claude.ai Web (`Opus 5.5`, 9 Dec):** blocked on search & API; `6/17` partial (`1/6` active India). *(Exception: **Claude Code CLI** reached the open v2 JSON API directly and got `17/17` in `66 s`.)* | **Parallel hosted MCP (`$0`, no account):** **`17/17`** live records in **1 call** (tested in Factory Droid, 30 Nov; works in any custom-MCP client including Claude Free's 1 slot). Same free MCP covers PubMed, bioRxiv, ChEMBL, Medicare, and NPI. | [30 Nov summary](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/clinical-trials-2026-11-30) · [Claude baselines](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/claude-code-baseline-2026-12-08) |
+| **3. Open-weight workspace** *(`OpenCode`, `DeepSeek-V4.1-Flash`, 9 Dec)* | **Native Parallel / Exa + `webfetch`:** `104–106 s`, `15–19` turns (`$0.024–$0.033`), failed **2–3 of 8 fetches** (Arm B: `404` + 0-char shell; Arm C: `403` solar portal + MNRE PDF error + 0-char shell), `1` podcast, `3/10` (Parallel) & `9/10` (Exa) YoY. | **Parallel + Scoped Exa MCP + `v0.12.15` skill:** **Read the MNRE PDF & solar portal in 1 batch (`0` fetch errors across 4 fetch calls; one stale cached page caught & cross-checked)**, **`41 s`, `6` turns, `10` calls, `$0.010`**, `83–85%` fewer cache tokens, `3` quotes across `2` shows, **`10/10`** YoY. *(Single run with optional skill; same-day pre-fix `v0.12.14` took `116 s` and `3/10` before an 18-word fix.)* | [A/B/C/D case study](https://goolamabbas.github.io/separate-intelligence-and-search/guide/clean-energy-case-study/) · [9 Dec memos & summary](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/clean-energy-abcd-2026-12-09) |
 
 **[Wire hosted MCP in 5 minutes](#wire-hosted-mcp-directly)** · **[Read the full guide](docs/README.md)**
 
 ## Wire hosted MCP directly
 
-This guide compares five web providers (**Exa, Parallel, Keenable, Octen, Perplexity**) plus read-only **X** neutrally. **MCP** (Model Context Protocol) lets you plug one hosted search URL into every AI app you use—giving your assistant **Search**, clean **Fetch** (PDFs & JS portals), and **Search-integrated Decisions** (Exa) or **known-URL yes/no checks** (Perplexity).
+This guide compares five web providers (**Exa, Parallel, Keenable, Octen, Perplexity**) plus read-only **X** neutrally. **MCP** (Model Context Protocol) lets you plug the same hosted search URL into every AI app you use—covering **Search**, clean **Fetch** (PDFs & JS portals), and **Calibrated Decisions** (Exa Search-integrated Decisions or Perplexity known-URL yes/no checks).
 
 ### 1. Connect hosted MCP URLs (5 minutes)
 
-Skip 1-click directory plugins when you want live registries, Exa filters/Decisions, or control over billable Agent runs:
+Skip 1-click directory plugins when you want live registries, Exa filters/Decisions, or control over billable Agent runs. Two starter URLs reproduce the benchmarks above (see [all 5 hosted MCP URLs](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/#choose-an-access-route) for Keenable, Octen, Perplexity, and X):
 
 - **Parallel hosted MCP (no account — Search, clean PDF/JS Fetch, free public registries):**
   `https://mcp.parallel.ai/mcp`
 - **Scoped Exa hosted MCP (keyless, or append `&login` for `$10/mo` free credits — company/transcript indexes, filters & Decisions, excluding billable `agent_tools`):**
   `https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa`
-- **Keenable hosted MCP (`100k` free req/mo, no card — long-page passages & point-in-time index queries; public topics unless your org has ZDR):**
+- **Keenable hosted MCP (`100k/mo` with a free account, no card — long-page passages & point-in-time index queries; public topics unless your org has ZDR):**
   `https://api.keenable.ai/mcp` *(use `/mcp-public` for keyless Codex)*
 
 Where to paste them:
 - **Claude (Web, Desktop, Cowork):** **Customize → Connectors → Add custom connector**. **Claude Free** includes one custom slot—use it for **Parallel** (blocked registries & PDFs) or **Scoped Exa** (company growth, filters & Decisions without `$0.50` Agent runs).
 - **OpenCode, Command Code, Codex, Claude Code, Cursor, Grok Build, Droid:** Add the same URLs in MCP settings or CLI (`bearer_token_env_var` in `~/.codex/config.toml` for Codex & ChatGPT Desktop **Work** tab). See the [full connection guide & local MCP self-audit](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/).
-- **ChatGPT (Web & Desktop):** Custom MCP on ChatGPT Web requires a paid plan (Desktop **Work** tab uses `~/.codex/config.toml`). **ChatGPT Free & Go** are limited to [1-click directory plugins](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/#start-simple-1-click-directory-connectors) (no Parallel registries or Exa filters; signed-in Exa exposes billable Agent tools).
+- **ChatGPT (Web & Desktop):** Custom MCP on ChatGPT Web requires a paid plan (Desktop **Work** tab uses `~/.codex/config.toml`). **ChatGPT Free & Go** are limited to [1-click directory plugins](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/#start-simple-1-click-directory-connectors) (no Parallel registries or Exa filters; signed-in Exa may expose billable Agent tools).
 
 ### 2. Run one verification test
 
@@ -74,7 +63,8 @@ Audit my local MCP setup for [list your AI apps, e.g. Codex / ChatGPT Desktop Wo
 
 1. Inspect my local MCP configs, plugin overrides, and disabled-server lists—never print any API keys, tokens, or secrets.
 2. Confirm Exa exposes web_search_advanced_exa (opt-in URL, not bare /mcp or a shadowing plugin) and Parallel exposes free public registries (direct mcp.parallel.ai/mcp).
-3. Catch auth clashes (static Authorization headers overriding OAuth, hardcoded keys vs. bearer_token_env_var in Codex, keyless Keenable /mcp-public) and summarize exact proposed fixes before editing anything.
+3. Confirm Keenable (search_web_pages), Octen (search; note ?toolsets=search), Perplexity (perplexity_search, perplexity_context), and X (?read_only=true) have no duplicate plugin/user-MCP collisions.
+4. Catch auth clashes (static Authorization headers overriding OAuth, hardcoded keys vs. bearer_token_env_var in Codex, keyless Keenable /mcp-public) and summarize exact proposed fixes before editing anything.
 ```
 
 Once verified, browse the [28 copyable prompts](https://goolamabbas.github.io/separate-intelligence-and-search/guide/research-prompts/), compare all providers in the [provider reference](https://goolamabbas.github.io/separate-intelligence-and-search/guide/choosing-providers/), or add the [optional routing skill below](#what-the-optional-skill-adds).
@@ -82,7 +72,7 @@ Once verified, browse the [28 copyable prompts](https://goolamabbas.github.io/se
 ## Do more with less
 
 - **Unbundled $0–$10/month workspaces:** [OpenCode](https://opencode.ai/desktop) (free models or $10/month Go) and [Command Code](https://commandcode.ai/docs/desktop) ($1/month Go and $10/month GOAT; cards, UPI, Alipay, WeChat Pay, crypto) ship as desktop apps and CLIs powered by open-weight models without a frontier-lab search stack. Free hosted MCP upgrades them at **no extra cost** on ordinary queries.
-- **Multi-harness $20–$200/month setups:** Frontier plans buy stronger models, not portable search. Wiring the same hosted MCP URLs across Claude, Codex/ChatGPT, Cursor, Grok Build, and OpenCode keeps your research layer identical everywhere.
+- **Multi-harness $20–$200/month setups:** Frontier plans buy stronger models, not portable search. Wiring the same hosted MCP URLs across Claude, Codex/ChatGPT, Cursor, Grok Build, Droid, OpenCode, and Command Code keeps your research layer identical everywhere.
 
 [Compare provider free tiers, workspace plans, and paid upgrades →](https://goolamabbas.github.io/separate-intelligence-and-search/guide/costs/)
 
@@ -91,7 +81,7 @@ Once verified, browse the [28 copyable prompts](https://goolamabbas.github.io/se
 Once you run external search across one or more harnesses, the free **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill (`v0.12.15`, plain-text Markdown only—zero code, zero telemetry) teaches your assistant which provider and parameters to pick automatically:
 
 - **Routes by capability:** Sends company/headcount maps to Exa `category:company`, PDFs/JS portals and free registries to Parallel, point-in-time queries to Keenable, and calibrated judgment checks to Exa Decisions or Perplexity `criteria`.
-- **Cuts turns, cost, and surprise bills:** Verified on OpenCode `DeepSeek-V4.1-Flash` (`41 s`, `6` turns, `10` calls, `$0.010`, `0` fetch errors, `10/10` YoY) and `6/6 PASS` on Codex (`gpt-6.2-sol`) and OpenCode, blocking unconfirmed Agent runs and scheduled monitors/automations.
+- **Cuts turns, cost, and unexpected credit burn:** Verified on OpenCode `DeepSeek-V4.1-Flash` (`v0.12.15`: `41 s`, `6` turns, `10` calls, `$0.010`, `0` fetch errors, `10/10` YoY) and [`6/6 PASS` behavioral evals](https://github.com/goolamabbas/multi-provider-research/blob/main/VERIFICATION.md) on Codex (`gpt-6.2-sol`, `v0.12.13`) and OpenCode (`deepseek-v4.1-flash`, `v0.12.14`), blocking unconfirmed Agent runs and scheduled monitors/automations.
 
 **[Explore multi-provider-research on GitHub →](https://github.com/goolamabbas/multi-provider-research)**
 
