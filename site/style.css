@@ -160,3 +160,11 @@ nav{font-size:14.5px}
 .url-more-line{margin:-6px 0 18px 47px;font-size:13.5px;color:#c3d2cb}
 .url-more-line a{color:#e1eae2;font-weight:600}
 @media(max-width:480px){.url-more-line{margin-left:0}}
+
+.question-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 24px}
+.question-card{border:1px solid var(--line);border-radius:5px;padding:16px 18px;background:var(--white)}
+.question-card strong{display:block;font-size:15px;color:var(--ink);margin-bottom:4px}
+.question-card p{margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
+.tab-intro{margin:0 0 6px;font-size:15px;color:var(--muted)}
+.tab-intro strong{color:var(--ink)}
+@media(max-width:720px){.question-grid{grid-template-columns:1fr}}
