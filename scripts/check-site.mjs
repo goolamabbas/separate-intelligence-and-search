@@ -122,10 +122,10 @@ for (const sf of sourceFiles) {
   });
 }
 
-// 6. Standing invariants: Everyday shopping default tab + synchronized 28-prompt count + og-card.png exists
+// 6. Standing invariants: Structured company data (UK startups) default tab + synchronized 28-prompt count + og-card.png exists
 const indexHtml = fs.readFileSync(path.join(siteDir, 'index.html'), 'utf8');
-if (!indexHtml.includes('id="tab-case-shopping" aria-selected="true"')) {
-  errors.push('_site/index.html: Everyday shopping must remain the default active comparison tab');
+if (!indexHtml.includes('id="tab-case-startups" aria-selected="true"')) {
+  errors.push('_site/index.html: Structured company data (tab-case-startups) must remain the default active comparison tab');
 }
 if (!fs.existsSync(path.join(siteDir, 'assets/og-card.png'))) {
   errors.push('_site/assets/og-card.png: social card missing from built assets');

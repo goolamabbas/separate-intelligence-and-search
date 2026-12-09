@@ -8,7 +8,7 @@ Choose the best intelligence you can afford (from a free chat plan or a $1–$10
 
 Flagship assistants handle quick lookups well. Dedicated providers matter when you need wider market coverage, structured company or registry records, calibrated probability checks over conflicting pages, stricter date/domain controls, or strong search inside any MCP-capable app or lower-cost workspace. Start with one provider, confirm it ran, and inspect the links it returns. The optional routing skill is not required.
 
-**Guide refreshed:** 8 December 2026. Check each provider's linked docs for live schemas and current rates.
+**Guide refreshed:** 9 December 2026. Check each provider's linked docs for live schemas and current rates.
 
 ## How the guide is organized
 
@@ -49,7 +49,7 @@ Use [my connected search provider] to answer this question: [YOUR QUESTION]
 Prefer primary and official sources. Link the exact pages you relied on, keep reported facts separate from interpretation, and tell me if anything important could not be verified.
 ```
 
-For ready-to-paste examples, see the [Prompt library](research-prompts.md#four-starters) or the introduction's [four domain examples](../README.md#four-questions-to-try).
+For ready-to-paste examples, see the [Prompt library](research-prompts.md#four-starters) or the [hosted MCP verification tests](../README.md#wire-hosted-mcp-directly).
 
 ## Add the optional research skill
 
@@ -74,9 +74,9 @@ See the [GitHub repository](https://github.com/goolamabbas/multi-provider-resear
 
 ## Worked examples
 
-- **[30 Nov & 8 Dec 2026 homepage tests](../README.md):** Singapore decaf coffee roasters (`6 → 15` standard bags via free Parallel + Exa + Keenable vs. ChatGPT built-in; [verification summary](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/singapore-decaf-2026-11-30)); UK AI compliance & accounting startups (1 free Exa call in `0.82 s` returned **16 strict qualifiers / 13 new / 25 combined** with **11/16 YoY growth** vs. **12 qualifiers / 0/15 YoY** from 74-turn paid Claude Code `opus-5-5` built-in search at `$1.15`; [verification summary](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/uk-startups-2026-12-08)); and India Phase 3 diabetes trials (**5 active recruiting / 17 study-level** via Parallel free custom MCP vs. 3 mirror links on ChatGPT built-in; [verification summary](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/clinical-trials-2026-11-30)).
-- **[8–9 Dec 2026 paid Claude.ai Web & Claude Code (`opus-5-5`) built-in baselines](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/claude-code-baseline-2026-12-08):** Candid baselines across all three prompts—**Claude.ai Web** (9 Dec, medium reasoning) was blocked on ClinicalTrials.gov's search and API (`6/17` partial, `1/6` active India recruiting, no count), found `9` Singapore decaf roasters (missing 9+ live stores including the 4 cheapest bags), and hit `14/15` `not found` on UK startup growth (`0/15` tracked); **Claude Code** (8 Dec) hit `17/17` (`6/6` active India recruiting) via the open JSON API in 5 turns / `$0.19`, brute-forced `12` decaf roasters in 105 turns / `$1.19`, and still hit `0/15` YoY growth in 74 turns / `$1.15`.
-- **[Controlled A/B/C/D test: OpenCode + open-weight model + v0.12.2](https://goolamabbas.github.io/separate-intelligence-and-search/guide/clean-energy-case-study/):** Same `DeepSeek-V4.1-Flash-1017-Fast` model across bare, native Parallel/Exa `websearch`, and Parallel + Exa MCP with `v0.12.2` (9 turns, `$0.020` model cost, 0 PDF/JS fetch errors, 10/10 YoY startup growth).
+- **[8–9 Dec 2026 UK AI startups 4-arm raw log & spot-check](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/uk-startups-2026-12-08):** Compares Claude.ai Web (`0/15` tracked growth), Claude Code (`12/15` strict qualifiers, `0/15` YoY, 74 turns / `$1.15`), Claude.ai Web + 1-click Exa (`10/15` YoY, silently escalated to `$0.50` `agent_run`), and Scoped Exa Search MCP (`15/15` qualifiers, `13/15` YoY E2E in Codex; `16/20` qualifiers, `11/16` YoY in 1 raw `0.82 s` call)—with a 5-company public spot-check.
+- **[8–9 Dec 2026 paid Claude.ai Web & Claude Code (`opus-5-5`) built-in baselines](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/claude-code-baseline-2026-12-08):** **Claude.ai Web** was blocked on ClinicalTrials.gov's search and API (`6/17` partial, `1/6` India recruiting), found `9` of 18+ Singapore decaf roasters, and returned `14/15` `not found` on UK startup growth; **Claude Code** solved ClinicalTrials.gov via its open JSON API (`17/17`, `66.1 s`), brute-forced `12` decaf roasters in 105 turns / `$1.19`, and still hit `0/15` YoY growth on UK startups. Also see [30 Nov ClinicalTrials.gov](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/clinical-trials-2026-11-30) and [30 Nov Singapore decaf](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/singapore-decaf-2026-11-30).
+- **[Controlled A/B/C/D test: OpenCode + `DeepSeek-V4.1-Flash` (`v0.12.15` & `v0.12.2`)](https://goolamabbas.github.io/separate-intelligence-and-search/guide/clean-energy-case-study/):** On 9 Dec (`v0.12.15`, [raw logs](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/clean-energy-abcd-2026-12-09)), Parallel + Scoped Exa MCP finished in **`41 s`, `6` turns, `10` calls, `$0.010`, `0` fetch errors, and `10/10` YoY growth** vs. `104–106 s`, `15–19` turns, and `2–3` PDF/portal failures on OpenCode's native search.
 - **[Understanding Glamsterdam (published multi-provider guide)](https://goolamabbas.github.io/understanding-glamsterdam/) ([method breakdown](https://goolamabbas.github.io/understanding-glamsterdam/method.html)):** Technical protocol guide built using **2 of 6 connected providers** (Exa and authenticated X) in **6 retrieval calls**, showing the smallest-sufficient-subset principle in practice.
 
 ## Continue reading

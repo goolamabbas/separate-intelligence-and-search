@@ -23,7 +23,7 @@ markdown.use({renderer: {
     return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}<a class="heading-anchor" href="#${id}" aria-label="Link to ${escape(text)}">#</a></h${depth}>\n`;
   },
   link({href,title,tokens}) {
-    if (/^\.\.\/README\.md(?:#.*)?$/.test(href)) href = introduction + (href.includes('#') ? href.slice(href.indexOf('#')).replace('#four-questions-to-try', '#examples') : '');
+    if (/^\.\.\/README\.md(?:#.*)?$/.test(href)) href = introduction + (href.includes('#') ? href.slice(href.indexOf('#')).replace('#wire-hosted-mcp-directly', '#start') : '');
     else if (/^research-prompts\.md(?:#.*)?$/.test(href)) href = introduction + 'guide/research-prompts/' + (href.includes('#') ? href.slice(href.indexOf('#')) : '');
     else if (/^(choosing-providers|connecting-providers|costs)\.md(?:#.*)?$/.test(href)) href = introduction + 'guide/' + href.replace('.md', '/');
     return `<a href="${escape(href)}"${title ? ` title="${escape(title)}"` : ''}>${this.parser.parseInline(tokens)}</a>`;

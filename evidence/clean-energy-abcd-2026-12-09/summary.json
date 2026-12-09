@@ -1,0 +1,72 @@
+{
+  "run_id": "clean-energy-abcd-2026-12-09",
+  "date": "2026-12-09",
+  "harness": "OpenCode v2.4.5",
+  "model": "isoquant/deepseek-v4.1-flash-1017-fast",
+  "skill_version": "v0.12.15",
+  "brief_source": "../clean-energy-abcd/BRIEF.txt",
+  "arms": {
+    "arm_a_bare": {
+      "wall_clock_s": 25,
+      "steps": 4,
+      "search_fetch_calls": 0,
+      "fetch_errors": 0,
+      "cache_read_tokens": 20224,
+      "model_cost_usd": 0.00422,
+      "yoy_growth_count": "0 / 10"
+    },
+    "arm_b_native_parallel": {
+      "wall_clock_s": 106,
+      "steps": 15,
+      "search_fetch_calls": 40,
+      "websearch_calls": 32,
+      "webfetch_calls": 8,
+      "fetch_errors": 1,
+      "fetch_zero_shells": 1,
+      "cache_read_tokens": 1831808,
+      "model_cost_usd": 0.03253,
+      "distinct_podcasts": 1,
+      "yoy_growth_count": "3 / 10"
+    },
+    "arm_c_native_exa": {
+      "wall_clock_s": 104,
+      "steps": 19,
+      "search_fetch_calls": 32,
+      "websearch_calls": 24,
+      "webfetch_calls": 8,
+      "fetch_errors": 2,
+      "fetch_zero_shells": 1,
+      "cache_read_tokens": 1599488,
+      "model_cost_usd": 0.02395,
+      "distinct_podcasts": 1,
+      "yoy_growth_count": "9 / 10"
+    },
+    "arm_d_mcp_skill_v01214_prefix": {
+      "wall_clock_s": 116,
+      "steps": 17,
+      "search_fetch_calls": 31,
+      "fetch_errors": 0,
+      "fetch_zero_shells": 0,
+      "cache_read_tokens": 1799552,
+      "model_cost_usd": 0.03416,
+      "distinct_podcasts": 3,
+      "yoy_growth_count": "3 / 10",
+      "note": "Pre-fix v0.12.14 run caught Parallel companies.search diverting Part 3 from Exa category:company."
+    },
+    "arm_d_mcp_skill_v01215": {
+      "wall_clock_s": 41,
+      "steps": 6,
+      "search_fetch_calls": 10,
+      "parallel_web_search": 3,
+      "exa_web_search_exa": 3,
+      "parallel_web_fetch_batches": 1,
+      "exa_web_fetch_batches": 3,
+      "fetch_errors": 0,
+      "fetch_zero_shells": 0,
+      "cache_read_tokens": 269824,
+      "model_cost_usd": 0.00999,
+      "distinct_podcasts": 3,
+      "yoy_growth_count": "10 / 10"
+    }
+  }
+}
