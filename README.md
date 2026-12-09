@@ -108,7 +108,7 @@ Once you see the difference, browse the [28 copyable prompts](https://goolamabba
 
 **Connector vs. skill:** A **connector** gives your AI a search tool; a **skill** is an optional checklist teaching it how to use that tool well. **Skip this until you use external search regularly.**
 
-The free **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill (`v0.12.14`) adds a tested playbook across Exa, Parallel, Keenable, Octen, Perplexity, and authenticated X:
+The free **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill (`v0.12.15`) adds a tested playbook across Exa, Parallel, Keenable, Octen, Perplexity, and authenticated X:
 
 - **Gets more from one provider:** Reaches for company/people indexes, clean PDF fetchers, date filters, local hours, and free public registries instead of a plain search box.
 - **Cuts wasted turns and model cost:** Batches page reads and skips redundant searches (in the [OpenCode test below](#see-the-approach-in-practice), tested on `v0.12.2`, it finished in 9 turns / 18 calls—40–44% fewer turns than built-in search).
