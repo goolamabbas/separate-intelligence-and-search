@@ -1,0 +1,9 @@
+# Claude.ai Web 1-Click Exa Connector Test (UK Startups, 2026-12-09)
+
+- **Surface & model:** Claude.ai Web (`Claude Opus 5.5`, medium reasoning), 1-click **Exa** directory connector ON, built-in web search excluded by prompt.
+- **Tools actually invoked by Claude:** `mcp__Exa__agent_run` (`effort: "high"`) × 1, `mcp__Exa__agent_run_status` × 2.
+- **Cost & runtime reported by Exa / Claude:** **60 searches · `$0.50` · ~3m 15s (~195 s)** (hit iteration limit).
+- **Results returned:** **15 UK startups** (`Mercurium Analytics`, `Diligent`, `WhyAML`, `DeepDive`, `Vivox AI`, `ComplyStream`, `Intrepid Fox`, `Mimo`, `Briefcase`, `Platformed`, `AuditBot`, `Syntax AI`, `Qwantify Finance`, `Practora AI`, `AccXtractor`) — **10 / 15** with 1-year LinkedIn headcount growth (`Diligent +157.1%`, `WhyAML +50.0%`, `DeepDive +83.3%`, `Vivox AI +33.3%`, `Mimo +16.7%`, `Briefcase +22.2%`, `Platformed +10.5%`, `AuditBot +233.3%`, `Syntax AI +20.0%`, `Qwantify Finance +100.0%`), **5 / 15** `not found`.
+- **Critical architectural takeaway (resolves Perplexity Computer Problem #2):**
+  1. **Yes**, 1-click signed-in Exa in Claude.ai Web *does* retrieve structured company headcount and YoY growth (`10/15` YoY vs. `0/15` tracked on built-in Claude.ai Web).
+  2. **HOWEVER, it exposed a major hidden cost/latency trap on 1-click signed-in Exa:** because signed-in 1-click Exa enables `agent_run` by default (whose tool description says *"Use Exa Agent first for multi-step research, list-building, or enrichment"*), Claude bypassed ordinary Search (`$0.007`) and fired a `high`-effort `agent_run` costing **`$0.50` (70× more), 60 searches, and 3m 15s**—even though ordinary `web_search_exa` (`category:company`) on a scoped Level 2 MCP URL (`?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa`, omitting `agent_tools`) returns 16 strict qualifiers and 11/16 YoY growth in 1 single Search call!

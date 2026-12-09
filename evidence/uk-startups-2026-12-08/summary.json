@@ -1,7 +1,7 @@
 {
   "run_id": "uk-startups-2026-12-08",
   "date": "2026-12-08",
-  "artifact_type": "raw_log_and_verification_summary",
+  "artifact_type": "verification_summary_with_2_transcripts",
   "task": "15 UK startups founded >= 2023, < 50 employees, building AI tools for compliance, anti-fraud (KYC/AML), or accounting teams",
   "arm_a_claude_code_builtin": {
     "harness": "Claude Code (built-in WebSearch + WebFetch only, --strict-mcp-config empty)",
@@ -207,7 +207,8 @@
     "tools_invoked": "18 Exa Search calls (7 web_search_exa + 11 web_search_advanced_exa; 0 agent_run, 0 built-in search)",
     "duration_s": 303.4,
     "strict_qualifying_count": 15,
-    "verified_yoy_growth": "13 / 15",
+    "verified_yoy_growth": "12 / 15 direct (+1 undated ComplyStream estimate)",
+    "skill_and_memory_note": "Codex E2E also loaded the installed multi-provider-research skill and local memory; raw 1-call web_search_exa (0.82 s, 16/20 qualifiers, 11/16 YoY) used neither.",
     "transcript_file": "transcript-codex-exa-e2e.md"
   },
   "spot_check_file": "growth-spotcheck.json",

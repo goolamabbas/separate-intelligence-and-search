@@ -1,8 +1,22 @@
-# Controlled A/B/C/D test: OpenCode + an open-weight model (`v0.12.15` & `v0.12.2`)
+# Controlled A/B/C/D test: OpenCode + an open-weight model (v0.12.15 & v0.12.2)
 
-[← Start with the introduction](../README.md)
+[← Home & 5-minute setup](../README.md)
 
-> **9 December 2026 rerun on `v0.12.15` ([raw logs & memos](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/clean-energy-abcd-2026-12-09)):** Re-running the exact same brief on **OpenCode `v2.4.5`** + **`DeepSeek-V4.1-Flash-1017-Fast`** confirmed the core gap and widened the efficiency win—**Arm D (Parallel + Scoped Exa MCP + `v0.12.15`)** finished in **41 s, 6 turns, 10 calls, `$0.0100` model cost, `0 / 4` fetch errors** (live MNRE PDF + `pmsuryaghar.gov.in` in 1 batch), and **`10 / 10` YoY startup growth**, vs. **Arm B (native Parallel):** `106 s`, `15` turns, `40` calls, `$0.0325`, `2 / 8` fetch failures, `3 / 10` YoY, and **Arm C (native Exa):** `104 s`, `19` turns, `32` calls, `$0.0240`, `3 / 8` fetch failures (`403` portal + `Unsupported application/pdf`), `9 / 10` YoY. *(An initial 9 Dec `v0.12.14` run caught Parallel's new `companies.search` diverting Part 3 to `3/10` YoY; an 18-word routing fix shipped in `v0.12.15` produced the `41 s / 6 turns / 10/10 YoY` result above. The full original 29 November `v0.12.2` study is preserved below for historical continuity.)*
+## Latest rerun: 9 December 2026 (OpenCode v2.4.5 + v0.12.15)
+
+Re-running the exact same brief on **OpenCode `v2.4.5`** + **`DeepSeek-V4.1-Flash-1017-Fast`** ([memos & verification summary](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/clean-energy-abcd-2026-12-09)):
+
+| Metric (9 Dec 2026, single run per arm) | Arm A: Bare | Arm B: Native Parallel + `webfetch` | Arm C: Native Exa + `webfetch` | Arm D: Parallel + Scoped Exa MCP + `v0.12.15` skill |
+| --- | --- | --- | --- | --- |
+| **Wall-clock time** | 25 s | 106 s | 104 s | **41 s** |
+| **Agent turns / calls** | 4 / 0 | 15 / 40 | 19 / 32 | **6 / 10** |
+| **Fetch failures** | N/A | **2 / 8** (`404` + 0-char shell) | **3 / 8** (`403` portal, PDF error, 0-char shell) | **0 across 4 fetch calls** (1 batched Parallel fetch of 4 gov/PDF URLs + 3 Exa podcast fetches; 1 stale cached page caught & cross-checked) |
+| **Cache-read tokens** | 20.2k | 1.83M | 1.60M | **270k** *(83–85% less)* |
+| **Model cost (reported)** | $0.0042 | $0.0325 | $0.0240 | **$0.0100** |
+| **Part 2: Verbatim quotes** | 0 / 3 | 3 / 3 (**1 show:** *Volts*) | 3 / 3 (**1 show:** *Volts*) | **3 / 3 across 2 shows** (*Volts* ×1, Modo Energy *Transmission* ×2) |
+| **Part 3: 10 startups + YoY** | 0 / 10 | 10 / 10, **3 / 10 YoY** | 10 / 10, **9 / 10 YoY** | **10 / 10, 10 / 10 YoY** |
+
+*Honest limit:* Single run per arm, with the optional skill loaded. An initial same-day `v0.12.14` run took `116 s`, `17` turns, `31` calls (`$0.0342`), and `3/10` YoY because Parallel's new `companies.search` diverted Part 3 from Exa `category:company`; an 18-word routing fix shipped in `v0.12.15` produced the `41 s / 6 turns / 10/10 YoY` result above. The full original 29 November `v0.12.2` study follows below for historical continuity.
 
 What actually changes when you hold a fast, low-cost open-weight model constant and compare OpenCode's built-in environment-variable search shortcuts (both **Parallel** and **Exa**) against **Parallel + Exa over MCP with `multi-provider-research`**?
 

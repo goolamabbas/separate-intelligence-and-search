@@ -1,4 +1,4 @@
-# UK AI Compliance, KYC/AML & Accounting Startups (8–9 December 2026) — Raw Log & Verification Summary
+# UK AI Compliance, KYC/AML & Accounting Startups (8–9 December 2026) — Verification Summary & 2 Raw Transcripts
 
 This folder publishes sanitized raw transcripts (`transcript-claude-code-builtin.md`, `transcript-codex-exa-e2e.md`), a 5-company independent public spot-check (`growth-spotcheck.json`), and structured counts (`summary.json`) across **four** ways of running the exact UK startup market-map brief (`BRIEF.txt`):
 
@@ -14,7 +14,7 @@ This folder publishes sanitized raw transcripts (`transcript-claude-code-builtin
 | **Claude.ai Web built-in** (`Opus 5.5` medium, 9 Dec) | 15 returned *(3 missing URLs, 4 missing headcounts, 4 ranges)* | **0 / 15 tracked** (`14/15` `not found`; 1 hand-estimated `≈ +188%` for Adclear) | Consumer chat | Explicitly stated *"LinkedIn blocks page reading and the data sites put headcount history behind a paywall."* |
 | **Claude Code built-in** (`Opus 5.5`, 8 Dec) | **12 / 15** *(3 borderline/excluded: `Falkin`, `Acorda`, `Balance`)* | **0 / 15** (`not found` on all 15) | **204.5 s** · 74 turns / 73 calls · **$1.15** | Did not fabricate growth; hit the same open-web paywall after 74 turns. |
 | **Claude.ai Web + 1-click Exa plugin** (`Opus 5.5` medium, 9 Dec) | 15 returned *(hit iteration cap)* | **10 / 15** YoY | **~195 s** · **60 searches · $0.50** | Reached LinkedIn-derived growth, **but** signed-in 1-click Exa exposes billable `agent_run` by default, so Claude escalated to a `high`-effort Agent run instead of ordinary Search. |
-| **Scoped Exa Search MCP** *(0 `agent_run`)* | **15 / 15** E2E Codex *(16 / 20 in 1 raw call, 19/20 HTTP 200)* | **13 / 15** E2E *(11 / 16 YoY + 2 MoM in 1 raw call)* | **303.4 s** E2E Codex (18 Search calls) · **0.82 s** raw 1-call (~`$0.007`, free starter credits) | Reaches structured company growth without silent `$0.50` Agent escalation; Codex E2E ran 18 queries to enforce a balanced 5/5/5 split and verify founding dates. |
+| **Codex + Scoped Exa MCP + skill** *(0 `agent_run`)* | **15 / 15** E2E Codex *(16 / 20 in 1 raw call with no skill, 19/20 HTTP 200)* | **12 / 15** direct YoY (+1 undated estimate) *(11 / 16 YoY + 2 MoM raw)* | **303.4 s** E2E Codex (18 Search calls) · **0.82 s** raw 1-call (about `$0.007`, free starter credits) | Balanced 5/5/5 map without silent `$0.50` Agent escalation; note Codex E2E also loaded the `multi-provider-research` skill and local memory, while the raw 1-call lookup used no skill or memory. |
 
 ## Independent 5-company spot-check (`growth-spotcheck.json`)
 
@@ -34,4 +34,5 @@ We independently checked all 3 overlap companies (`Diligent`, `Condukt`, `Vivox 
 - `summary.json` — structured metrics across all four arms and exclusions.
 - `growth-spotcheck.json` — independent 5-company verification record.
 - `transcript-claude-code-builtin.md` — sanitized raw transcript of the 8 Dec Claude Code built-in run.
-- `transcript-codex-exa-e2e.md` — sanitized raw transcript of the 9 Dec Codex + scoped Exa Search MCP end-to-end run.
+- `transcript-codex-exa-e2e.md` — sanitized raw transcript of the 9 Dec Codex + scoped Exa Search MCP + skill end-to-end run.
+- `claude-web-1click-exa.md` — recorded run summary of the 9 Dec Claude.ai Web 1-click Exa `agent_run` escalation (`$0.50`, 60 searches).

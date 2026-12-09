@@ -65,8 +65,9 @@
       "fetch_zero_shells": 0,
       "cache_read_tokens": 269824,
       "model_cost_usd": 0.00999,
-      "distinct_podcasts": 3,
-      "yoy_growth_count": "10 / 10"
+      "distinct_podcasts": 2,
+      "yoy_growth_count": "10 / 10",
+      "stale_cache_note": "OneMotoring returned a stale 2021-2025 cached version on first fetch; caught and cross-checked against live LTA/NEA sources."
     }
   }
 }

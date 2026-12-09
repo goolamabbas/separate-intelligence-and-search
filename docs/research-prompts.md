@@ -1,6 +1,6 @@
 # Research prompt cookbook
 
-Short, everyday prompts for ChatGPT, Claude, OpenCode, Command Code, Cursor, Grok Bot, or any MCP-capable AI app. Replace `[square brackets]` with your details, or paste the ready-to-run starters as-is.
+Copyable prompts for any MCP-capable AI app (Claude, Codex/ChatGPT, OpenCode, Command Code, Cursor, Grok Build, or Droid). Prompts that name a provider tool expect its [hosted MCP URL](connecting-providers.md#choose-an-access-route). Replace `[square brackets]` with your details, or paste the ready-to-run starters as-is.
 
 You do not need the optional `multi-provider-research` skill outside **Using the optional routing skill**—just one connected provider ([setup guide](connecting-providers.md)).
 
@@ -8,17 +8,19 @@ You do not need the optional `multi-provider-research` skill outside **Using the
 
 | Start with… | What it gives you | Good providers |
 | --- | --- | --- |
-| [Check what the web or a page said before a past date](#check-what-the-web-or-a-page-said-before-a-past-date) | Verbatim diff between a past index copy and today’s live page | [Keenable](choosing-providers.md#keenable) (free, no card) or [Perplexity Context](choosing-providers.md#perplexity) (paid API) |
-| [Look up a structured registry record](#look-up-a-structured-registry-record) | Live records from ClinicalTrials.gov, PubMed, or bioRxiv for free | [Parallel](choosing-providers.md#parallel) via Level 2 MCP (`mcp.parallel.ai/mcp`) |
+| [Build a startup market map](#build-a-startup-market-map) | 15 qualifying startups with founding year, headcount, and YoY growth (no silent `agent_run`) | [Exa](choosing-providers.md#exa) scoped MCP ($10/mo free credits) |
+| [Check an upgrade or policy before acting](#check-an-upgrade-or-policy-before-acting) | Official release notes, deprecations, and action items with primary links | Any connected provider |
+| [Compare two tools from official docs](#compare-two-tools-from-official-docs) | Side-by-side limits and pricing from primary docs, not blog listicles | Any connected provider |
 | [Read one long page or PDF cleanly](#read-one-long-page-or-pdf-cleanly) | Exact quoted passage and plain-English explanation from a URL or PDF | [Parallel](choosing-providers.md#parallel), [Keenable](choosing-providers.md#keenable), [Octen](choosing-providers.md#octen), [Exa](choosing-providers.md#exa), or [Perplexity](choosing-providers.md#perplexity) |
-| [Build a startup market map](#build-a-startup-market-map) | 15 qualifying startups with founding year, headcount, and growth | [Exa](choosing-providers.md#exa) ($10/mo free credits) or [Parallel](choosing-providers.md#parallel) |
 
 ### Build a startup market map
 
-Ready to paste as-is; swap `Exa Search` or the country/industry as needed.
+Ready to paste as-is (guards against built-in fallback and silent `agent_run`); swap country or segment as needed.
 
 ```text
-Use Exa Search to build a market map of 15 UK startups founded in 2023 or later with fewer than 50 employees building AI tools for compliance, KYC/AML, or accounting teams. For each company, give the website, founding year, employee count, 1-year headcount growth if available, and a 1-sentence summary of what the product does. If Exa is unavailable, tell me instead of falling back to built-in search.
+Use my connected Exa Search tool only (web_search_exa or web_search_advanced_exa—do not call agent_run and do not use built-in web search). If Exa Search is not connected, stop and tell me.
+
+Build a market map of 15 UK startups founded in 2023 or later with fewer than 50 employees building AI tools for compliance, anti-fraud (KYC/AML), or accounting teams. For each company, give the website, founding year, employee count, 1-year headcount growth if available, and a 1-sentence summary of what the product does. Do not guess missing fields—mark them as "not found".
 ```
 
 ### Check an upgrade or policy before acting
@@ -46,9 +48,9 @@ Useful when built-in readers choke on long government PDFs, JS-heavy docs, or de
 Read [URL] using [Parallel Fetch / Keenable Fetch / Octen Extract / Exa Fetch / Perplexity Context]. Answer this question from the page: [my question]. Quote the exact passage that supports your answer, explain any conditions or exceptions, and tell me if the page could not be read completely.
 ```
 
-## Everyday research tasks
+## Task prompts
 
-Task-first prompts for marketing, e-commerce, investing, learning, and creative projects.
+Task-first prompts for buyer research, competitive positioning, finance, and technical verification.
 
 ### Research what buyers want and how competitors position a product
 
@@ -111,7 +113,7 @@ Use [my connected search provider] to find 10 businesses in [region or market] t
 Pairs with [Octen Place Search](choosing-providers.md#octen) ($5 free signup) or [Parallel Places](choosing-providers.md#parallel) (no-account `fast`-mode on `mcp.parallel.ai/mcp`) to check day-of-week hours and open/closed status.
 
 ```text
-Use [Octen Place Search / Parallel Places / my connected search provider] to find 5 [type of venue, e.g. historic English pubs near Paddington or Chiswick, or quiet specialty coffee shops in Indiranagar] open during [exact day and time window, e.g. Monday 11:00–13:30 or Sunday morning]. Verify day-of-week bar/kitchen hours on each venue's official site, include rating, address, and recent visitor review caveats where available, and list any nearby venues you excluded for being closed or opening too late.
+Use [Octen Place Search / Parallel Places / my connected search provider] to find 5 [type of venue, e.g. historic English pubs near Paddington or Chiswick, or quiet specialty coffee shops in Indiranagar] open during [exact day and time window, e.g. Monday 11:00–13:30 or Sunday morning]. Verify day-of-week bar/kitchen hours on each venue's official site, include rating, review count, address, and open/closed status, and list any nearby venues you excluded for being closed or opening too late.
 ```
 
 ### Trace where a photo came from (reverse image search)
@@ -152,7 +154,7 @@ Use Exa Agent with [Similarweb / Fiber / Financial Datasets / Baselayer / Partic
 
 ### Look up a structured registry record
 
-Uses [Parallel's public registry tools](choosing-providers.md#parallel) (`find_verticals` -> `search_vertical`) to query ClinicalTrials.gov, PubMed, bioRxiv, ChEMBL, and CMS Medicare for **free** (requires [Level 2 MCP](connecting-providers.md#choose-an-access-route)).
+Uses [Parallel's public registry tools](choosing-providers.md#parallel) (`find_verticals` -> `search_vertical`) to query ClinicalTrials.gov, PubMed, bioRxiv, ChEMBL, and CMS Medicare for **free** (requires [Parallel's hosted MCP URL](connecting-providers.md#choose-an-access-route)).
 
 ```text
 Use Parallel's public registry dataset tools (not web search) to list all active Phase 3 Type 2 diabetes clinical trials currently recruiting in India on ClinicalTrials.gov. Check the matching tool and its price first, give the total count returned by the registry, and list each trial's NCT ID, title, sponsor, start date, and direct clinicaltrials.gov link. If those registry tools are unavailable on this connection, stop and tell me.
@@ -192,28 +194,27 @@ I want a deep multi-source investigation using [Exa Agent Ultra / Parallel Deep 
 
 ## Calibrated decisions (judgment over evidence)
 
-Calibrated decision tools return probabilities—or refuse when sources disagree—so shortlists stay consistent and policy checks catch hidden exceptions. Requires [Level 2 custom MCP setup](connecting-providers.md#choose-an-access-route):
+Calibrated decision layers return probabilities—or refuse when sources disagree—inside a search or fetch call so shortlists stay consistent and policy checks catch hidden exceptions. Requires a [hosted MCP URL](connecting-providers.md#choose-an-access-route):
 
 | Provider & tool | Access & pricing | Best fit |
 | --- | --- | --- |
-| **Parallel (`web_decisions`)** | Custom MCP `mcp.parallel.ai/mcp` (free keyless, `$1/1k` signed in) | Standalone no-account judgments (up to 100 yes/no, choice, or rating questions + citations). |
-| **Exa (`web_search_advanced_exa` `decisions`)** | Level 2 Exa MCP (`$0` added to Search) | Filtered Search (domain/date/category/freshness) returning ranked links + up to 100 calibrated answers in one call. |
+| **Exa (`web_search_advanced_exa` `decisions`)** | Scoped Exa hosted MCP (`$0` added to Search) | Filtered Search (domain/date/category/freshness) returning ranked links + up to 100 calibrated answers in one call. |
 | **Perplexity (`perplexity_context` `criteria`)** | `api.perplexity.ai/mcp` (funded API org) | 1–5 yes/no probability checks over 1–50 known URLs without web search. |
 
-**Live checks (8 December 2026):**
-- **Travel check (UK ETA & EU ETIAS — `Parallel web_decisions`, 788 ms):** Caught the live **£20** UK ETA fee (`1.00`), confirmed UK ETA required (`0.90`) and airside transit exempt (`0.90`), and scored EU ETIAS not live (`0.18`)—whereas retrieval-only search led with an undated `europa.eu` page saying *"starting from the last quarter of this year."* *(Exa Decisions matched direction: UK ETA `1.00`, £20+ `0.88`, ETIAS `0.18`.)*
-- **4-tool shortlist (`Exa Decisions`, `$0.028` across 32 pages):** Passed Playwright (`1.00 / 1.00 / 2.82`) and Crawl4AI (`1.00 / 1.00 / 2.00`) while auto-rejecting Lightpanda (`0.00` AGPL-3.0) and PhantomJS (`0.00` archived).
+**Live Exa Decisions checks (8 December 2026 — [verification summary](https://github.com/goolamabbas/separate-intelligence-and-search/blob/main/evidence/decisions-2026-12-08/summary.json)):**
+- **Travel check (UK ETA & EU ETIAS — `774 ms`, `$0.007`, `7.9 KB`):** Caught the live **£20** UK ETA fee (`0.88`, verified on `gov.uk/eta`), confirmed UK ETA required (`1.00`) and airside transit exempt (`0.94`), scored EU ETIAS not live (`0.18`), and flagged `1.96/3` source completeness—whereas retrieval-only search led with an undated `europa.eu` page saying *"starting from the last quarter of this year."*
+- **4-tool shortlist (`$0.028` across 32 pages):** Passed Playwright (`1.00 / 1.00 / 2.82`) and Crawl4AI (`1.00 / 1.00 / 2.00`) while auto-rejecting Lightpanda (`0.00` AGPL-3.0) and PhantomJS (`0.00` archived).
 
-No code syntax needed: **(1)** name each subject with its website, **(2)** ask closed yes/no, choice, or 0–3 rating questions (plus source completeness), and **(3)** state how cautious to be in plain English.
+**(1)** Name each subject with its website, **(2)** ask closed yes/no, choice, or 0–3 rating questions (plus source completeness), and **(3)** state how cautious to be in plain English.
 
 **Without the skill:** Keep the bracketed tool name below. **With `multi-provider-research` (`v0.12.15`):** Omit the tool name and describe the check in plain English.
 
 ### Screen a shortlist with probability thresholds
 
-Pairs with **[Exa Decisions](choosing-providers.md#exa)** or **[Parallel `web_decisions`](choosing-providers.md#parallel)** so criteria never drift across items.
+Pairs with **[Exa Decisions](choosing-providers.md#exa)** so criteria never drift across items.
 
 ```text
-Use [Exa Decisions / Parallel Decisions] to compare these options: [list 4–6 tools, startups, or vendors with their websites]. For each one, tell me:
+Use Exa Decisions (web_search_advanced_exa) to compare these options: [list 4–6 tools, startups, or vendors with their websites]. For each one, tell me:
 1. How likely it is that [yes/no requirement, e.g. the project is actively maintained in 2026].
 2. How likely it is that [second yes/no requirement, e.g. it uses a commercial-friendly license like MIT, Apache, or BSD rather than AGPL/GPL].
 3. A 0-to-3 rating on [quality check, e.g. production maturity, from 0 = abandoned to 3 = widely adopted standard].
@@ -224,10 +225,10 @@ Only recommend strong, high-confidence matches, rule out clear fails, and flag a
 
 ### Check a fast-changing policy or rule for hidden catches
 
-Pairs with **[Exa Decisions](choosing-providers.md#exa)** or **[Parallel `web_decisions`](choosing-providers.md#parallel)** (or **[Perplexity Context](choosing-providers.md#perplexity)** for 1–5 yes/no checks on known URLs).
+Pairs with **[Exa Decisions](choosing-providers.md#exa)** (or **[Perplexity Context](choosing-providers.md#perplexity)** for 1–5 yes/no checks on known URLs).
 
 ```text
-Use [Exa Decisions / Parallel Decisions] to check the current [month/year] rules for [policy or rule, e.g. UK ETA and EU ETIAS entry requirements for a US tourist visiting London and Paris]. Give me probabilities on these questions strictly as of today:
+Use Exa Decisions (web_search_advanced_exa) to check the current [month/year] rules for [policy or rule, e.g. UK ETA and EU ETIAS entry requirements for a US tourist visiting London and Paris]. Give me probabilities on these questions strictly as of today:
 1. Is [Requirement A] currently enforced today? (yes/no)
 2. Which official fee tier applies right now: [Option A, Option B, Option C, or Free]?
 3. Does [Exception X] still apply? (yes/no)
@@ -240,7 +241,7 @@ Treat anything uncertain or conflicting as unsettled, run one targeted follow-up
 
 If you installed **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)**, keep prompts short—the skill handles routing and verification.
 
-### Everyday skill prompt
+### Default skill prompt
 
 ```text
 Use the multi-provider-research skill.
@@ -263,7 +264,7 @@ Keep both lanes separate and summarize what each contributed.
 
 ## Optional strict and audit controls
 
-Most everyday users can skip this section. Add these clauses only when you need strict tool isolation or repeatable evaluations.
+Append these clauses when you need strict tool isolation, retrieval-only reasoning, or repeatable provenance audits.
 
 ### Before copying a prompt
 
@@ -284,7 +285,7 @@ Use only this assistant's built-in web search. Do not call any connected apps, p
 Keep connected providers strictly on source retrieval so your chosen model writes all analysis.
 
 ```text
-Use external providers only to search and retrieve source content. Do not call provider-generated answer, reasoning, research, or agent endpoints, and disable default generated cards, storylines, or fetch summaries where supported. Have the model selected in this app write all analysis from the retrieved sources.
+Use external providers only to search and retrieve source content. Do not call provider-generated answer, reasoning, research, agent, or decision/scoring endpoints, and disable default generated cards, storylines, or fetch summaries where supported. Have the model selected in this app write all analysis from the retrieved sources.
 ```
 
 ### Strict provider, fallback, and audit clauses
