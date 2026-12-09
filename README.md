@@ -83,7 +83,7 @@ Once verified, browse the [28 copyable prompts](https://goolamabbas.github.io/se
 
 ## What the optional skill adds
 
-Once you run external search across one or more harnesses, the free **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill (`v0.12.15`, plain-text Markdown only—zero code, zero telemetry) teaches your assistant which provider and parameters to pick automatically:
+Once you run external search across one or more AI apps, the free **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill (`v0.12.16`, plain-text Markdown only—zero code, zero telemetry) teaches your assistant which provider and parameters to pick automatically:
 
 - **Routes by capability:** Sends company/headcount maps to Exa `category:company`, PDFs/JS portals and free registries to Parallel, point-in-time queries to Keenable, and calibrated judgment checks to Exa Decisions or Perplexity `criteria`.
 - **Cuts turns, cost, and unexpected credit burn:** Verified on OpenCode `DeepSeek-V4.1-Flash` (`v0.12.15`: `41 s`, `6` turns, `10` calls, `$0.010`, `0` fetch errors, `10/10` YoY) and [`6/6 PASS` behavioral evals](https://github.com/goolamabbas/multi-provider-research/blob/main/VERIFICATION.md) on Codex (`gpt-6.2-sol`, `v0.12.13`) and OpenCode (`deepseek-v4.1-flash`, `v0.12.14`), blocking unconfirmed Agent runs and scheduled monitors/automations.

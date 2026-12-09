@@ -57,7 +57,7 @@ This guide compares five web search providers—[Exa](https://exa.ai/), [Paralle
 
 - **Exa Agent** runs multi-step research and structured JSON list-building (requires sign-in or API key).
 - **Exa Connect** adds metered third-party datasets inside Agent: **Similarweb** (web traffic), **Fiber.ai** (B2B firmographics), **Financial Datasets** (US public filings), **Baselayer** (US business verification), **Particle** (podcast analytics), **Polymarket** (prediction odds; $0 partner fee), **Macrobond** (macro time series; $0 partner fee), **Affiliate.com** (shopping), and **Jinko** (bookable airfare/hotels, distinct from Exa Flights schedules above).
-- **Agent Ultra:** Highest-effort mode for comprehensive list-building ($20 default cap unless an API budget cap is set; see [Inside one Exa Ultra research run](https://goolamabbas.github.io/separate-intelligence-and-search/guide/exa-ultra-case-study/)).
+- **Agent Ultra:** Highest-effort mode for comprehensive list-building ($20 default cap unless an API budget cap is set; see our [archived 26 Sep Exa Ultra run](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/archive/exa-ultra-case-study) for a $11.66 / 92-search example).
 
 **Official docs:** [Exa MCP](https://exa.ai/docs/reference/exa-mcp) · [Data Index](https://exa.ai/docs/search/data/overview) · [Pricing](https://exa.ai/pricing) · [Agent](https://exa.ai/docs/agent/quickstart) · [Connect](https://exa.ai/docs/agent/connect/overview) · [Flights](https://exa.ai/blog/flights)
 

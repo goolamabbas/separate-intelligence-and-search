@@ -218,7 +218,7 @@ Requires a [hosted MCP URL](connecting-providers.md#choose-an-access-route) (for
 
 **(1)** Name each subject with its website, **(2)** ask closed yes/no, choice, or 0–3 rating questions (plus source completeness), and **(3)** state how cautious to be in plain English.
 
-**Without the skill:** Keep the bracketed tool name below. **With `multi-provider-research` (`v0.12.15`):** Omit the tool name and describe the check in plain English.
+**Without the skill:** Keep the bracketed tool name below. **With `multi-provider-research` (`v0.12.16`):** Omit the tool name and describe the check in plain English.
 
 ### Screen a shortlist with probability thresholds
 

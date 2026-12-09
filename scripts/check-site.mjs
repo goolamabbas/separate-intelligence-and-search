@@ -12,6 +12,7 @@ const root = path.resolve(__dirname, '..');
 const siteDir = path.join(root, '_site');
 const baseUrl = 'https://goolamabbas.github.io/separate-intelligence-and-search/';
 const retiredRelPaths = new Set([
+  'guide/exa-ultra-case-study/index.html',
   'guide/india-saas-case-study/index.html',
   'guide/tinyfish-beginner/index.html',
 ]);
@@ -176,6 +177,16 @@ const homeTitle = indexHtml.match(/<title>([\s\S]*?)<\/title>/i)?.[1];
 const homeOgTitle = indexHtml.match(/<meta\s+property="og:title"\s+content="([^"]+)"/i)?.[1];
 if (!homeH1 || !homeTitle || !homeOgTitle || normHeading(homeH1) !== normHeading(homeTitle) || normHeading(homeH1) !== normHeading(homeOgTitle)) {
   errors.push(`_site/index.html: homepage <h1>, <title>, and og:title must stay aligned (h1="${homeH1 || ''}", title="${homeTitle || ''}", og:title="${homeOgTitle || ''}")`);
+}
+// 8. Live skill version parity across site/home-data.cjs, README.md, docs/README.md, and docs/research-prompts.md
+const { createRequire } = await import('node:module');
+const requireCjs = createRequire(import.meta.url);
+const { SKILL_VERSION } = requireCjs(path.join(root, 'site', 'home-data.cjs'));
+for (const relDoc of ['README.md', 'docs/README.md', 'docs/research-prompts.md']) {
+  const txt = fs.readFileSync(path.join(root, relDoc), 'utf8');
+  if (!txt.includes(SKILL_VERSION)) {
+    errors.push(`${relDoc}: missing live skill version ${SKILL_VERSION} from site/home-data.cjs`);
+  }
 }
 if (errors.length > 0) {
   console.error(`Site QA FAILED with ${errors.length} error(s):`);

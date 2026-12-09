@@ -44,10 +44,6 @@ You can start **free** on **Claude Free** (directory connectors + one custom MCP
 
 *Claude/ChatGPT Free connector rules verified 9 December 2026; OpenCode and Command Code workspace plans last checked 28 November 2026—confirm current prices and terms before subscribing.*
 
-## See a real delegated-run cost
-
-[Inside one Exa Ultra research run](https://goolamabbas.github.io/separate-intelligence-and-search/guide/exa-ultra-case-study/) documents a single $11.66 run (92 searches, 54 qualifying records), showing how delegated costs and prompt-vs-API budget limits behave in practice.
-
 ## Continue reading
 
 - [Choosing an external research provider](choosing-providers.md)
