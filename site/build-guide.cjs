@@ -14,7 +14,8 @@ const subtitle = source.split('\n\n')[1].replace(/^\*|\*$/g, '');
 const headings = [...source.matchAll(/^## (.+)$/gm)].map(m => m[1]).filter(h => h !== 'On this page');
 const toc = headings.map(h => `<a href="#${slug(h)}">${escape(h)}</a>`).join('\n');
 let body = source.replace(/^# .+\n\n\*[^\n]+\*\n\n/, '')
-  .replace(/^\[← Start with the introduction\].*\n/m, '')
+  .replace(/^\[← [^\]]+\]\(\.\.\/README\.md\)\n+/m, '')
+  .replace(/^\[Choosing research tools for your AI assistant\]\(README\.md\)\n+/m, '')
   .replace(/^## On this page\n[\s\S]*?(?=^## )/m, '');
 const markdown = new Marked();
 markdown.use({renderer: {
@@ -44,7 +45,7 @@ html = `<div class="opening">${sections.shift()}</div>` + sections.map(s => {
   return `<section class="guide-section ${id}">${s}</section>`;
 }).join('\n');
 const guideNav = `<a href="#main" class="selected" aria-current="page">Overview <span>Reading now</span></a><a href="${introduction}guide/choosing-providers/">Choosing providers <span aria-hidden="true">↗</span></a><a href="${introduction}guide/connecting-providers/">Connecting providers <span aria-hidden="true">↗</span></a><a href="${introduction}guide/research-prompts/">Research prompts <span aria-hidden="true">↗</span></a>`;
-const document = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${escape(subtitle)}"><link rel="canonical" href="${introduction}guide/"><meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(subtitle)}"><meta property="og:url" content="${introduction}guide/"><meta property="og:image" content="${introduction}assets/og-card.png"><meta name="twitter:card" content="summary_large_image"><meta name="color-scheme" content="light"><title>${title}</title><link rel="stylesheet" href="guide.css"></head><body>
+const document = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${escape(subtitle)}"><link rel="canonical" href="${introduction}guide/"><meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(subtitle)}"><meta property="og:url" content="${introduction}guide/"><meta property="og:image" content="${introduction}assets/og-card.png"><meta name="twitter:card" content="summary_large_image"><meta name="color-scheme" content="light"><title>${escape(title)}</title><link rel="stylesheet" href="guide.css"></head><body>
 <a href="#main" class="skip">Skip to guide</a>
 
 <header class="header"><div class="header-inner"><a class="brand" href="${introduction}"><span class="mark" aria-hidden="true">↗</span> Separate intelligence & search</a><nav aria-label="Site navigation"><a href="${introduction}">Introduction</a><a href="${github}README.md">View source on GitHub ↗</a></nav></div></header>

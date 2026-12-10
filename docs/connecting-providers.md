@@ -44,7 +44,7 @@ Lead with **hosted MCP URLs** whenever your app supports custom remote MCP. Para
 Desktop apps (no terminal needed):
 - **Command Code** ([desktop app](https://commandcode.ai/docs/desktop) + CLI): Account menu → **Settings → MCP**, paste a hosted URL, and test. *(Hides MCP tools in `plan` mode.)*
 - **OpenCode** ([desktop app](https://opencode.ai/desktop) + TUI/CLI): Use free models (no account) or Go; run `/mcps` to manage MCP servers. *(OpenCode also supports native single-provider `/connect` search—see [OpenCode Web Search](https://opencode.ai/docs/websearch/)—but use MCP for PDFs, portals, or multi-provider work as in our [A/B/C/D case study](https://goolamabbas.github.io/separate-intelligence-and-search/guide/clean-energy-case-study/).)*
-- **Cursor, VS Code, Droid, Windsurf, Goose:** Add the hosted Streamable HTTP URLs in MCP settings (`~/.cursor/mcp.json`, `.vscode/mcp.json`, or `~/.factory/mcp.json`).
+- **Cursor, VS Code, Droid, Windsurf, Goose, Antigravity, Cline (and any Streamable HTTP MCP client):** Add the hosted URLs in your app’s MCP config (`~/.cursor/mcp.json`, `.vscode/mcp.json`, `~/.factory/mcp.json`, or Antigravity’s MCP settings / `mcp_config.json`, using Keenable `/mcp-public` for keyless access).
 
 Terminal one-liners:
 
@@ -88,7 +88,7 @@ Use my connected Exa Search tool only (web_search_exa or web_search_advanced_exa
 Build a market map of 15 UK startups founded in 2023 or later with fewer than 50 employees building AI tools for compliance, anti-fraud (KYC/AML), or accounting teams. For each company, give the website, founding year, employee count, 1-year headcount growth if available, and a 1-sentence summary of what the product does. Do not guess missing fields—mark them as "not found".
 ```
 
-Confirm the tool activity pill names your provider (`web_search_exa`, `web_search_advanced_exa`, `web_search`, or `search_web_pages`—not generic "Searched the web" or `agent_run`) and open two returned links to verify details.
+Confirm the tool activity indicator names Exa Search (`web_search_exa` or `web_search_advanced_exa`—not generic "Searched the web" or `agent_run`) and open two returned links to verify details. *(Testing **Parallel** or another provider instead? Run [Test 2 on the homepage](../README.md#wire-hosted-mcp-directly) for Parallel registries or any starter in the [prompt cookbook](research-prompts.md#four-starters).)*
 
 <span id="start-simple-1-click-directory-connectors"></span>
 ## Fallback when custom MCP is unavailable (1-click directory plugins)

@@ -61,7 +61,7 @@
       "study_level_matched": "17 / 17 (100%)",
       "active_india_recruiting_matched": "6 / 6 (100%)",
       "data_quality_catch": "Flagged 3 fuzzy-match non-T2D obesity studies (NCT07321886, NCT07392190, NCT07784725) returned by ClinicalTrials.gov under query.cond=Type+2+Diabetes",
-      "comparison_note": "Matches live API ground truth 100%; Parallel's free 1-call clinical_trials.search_trials registry still wins on speed (~1-2s), $0 cost, consumer chat UIs (both ChatGPT Web and Claude.ai Web were blocked), and $1-$10/month open-weight models."
+      "comparison_note": "Matches live API ground truth 100%; Parallel's free 1-call clinical_trials.search_trials registry still wins on single-call simplicity, $0 cost, consumer chat UIs (both ChatGPT Web and Claude.ai Web were blocked), and $1-$10/month open-weight models."
     },
     "singapore_decaf_roasters": {
       "turns": 105,

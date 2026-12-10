@@ -86,7 +86,7 @@ Because OpenCode lets you enable either `parallel` or `exa` through environment 
 
 ## Inspect the saved artifacts
 
-All non-secret inputs, configs, unedited memos, and parsed JSONL metrics live in the repository under [`evidence/clean-energy-abcd/`](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/clean-energy-abcd):
+All non-secret inputs, configs, unedited memos, and parsed JSONL metrics live in the repository under [`evidence/clean-energy-abcd-2026-12-09/`](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/clean-energy-abcd-2026-12-09) (**9 Dec `v0.12.15` rerun**) and [`evidence/clean-energy-abcd/`](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/clean-energy-abcd) (**29 Nov `v0.12.2` baseline**):
 
 - [`BRIEF.txt`](https://github.com/goolamabbas/separate-intelligence-and-search/blob/main/evidence/clean-energy-abcd/BRIEF.txt) — Exact brief sent to all four arms
 - [`arm-a-bare.md`](https://github.com/goolamabbas/separate-intelligence-and-search/blob/main/evidence/clean-energy-abcd/arm-a-bare.md), [`arm-b-native-parallel.md`](https://github.com/goolamabbas/separate-intelligence-and-search/blob/main/evidence/clean-energy-abcd/arm-b-native-parallel.md), [`arm-c-native-exa.md`](https://github.com/goolamabbas/separate-intelligence-and-search/blob/main/evidence/clean-energy-abcd/arm-c-native-exa.md), [`arm-d-mcp-skill.md`](https://github.com/goolamabbas/separate-intelligence-and-search/blob/main/evidence/clean-energy-abcd/arm-d-mcp-skill.md) — Unedited generated memos

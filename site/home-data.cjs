@@ -1,6 +1,6 @@
 // Single source of truth for homepage structured data and live skill version.
 // Checked for version parity across README.md and docs/ by scripts/check-site.mjs.
-const SKILL_VERSION = 'v0.12.16';
+const SKILL_VERSION = 'v0.12.17';
 
 const QUESTION_CLASSES = [
   {
@@ -34,7 +34,7 @@ const BENCHMARK_TABS = [
       heading: '0 / 15 tracked growth · hit the LinkedIn paywall',
       bullets: [
         '<strong>Claude.ai Web (<code>Opus 5.5</code>):</strong> Returned <code>14/15</code> <code>not found</code> (<code>0/15</code> tracked), admitting LinkedIn blocks reading and growth history is paywalled.',
-        '<strong>Claude Code (<code>Opus 5.5</code>):</strong> Spent <strong>74 turns, 73 tool calls (55 fetches), and $1.15</strong>—still <strong>0 / 15</strong> YoY growth.',
+        '<strong>Claude Code (<code>Opus 5.5</code>):</strong> Spent <strong>205 s, 74 turns, 73 tool calls (55 fetches), and $1.15</strong>—still <strong>0 / 15</strong> YoY growth.',
         '<strong>1-click Exa trap:</strong> Signed-in 1-click Exa in Claude Web reached growth (<code>10/15</code>) but silently fired a <strong>$0.50 Agent run</strong> (60 searches, charged against Exa credits/usage).',
       ],
     },
@@ -42,8 +42,8 @@ const BENCHMARK_TABS = [
       label: 'CODEX + SCOPED EXA MCP + SKILL · SEARCH ONLY',
       heading: '15 / 15 strict matches · 12 / 15 YoY (+1 estimate)',
       bullets: [
-        '<strong>Direct company index:</strong> End-to-end Codex + scoped Exa Search + skill delivered 15 strict matches and <strong>12 / 15</strong> direct YoY figures (+1 undated estimate) in <strong>303 s / 18 Search calls</strong>, with zero Agent runs. <em>(1 raw <code>web_search_exa</code> call with no skill took <strong>0.82 s</strong> for 16/20 qualifiers, 11/16 YoY.)</em>',
-        '<strong>Spot-check:</strong> 5/5 headcounts matched LinkedIn within 1 person; growth held for <strong>4 / 5</strong> (<a href="https://godiligent.ai/">Diligent</a> <strong>+157%</strong>, <a href="https://auditbot.co/">AuditBot</a> <strong>+233%</strong> backed by UK Companies House; one <code>+2400%</code> stealth-exit artifact).',
+        '<strong>Direct company index:</strong> End-to-end Codex + scoped Exa Search + skill delivered 15 strict matches and <strong>12 / 15</strong> direct YoY figures (+1 undated estimate) in <strong>303 s / 18 Search calls</strong> (plus 17 local shell/workspace calls; model tokens unpriced), with zero Agent runs. <em>(1 raw <code>web_search_exa</code> call with no skill took <strong>0.82 s</strong> for 16/20 qualifiers, 11/16 YoY.)</em>',
+        '<strong>Spot-check (8 Dec 1-call Exa index):</strong> 5/5 sampled headcounts matched LinkedIn within 1 person; growth held for <strong>4 / 5</strong> (<a href="https://auditbot.co/">AuditBot</a> <strong>+233%</strong> backed by UK Companies House FY25 accounts; <a href="https://godiligent.ai/">Diligent</a> <strong>+157%</strong> by YC/seed history; one <code>+2400%</code> stealth-exit artifact). <em>On fast-growing teams in the Codex E2E table, Exa snapshots lagged live LinkedIn by 2–15 staff (e.g., Zango 26 vs. 41).</em>',
         '<strong>Runs inside starter credits:</strong> Ordinary Search uses Exa’s free <strong>$10/month</strong> credits.',
       ],
     },
