@@ -14,7 +14,8 @@ const subtitle = 'Same open-weight model in OpenCode (v2.4.5 on v0.12.15; v2.4.2
 const headings = [...source.replace(/```[\s\S]*?```/g, '').matchAll(/^## (.+)$/gm)].map(m => m[1]);
 const toc = headings.map(h => `<a href="#${slug(h)}">${escape(h)}</a>`).join('\n');
 let body = source.replace(/^# .+\n\n/, '')
-  .replace(/^\[← Start with the introduction\].*\n/m, '');
+  .replace(/^\[← [^\]]+\]\(\.\.\/README\.md\)\n+/m, '')
+  .replace(/^\[Choosing research tools for your AI assistant\]\(README\.md\)\n+/m, '');
 let parent = '';
 const markdown = new Marked();
 markdown.use({renderer: {
@@ -25,7 +26,7 @@ markdown.use({renderer: {
   },
   link({href,title,tokens}) {
     if (href === 'README.md') href = introduction + 'guide/';
-    else if (href === '../README.md') href = introduction;
+    else if (/^\.\.\/README\.md(?:#.*)?$/.test(href)) href = introduction + (href.includes('#') ? href.slice(href.indexOf('#')).replace('#wire-hosted-mcp-directly', '#start') : '');
     else if (/^research-prompts\.md(?:#.*)?$/.test(href)) href = introduction + 'guide/research-prompts/' + (href.includes('#') ? href.slice(href.indexOf('#')) : '');
     else if (/^choosing-providers\.md(?:#.*)?$/.test(href)) href = introduction + 'guide/choosing-providers/' + (href.includes('#') ? href.slice(href.indexOf('#')) : '');
     else if (/^connecting-providers\.md(?:#.*)?$/.test(href)) href = introduction + 'guide/connecting-providers/' + (href.includes('#') ? href.slice(href.indexOf('#')) : '');

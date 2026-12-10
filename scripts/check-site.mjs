@@ -111,6 +111,7 @@ const shorthandRe = /\b(Step\s*0?[12]|Card\s*0?[1-4]|Brief\s*[1-4]|Phase\s*[AB])
 const sourceFiles = [
   path.join(root, 'README.md'),
   path.join(root, 'site/build.cjs'),
+  path.join(root, 'site/home-data.cjs'),
   ...fs.readdirSync(path.join(root, 'docs')).filter((n) => n.endsWith('.md')).map((n) => path.join(root, 'docs', n)),
 ];
 for (const sf of sourceFiles) {
@@ -158,6 +159,7 @@ for (const f of htmlFiles) {
 const retiredTermRe = /\b(Level\s+[12]|Grok\s+Bot|harness-neutral)\b/gi;
 const driftFiles = [
   path.join(root, 'README.md'),
+  path.join(root, 'site/home-data.cjs'),
   ...fs.readdirSync(path.join(root, 'site')).filter((n) => n.startsWith('build') && n.endsWith('.cjs') && n !== 'build-retired-pages.cjs').map((n) => path.join(root, 'site', n)),
   ...fs.readdirSync(path.join(root, 'docs')).filter((n) => n.endsWith('.md')).map((n) => path.join(root, 'docs', n)),
 ];
@@ -186,6 +188,30 @@ for (const relDoc of ['README.md', 'docs/README.md', 'docs/research-prompts.md']
   const txt = fs.readFileSync(path.join(root, relDoc), 'utf8');
   if (!txt.includes(SKILL_VERSION)) {
     errors.push(`${relDoc}: missing live skill version ${SKILL_VERSION} from site/home-data.cjs`);
+  }
+}
+// 9. Duplicate element IDs, local asset references (img/script/stylesheet), and leaked GitHub back-links
+for (const f of htmlFiles) {
+  const rel = path.relative(siteDir, f);
+  const html = fs.readFileSync(f, 'utf8');
+  const seenIds = new Set();
+  for (const m of html.matchAll(/\bid="([^"]+)"/g)) {
+    if (seenIds.has(m[1])) errors.push(`${rel}: duplicate id="${m[1]}"`);
+    seenIds.add(m[1]);
+  }
+  for (const m of html.matchAll(/<(?:img|script)\b[^>]*\bsrc="([^"]+)"|<link\b[^>]*rel="stylesheet"[^>]*\bhref="([^"]+)"/gi)) {
+    const ref = m[1] || m[2];
+    if (!ref || /^https?:\/\/|^data:/.test(ref)) continue;
+    const target = path.resolve(path.dirname(f), ref.split('?')[0].split('#')[0]);
+    if (!fs.existsSync(target)) errors.push(`${rel}: missing local asset ${ref}`);
+  }
+  if (!retiredRelPaths.has(rel) && rel !== 'index.html') {
+    if (html.includes('← Home &amp; 5-minute setup') || html.includes('← Home & 5-minute setup')) {
+      errors.push(`${rel}: leaked GitHub back-link in rendered guide page`);
+    }
+    if (/<p><a [^>]*>Choosing research tools for your AI assistant<\/a><\/p>/.test(html)) {
+      errors.push(`${rel}: leaked standalone GitHub README link inside guide opening`);
+    }
   }
 }
 if (errors.length > 0) {

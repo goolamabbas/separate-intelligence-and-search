@@ -38,9 +38,11 @@ const setup = sections['Wire hosted MCP directly'].split(/^### /m).slice(1).map(
   return { title, body: body.join('\n') };
 });
 const openingParagraphs = source.split('## What external search unlocks')[0].trimEnd().split('\n\n');
+if (openingParagraphs.length < 4) throw new Error('Expected at least 4 opening paragraphs in README.md');
 const audience = openingParagraphs[1];
 const introFraming = openingParagraphs[3];
 const prompts = [...setup[1].body.matchAll(/```text\n([\s\S]*?)```/g)].map(m => m[1].trim());
+if (prompts.length !== 3) throw new Error(`Expected 3 verification prompts in README.md, found ${prompts.length}`);
 const [startupsPrompt, registryPrompt, auditPrompt] = prompts;
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const withGuide = s => s.replaceAll('__GUIDE__', guide);
@@ -71,7 +73,7 @@ const tabPanelsHtml = BENCHMARK_TABS.map(t => {
 
 const urlCardsHtml = STARTER_URLS.map(u =>
   `<div class="url-card">
-<div class="url-head"><span>${u.heading}</span><button type="button" data-copy-target="url-${u.id}" data-status-target="status-url-${u.id}">Copy URL <span aria-hidden="true">⧉</span></button></div>
+<div class="url-head"><span>${u.heading}</span><button type="button" data-copy-kind="url" data-copy-target="url-${u.id}" data-status-target="status-url-${u.id}">Copy URL <span aria-hidden="true">⧉</span></button></div>
 <pre id="url-${u.id}">${u.url}</pre>
 <p id="status-url-${u.id}" class="copy-status url-status" role="status" aria-live="polite"></p>
 </div>`
@@ -110,7 +112,7 @@ ${urlCardsHtml}
 <div class="tab-group connect-tabs" data-tab-group="connect-app">
 <div class="tab-bar tab-bar-dark" role="tablist" aria-label="Choose your AI app">
 <button type="button" class="tab-btn" role="tab" id="tab-connect-claude" aria-selected="true" aria-controls="panel-connect-claude" data-tab-target="panel-connect-claude">Claude (Web / Desktop / Cowork)</button>
-<button type="button" class="tab-btn" role="tab" id="tab-connect-other" aria-selected="false" aria-controls="panel-connect-other" data-tab-target="panel-connect-other">OpenCode, Command Code, Codex, Claude Code, Cursor, Grok Build &amp; Droid</button>
+<button type="button" class="tab-btn" role="tab" id="tab-connect-other" aria-selected="false" aria-controls="panel-connect-other" data-tab-target="panel-connect-other">Coding tools &amp; CLIs</button>
 <button type="button" class="tab-btn" role="tab" id="tab-connect-chatgpt" aria-selected="false" aria-controls="panel-connect-chatgpt" data-tab-target="panel-connect-chatgpt">ChatGPT (Web &amp; Desktop)</button>
 </div>
 <div class="tab-panel" role="tabpanel" id="panel-connect-claude" aria-labelledby="tab-connect-claude">
@@ -124,7 +126,7 @@ ${urlCardsHtml}
 </div>
 <div class="tab-panel" role="tabpanel" id="panel-connect-other" aria-labelledby="tab-connect-other" hidden>
 <div class="step-body prose">
-<p class="connect-lead">Paste the same Streamable HTTP URLs into MCP settings (or add <strong>Keenable</strong> at <code>https://api.keenable.ai/mcp</code> for 100k req/mo with a free account; use <code>/mcp-public</code> in Codex).</p>
+<p class="connect-lead">Works across <strong>OpenCode, Command Code, Codex, Claude Code, Cursor, Grok Build, Droid, Antigravity, Cline,</strong> and any Streamable HTTP MCP client. Add <strong>Keenable</strong> at <code>https://api.keenable.ai/mcp</code> for 100k req/mo free (use <code>/mcp-public</code> keyless in Codex/Antigravity).</p>
 <ul>
 <li><strong>Codex CLI &amp; ChatGPT Desktop Work tab:</strong> Use <code>bearer_token_env_var</code> (not <code>env_http_headers</code>) in <code>~/.codex/config.toml</code> so OAuth fallback does not break Bearer auth.</li>
 <li><strong>Need CLI one-liners or Octen / Perplexity / X URLs?</strong> See the <a href="${guide}connecting-providers/">full connection guide →</a></li>
@@ -169,7 +171,7 @@ ${urlCardsHtml}
 
 fs.writeFileSync(path.join(out, 'index.html'), html);
 for (const name of ['style.css', 'script.js']) fs.copyFileSync(path.join(__dirname, name), path.join(out, name));
-for (const asset of ['intelligence-and-search.png', 'og-card.png']) fs.copyFileSync(path.join(root, 'assets', asset), path.join(out, 'assets', asset));
+fs.copyFileSync(path.join(root, 'assets', 'og-card.png'), path.join(out, 'assets', 'og-card.png'));
 console.log('Built _site/ from README.md and site/home-data.cjs');
 
 require('./build-guide.cjs');

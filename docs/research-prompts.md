@@ -213,12 +213,12 @@ Requires a [hosted MCP URL](connecting-providers.md#choose-an-access-route) (for
 | **Perplexity (`perplexity_context` `criteria`)** | `api.perplexity.ai/mcp` (funded API org) | 1–5 yes/no probability checks over 1–50 known URLs without web search. |
 
 **Live Exa Decisions checks (8 December 2026 — [verification summary](https://github.com/goolamabbas/separate-intelligence-and-search/blob/main/evidence/decisions-2026-12-08/summary.json)):**
-- **Travel check (UK ETA & EU ETIAS — `774 ms`, `$0.007`, `7.9 KB`):** Caught the live **£20** UK ETA fee (`0.88`, verified on `gov.uk/eta`), confirmed UK ETA required (`1.00`) and airside transit exempt (`0.94`), scored EU ETIAS not live (`0.18`), and flagged `1.96/3` source completeness—whereas retrieval-only search led with an undated `europa.eu` page saying *"starting from the last quarter of this year."*
+- **Travel check (UK ETA & EU ETIAS — `774 ms`, `$0.007`, `7.9 KB`):** Caught the live **£20** UK ETA fee (`0.88`, verified on `gov.uk/eta`), confirmed UK ETA required (`1.00`) and airside transit exempt (`0.94`), scored EU ETIAS not live (`0.18`), and flagged `1.96/3` source completeness—whereas a Keenable `pro` retrieval-only search led with an undated `europa.eu` page saying *"starting from the last quarter of this year."*
 - **4-tool shortlist (`$0.028` across 32 pages):** Passed Playwright (`1.00 / 1.00 / 2.82`) and Crawl4AI (`1.00 / 1.00 / 2.00`) while auto-rejecting Lightpanda (`0.00` AGPL-3.0) and PhantomJS (`0.00` archived).
 
 **(1)** Name each subject with its website, **(2)** ask closed yes/no, choice, or 0–3 rating questions (plus source completeness), and **(3)** state how cautious to be in plain English.
 
-**Without the skill:** Keep the bracketed tool name below. **With `multi-provider-research` (`v0.12.16`):** Omit the tool name and describe the check in plain English.
+**Without the skill:** Keep the bracketed tool name below. **With `multi-provider-research` (`v0.12.17`):** Omit the tool name and describe the check in plain English.
 
 ### Screen a shortlist with probability thresholds
 

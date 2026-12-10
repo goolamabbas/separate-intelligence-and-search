@@ -14,7 +14,8 @@ const subtitle = 'Add hosted MCP URLs, run one verification test, and confirm yo
 const headings = [...source.replace(/```[\s\S]*?```/g, '').matchAll(/^## (.+)$/gm)].map(m => m[1]).filter(h => h !== 'On this page');
 const toc = headings.map(h => `<a href="#${slug(h)}">${escape(h)}</a>`).join('\n');
 let body = source.replace(/^# .+\n\n/, '')
-  .replace(/^\[← Start with the introduction\].*\n/m, '')
+  .replace(/^\[← [^\]]+\]\(\.\.\/README\.md\)\n+/m, '')
+  .replace(/^\[Choosing research tools for your AI assistant\]\(README\.md\)\n+/m, '')
   .replace(/^## On this page\n[\s\S]*?(?=^## )/m, '');
 let parent = '';
 const markdown = new Marked();
@@ -26,7 +27,7 @@ markdown.use({renderer: {
   },
   link({href,title,tokens}) {
     if (href === 'README.md') href = introduction + 'guide/';
-    else if (href === '../README.md') href = introduction;
+    else if (/^\.\.\/README\.md(?:#.*)?$/.test(href)) href = introduction + (href.includes('#') ? href.slice(href.indexOf('#')).replace('#wire-hosted-mcp-directly', '#start') : '');
     else if (/^research-prompts\.md(?:#.*)?$/.test(href)) href = introduction + 'guide/research-prompts/' + (href.includes('#') ? href.slice(href.indexOf('#')) : '');
     else if (/^choosing-providers\.md(?:#.*)?$/.test(href)) href = introduction + 'guide/choosing-providers/' + (href.includes('#') ? href.slice(href.indexOf('#')) : '');
     else if (/^connecting-providers\.md(?:#.*)?$/.test(href)) href = introduction + 'guide/connecting-providers/' + (href.includes('#') ? href.slice(href.indexOf('#')) : '');
@@ -53,7 +54,7 @@ html = `<div class="opening">${sections.shift()}</div>` + sections.map(s => {
   return `<section class="guide-section ${id}">${s}</section>`;
 }).join('\n');
 const guideNav = `<a href="${introduction}guide/">Overview</a><a href="${introduction}guide/choosing-providers/">Choosing providers</a><a href="#main" class="selected" aria-current="page">Connecting providers <span>Reading now</span></a><a href="${introduction}guide/research-prompts/">Research prompts</a>`;
-const document = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${escape(subtitle)}"><link rel="canonical" href="${introduction}guide/connecting-providers/"><meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(subtitle)}"><meta property="og:url" content="${introduction}guide/connecting-providers/"><meta property="og:image" content="${introduction}assets/og-card.png"><meta name="twitter:card" content="summary_large_image"><meta name="color-scheme" content="light"><title>${title}</title><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="connecting.css"></head><body>
+const document = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${escape(subtitle)}"><link rel="canonical" href="${introduction}guide/connecting-providers/"><meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(subtitle)}"><meta property="og:url" content="${introduction}guide/connecting-providers/"><meta property="og:image" content="${introduction}assets/og-card.png"><meta name="twitter:card" content="summary_large_image"><meta name="color-scheme" content="light"><title>${escape(title)}</title><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="connecting.css"></head><body>
 <a href="#main" class="skip">Skip to guide</a>
 
 <header class="header"><div class="header-inner"><a class="brand" href="${introduction}"><span class="mark" aria-hidden="true">↗</span> Separate intelligence & search</a><nav aria-label="Site navigation"><a href="${introduction}">Introduction</a><a href="${github}connecting-providers.md">View source on GitHub ↗</a></nav></div></header>
@@ -62,7 +63,7 @@ const document = `<!doctype html><html lang="en"><head><meta charset="utf-8"><me
 <details class="mobile-navigation"><summary>Explore the guide & this page <span aria-hidden="true">+</span></summary><nav aria-label="Mobile guide pages">${guideNav}</nav><nav class="toc" aria-label="Mobile table of contents">${toc}</nav></details>
 <article>${html}</article>
 <footer class="article-footer"><a href="${introduction}guide/">← Back to the main guide</a><a href="${github}connecting-providers.md">View Markdown source ↗</a></footer></main></div><script src="guide.js"></script></body></html>`;
-fs.mkdirSync(path.join(output, 'assets'), { recursive: true });
+fs.mkdirSync(output, { recursive: true });
 fs.writeFileSync(path.join(output, 'index.html'), document);
 for (const name of ['guide.css','guide.js']) fs.copyFileSync(path.join(root,'site',name),path.join(output,name));
 fs.copyFileSync(path.join(__dirname,'connecting.css'),path.join(output,'connecting.css'));
