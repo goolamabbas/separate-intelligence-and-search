@@ -1,6 +1,6 @@
 # Keep Your AI. Upgrade How It Searches.
 
-Built-in search handles quick lookups, then falls short when accuracy and completeness matter—screening companies or people against strict criteria, getting exact counts from official databases, reading PDFs and JavaScript-heavy portals, or checking sources by exact date. Spend 5 minutes wiring hosted MCP search once, and carry the same deeper search layer across every AI app you use—from Claude, Codex, Grok Build (formerly Cursor), and Droid to $0–$10/month OpenCode and Command Code.
+When an AI assistant misses important sources, hands back thin or outdated links, or feels like it isn't doing a full sweep on a real research question, the bottleneck usually isn't the brain—it's the eyes. Paying for a pricier AI plan upgrades reasoning and writing, not how widely or clearly it searches the web. Spend 5 minutes wiring hosted MCP search once, and carry the same deeper search layer across any AI app that supports remote MCP—from Claude, Codex, Grok Build (formerly Cursor), Google Antigravity, and Droid to $0–$10/month OpenCode and Command Code.
 
 > **When to skip this guide:** Quick everyday lookups (like finding local coffee roasters)? Built-in Claude search already found **9–12 of 18+** on a local shopping test ([baselines](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/claude-code-baseline-2026-12-08)). If that covers your work—or if you live solely in non-MCP chats like Gemini Web or Microsoft Copilot—skip this guide (or try [1-click directory connectors](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/#start-simple-1-click-directory-connectors)).
 
@@ -40,7 +40,7 @@ Skip stripped 1-click directory plugins that hide advanced filters and databases
 
 Where to paste them:
 - **Claude (Web, Desktop, Cowork):** **Customize → Connectors → Add custom connector**. **Claude Free** includes one custom slot—use it for **Parallel** (blocked registries & PDFs) or **Scoped Exa** (company growth, filters & Decisions without `$0.50` Agent runs).
-- **OpenCode, Command Code, Codex, Claude Code, Grok Build, Droid:** Add the same URLs in MCP settings or CLI (`bearer_token_env_var` in `~/.codex/config.toml` for Codex & ChatGPT Desktop **Work** tab). See the [full connection guide & local MCP self-audit](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/).
+- **Any remote-MCP coding tool or CLI (OpenCode, Command Code, Codex, Claude Code, Grok Build, Google Antigravity, Droid):** Add the same URLs in MCP settings or CLI (`bearer_token_env_var` in `~/.codex/config.toml` for Codex & ChatGPT Desktop **Work** tab). See the [full connection guide & local MCP self-audit](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/).
 - **ChatGPT (Web & Desktop):** Custom MCP on ChatGPT Web requires a paid plan (Desktop **Work** tab uses `~/.codex/config.toml`). **ChatGPT Free & Go** are limited to [1-click directory plugins](https://goolamabbas.github.io/separate-intelligence-and-search/guide/connecting-providers/#start-simple-1-click-directory-connectors) (no Parallel registries or Exa filters; signed-in Exa may expose billable Agent tools).
 
 ### 2. Run one verification test
@@ -79,7 +79,7 @@ Once verified, browse the [28 copyable prompts](https://goolamabbas.github.io/se
 ## Do more with less
 
 - **Unbundled $0–$10/month workspaces:** [OpenCode](https://opencode.ai/desktop) (free models or $10/month Go) and [Command Code](https://commandcode.ai/docs/desktop) ($1/month Go and $10/month GOAT; cards, UPI, Alipay, WeChat Pay, crypto) ship as desktop apps and CLIs powered by open-weight models without a frontier-lab search stack. Free hosted MCP upgrades them at **no extra cost** on ordinary queries.
-- **Multi-harness $20–$200/month setups:** Frontier plans buy stronger models, not portable search. Wiring the same hosted MCP URLs across Claude, Codex/ChatGPT, Grok Build, Droid, OpenCode, and Command Code keeps your research layer identical everywhere.
+- **Multi-harness $20–$200/month setups:** Frontier plans buy stronger models, not portable search. Wiring the same hosted MCP URLs across any remote-MCP app—Claude, Codex/ChatGPT, Grok Build, Google Antigravity, Droid, OpenCode, and Command Code—keeps your research layer identical everywhere.
 
 [Compare provider free tiers, workspace plans, and paid upgrades →](https://goolamabbas.github.io/separate-intelligence-and-search/guide/costs/)
 
@@ -97,7 +97,7 @@ Once you run external search across one or more AI apps, the free **[multi-provi
 <div class="prose">
 
 - **ZIP upload (Claude Web/Desktop/Cowork & GUI apps):** Download the latest verified ZIP from [GitHub Releases](https://github.com/goolamabbas/multi-provider-research/releases/latest), enable **Create and edit files** under **Settings → Capabilities**, and upload via **Customize → Skills → `+` → `+ Create skill` → `Upload a skill`**.
-- **Local agents & CLIs** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Grok Build, Droid, Windsurf): paste:
+- **Local agents & CLIs** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Grok Build, Google Antigravity, Droid, Windsurf): paste:
 
 ```text
 Install the multi-provider-research skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/multi-provider-research/main/install.md

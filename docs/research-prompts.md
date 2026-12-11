@@ -1,6 +1,6 @@
 # Research prompt cookbook
 
-Copyable prompts for any MCP-capable AI app (Claude, Codex/ChatGPT, OpenCode, Command Code, Grok Build (formerly Cursor), or Droid). Prompts that name a provider tool expect its [hosted MCP URL](connecting-providers.md#choose-an-access-route). Replace `[square brackets]` with your details, or paste the ready-to-run starters as-is.
+Copyable prompts for any AI app that supports remote MCP (such as Claude, Codex/ChatGPT, OpenCode, Command Code, Grok Build (formerly Cursor), Google Antigravity, or Droid). Prompts that name a provider tool expect its [hosted MCP URL](connecting-providers.md#choose-an-access-route). Replace `[square brackets]` with your details, or paste the ready-to-run starters as-is.
 
 You do not need the optional `multi-provider-research` skill outside **Using the optional routing skill**—just one connected provider ([setup guide](connecting-providers.md)).
 
@@ -8,15 +8,15 @@ You do not need the optional `multi-provider-research` skill outside **Using the
 
 Three habits that improve almost every prompt below—whether you write prompts by hand or pair them with the optional skill:
 
-- **Share your goal, not just keywords:** Tell your assistant *why* you're asking and what you'll do with the answer (such as building a cost table for your team rather than reading general background). Modern AI search splits the catalog lookup from the librarian-style brief—so your goal sharpens ranking and excerpt selection at no extra cost.
-- **Describe the source you want, not the junk to avoid:** In semantic search, typing *"avoid content farms"* or *"no listicles"* puts those exact words into the search signal and pulls in the pages you meant to skip. Name the target source positively instead—for example, *"official pricing pages, SEC filings, or firsthand engineering write-ups"* (and on regulatory or agency-stat lookups, ask for a specific primary or official answer page).
+- **Share your goal, not just keywords:** Tell your assistant *why* you're asking and what you'll do with the answer (such as building a cost table for your team rather than reading general background). Modern AI search splits the catalog lookup (`query`) from the librarian-style brief (`objective`)—so your goal sharpens ranking and excerpt selection at no extra cost, and exclusions like *"skip commentary blogs"* belong in that goal rather than in the raw search terms.
+- **Describe the source you want, not the junk to avoid:** In semantic search, putting *"avoid content farms"* or *"no listicles"* into the search terms pulls in those exact words and attracts the pages you meant to skip. Name the target source positively instead—for example, *"official pricing pages, SEC filings, or firsthand engineering write-ups."* Ask for a specific primary or official answer page on regulations, filings, or agency stats—but skip asking for an *"official"* page on local venues, product reviews, or how-tos, where it often surfaces a generic brand homepage instead of the specific review, menu, or guide you actually need.
 - **Be explicit about which clock matters:** Saying *"recent"* or *"current"* leaves your assistant guessing among three separate search controls:
 
-| What you actually mean | How to say it in your prompt | What it controls |
+| Question you are actually asking | How to say it in your prompt | What it controls |
 | --- | --- | --- |
-| **Live page freshness** *(prices, fee tables, status pages edited in place)* | *"Check today's live page rather than a cached copy."* | Re-crawl age—keeps undated official pages intact. |
-| **Publication window** *(announcements, filings, or news in a fixed range)* | *"Published between [date] and [date]"* or *"in the last 7 days."* | Hard publish-date filter—drops undated pages, so skip for vague *"latest."* |
-| **Past-date time machine** *(auditing quiet edits or checking what changed)* | *"Compare what this page said on [past date] versus today."* | Historical index or archived URL snapshot (Keenable `query_time` / Perplexity `snapshot_as_of`). |
+| **How fresh is the page?** *(live prices, fee tables, status pages edited in place)* | *"Check today's live page rather than a cached copy."* | Re-crawl age (`maxAgeHours`)—keeps undated official pages intact. |
+| **When was it published?** *(announcements, filings, or news in a fixed range)* | *"Published between [date] and [date]"* or *"in the last 7 days."* | Hard publish-date filter (`startPublishedDate` / `published_after`)—drops undated pages, so skip for vague *"latest."* |
+| **What did it say on a past date?** *(auditing quiet edits or checking what changed)* | *"Compare what this page said on [past date] versus today."* | Historical index or archived URL snapshot (Keenable `query_time` / Perplexity `snapshot_as_of`). |
 
 *With the optional [`multi-provider-research`](#using-the-optional-routing-skill) skill loaded, your assistant translates these habits into each provider's native parameters automatically—you only need to state your goal, desired source type, and time intent in plain English.*
 
