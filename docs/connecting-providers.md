@@ -39,12 +39,12 @@ Lead with **hosted MCP URLs** whenever your app supports custom remote MCP. Para
 *Claude Free 1-slot rule:* Claude Free includes **one** custom remote MCP slot—spend it on **Parallel** for blocked registries and clean PDFs, or on **Scoped Exa** for company/headcount maps, filters, and Exa Decisions without silent `$0.50` Agent runs.
 
 <span id="claude-code-connect-directly-to-exa"></span>
-### OpenCode, Command Code, Codex, Claude Code, Cursor, Grok Build & Droid
+### OpenCode, Command Code, Codex, Claude Code, Grok Build & Droid
 
 Desktop apps (no terminal needed):
 - **Command Code** ([desktop app](https://commandcode.ai/docs/desktop) + CLI): Account menu → **Settings → MCP**, paste a hosted URL, and test. *(Hides MCP tools in `plan` mode.)*
 - **OpenCode** ([desktop app](https://opencode.ai/desktop) + TUI/CLI): Use free models (no account) or Go; run `/mcps` to manage MCP servers. *(OpenCode also supports native single-provider `/connect` search—see [OpenCode Web Search](https://opencode.ai/docs/websearch/)—but use MCP for PDFs, portals, or multi-provider work as in our [A/B/C/D case study](https://goolamabbas.github.io/separate-intelligence-and-search/guide/clean-energy-case-study/).)*
-- **Cursor, VS Code, Droid, Windsurf, Goose, Antigravity, Cline (and any Streamable HTTP MCP client):** Add the hosted URLs in your app’s MCP config (`~/.cursor/mcp.json`, `.vscode/mcp.json`, `~/.factory/mcp.json`, or Antigravity’s MCP settings / `mcp_config.json`, using Keenable `/mcp-public` for keyless access).
+- **Grok Build (formerly Cursor), VS Code, Droid, Windsurf, Goose, Antigravity, Cline (and any Streamable HTTP MCP client):** Add the hosted URLs in your app’s MCP config (`~/.cursor/mcp.json`, `.vscode/mcp.json`, `~/.factory/mcp.json`, or Antigravity’s MCP settings / `mcp_config.json`, using Keenable `/mcp-public` for keyless access).
 
 Terminal one-liners:
 
@@ -96,7 +96,7 @@ Confirm the tool activity indicator names Exa Search (`web_search_exa` or `web_s
 On **ChatGPT Free and Go** (where ChatGPT Web does not support custom remote MCP URLs), or if you only want a casual trial:
 
 - **ChatGPT Plugins & Claude Connectors:** Install [Exa](https://chatgpt.com/plugins/exa?open_in_app), [Parallel](https://openai.com/business/plugins/parallel-search/), or **Keenable** from the directory.
-- **Cursor, VS Code, Grok Build, Claude Code plugins:** Marketplace installs (`Cursor Marketplace`, Grok Build `/marketplace`, `claude plugin install exa@claude-plugins-official`) work quickly, **but** note that directory/plugin defaults omit Parallel registries and `web_search_advanced_exa`, and signed-in 1-click Exa may expose billable `agent_run` by default—prefer the scoped hosted MCP URLs above whenever supported.
+- **Grok Build (formerly Cursor), VS Code, Claude Code plugins:** Marketplace installs (Grok Build `/marketplace`, legacy `Cursor Marketplace`, `claude plugin install exa@claude-plugins-official`) work quickly, **but** note that directory/plugin defaults omit Parallel registries and `web_search_advanced_exa`, and signed-in 1-click Exa may expose billable `agent_run` by default—prefer the scoped hosted MCP URLs above whenever supported.
 
 ## Multi-harness setup, CLIs & local MCP audit
 

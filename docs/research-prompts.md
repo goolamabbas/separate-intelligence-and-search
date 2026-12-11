@@ -1,6 +1,6 @@
 # Research prompt cookbook
 
-Copyable prompts for any MCP-capable AI app (Claude, Codex/ChatGPT, OpenCode, Command Code, Cursor, Grok Build, or Droid). Prompts that name a provider tool expect its [hosted MCP URL](connecting-providers.md#choose-an-access-route). Replace `[square brackets]` with your details, or paste the ready-to-run starters as-is.
+Copyable prompts for any MCP-capable AI app (Claude, Codex/ChatGPT, OpenCode, Command Code, Grok Build (formerly Cursor), or Droid). Prompts that name a provider tool expect its [hosted MCP URL](connecting-providers.md#choose-an-access-route). Replace `[square brackets]` with your details, or paste the ready-to-run starters as-is.
 
 You do not need the optional `multi-provider-research` skill outside **Using the optional routing skill**—just one connected provider ([setup guide](connecting-providers.md)).
 

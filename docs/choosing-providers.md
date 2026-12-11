@@ -38,7 +38,7 @@ This guide compares five web search providers—[Exa](https://exa.ai/), [Paralle
 
 **Best for:** Semantic discovery (primary engineering write-ups, technical forums, audits, podcast transcripts), structured company/people/paper/flight indexes, and optional deep enrichment via Exa Agent and Connect partners.
 
-**Access:** Scoped hosted MCP URL ([setup](connecting-providers.md#choose-an-access-route)) for filters, Decisions, and control over `agent_run` (1-click directory connectors also exist for ChatGPT/Claude/Cursor/Grok Build, but omit `web_search_advanced_exa` and may enable billable `agent_run` by default). Free Starter accounts get **$10/month recurring credits + $10 bonus, no card**.
+**Access:** Scoped hosted MCP URL ([setup](connecting-providers.md#choose-an-access-route)) for filters, Decisions, and control over `agent_run` (1-click directory connectors also exist for ChatGPT/Claude/Grok Build (formerly Cursor), but omit `web_search_advanced_exa` and may enable billable `agent_run` by default). Free Starter accounts get **$10/month recurring credits + $10 bonus, no card**.
 
 <span id="specialized-search-indexes"></span>
 <span id="describe-the-evidence-you-want"></span>
@@ -80,7 +80,7 @@ This guide compares five web search providers—[Exa](https://exa.ai/), [Paralle
 
 **Best for:** High-recall general web search, dynamic passages from long documents, clean PDF/JS fetch, point-in-time (`query_time`) index queries, and generous free monthly volume.
 
-**Access:** Claude Connectors (`Keenable Web Search`), ChatGPT Plugins, Cursor/VS Code 1-click, or no-account ("keyless") MCP (shared per-IP hourly limits). Free account (no card) unlocks **100,000 free requests/month** with no hourly cap.
+**Access:** Claude Connectors (`Keenable Web Search`), ChatGPT Plugins, Grok Build/VS Code 1-click, or no-account ("keyless") MCP (shared per-IP hourly limits). Free account (no card) unlocks **100,000 free requests/month** with no hourly cap.
 
 ### Where Keenable stands out
 

@@ -167,4 +167,9 @@ nav{font-size:14.5px}
 .question-card p{margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
 .tab-intro{margin:0 0 6px;font-size:15px;color:var(--muted)}
 .tab-intro strong{color:var(--ink)}
+.brain-eyes-figure{margin:22px 0 26px;width:100%;max-width:100%}
+.idea .brain-eyes-figure{max-width:100%}
+.brain-eyes-figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block}
+.brain-eyes-figure figcaption{font-size:13.5px;line-height:1.6;color:var(--muted);margin-top:10px;text-align:left}
+.brain-eyes-figure figcaption strong{color:var(--ink)}
 @media(max-width:720px){.question-grid{grid-template-columns:1fr}}
