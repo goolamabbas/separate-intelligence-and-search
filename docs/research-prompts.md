@@ -4,6 +4,22 @@ Copyable prompts for any MCP-capable AI app (Claude, Codex/ChatGPT, OpenCode, Co
 
 You do not need the optional `multi-provider-research` skill outside **Using the optional routing skill**—just one connected provider ([setup guide](connecting-providers.md)).
 
+## How to ask better search questions
+
+Three habits that improve almost every prompt below—whether you write prompts by hand or pair them with the optional skill:
+
+- **Share your goal, not just keywords:** Tell your assistant *why* you're asking and what you'll do with the answer (such as building a cost table for your team rather than reading general background). Modern AI search splits the catalog lookup from the librarian-style brief—so your goal sharpens ranking and excerpt selection at no extra cost.
+- **Describe the source you want, not the junk to avoid:** In semantic search, typing *"avoid content farms"* or *"no listicles"* puts those exact words into the search signal and pulls in the pages you meant to skip. Name the target source positively instead—for example, *"official pricing pages, SEC filings, or firsthand engineering write-ups"* (and on regulatory or agency-stat lookups, ask for a specific primary or official answer page).
+- **Be explicit about which clock matters:** Saying *"recent"* or *"current"* leaves your assistant guessing among three separate search controls:
+
+| What you actually mean | How to say it in your prompt | What it controls |
+| --- | --- | --- |
+| **Live page freshness** *(prices, fee tables, status pages edited in place)* | *"Check today's live page rather than a cached copy."* | Re-crawl age—keeps undated official pages intact. |
+| **Publication window** *(announcements, filings, or news in a fixed range)* | *"Published between [date] and [date]"* or *"in the last 7 days."* | Hard publish-date filter—drops undated pages, so skip for vague *"latest."* |
+| **Past-date time machine** *(auditing quiet edits or checking what changed)* | *"Compare what this page said on [past date] versus today."* | Historical index or archived URL snapshot (Keenable `query_time` / Perplexity `snapshot_as_of`). |
+
+*With the optional [`multi-provider-research`](#using-the-optional-routing-skill) skill loaded, your assistant translates these habits into each provider's native parameters automatically—you only need to state your goal, desired source type, and time intent in plain English.*
+
 ## Four starters
 
 | Start with… | What it gives you | Good providers |
