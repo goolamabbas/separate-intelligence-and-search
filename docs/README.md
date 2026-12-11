@@ -51,7 +51,7 @@ For ready-to-paste examples, see the [Prompt library](research-prompts.md#four-s
 
 ## Add the optional research skill
 
-The optional **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill (`v0.13.0`, plain-text Markdown only) adds a tested routing playbook across one or many connected providers:
+The optional **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill (`v0.13.1`, plain-text Markdown only) adds a tested routing playbook across one or many connected providers:
 
 - **ZIP upload (Claude Web/Desktop/Cowork & GUI apps):** Download the latest verified ZIP from [GitHub Releases](https://github.com/goolamabbas/multi-provider-research/releases/latest), enable **Create and edit files** under **Settings → Capabilities**, and upload via **Customize → Skills → `+` → `+ Create skill` → `Upload a skill`**.
 - **Local agents & CLIs** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, Windsurf): paste:
