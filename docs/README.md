@@ -1,6 +1,6 @@
 # Choosing research tools for your AI assistant
 
-*Reference guide for pairing any MCP-capable AI app or coding tool (Claude, Codex/ChatGPT, OpenCode, Command Code, Cursor, Grok Build, or Droid) with hosted MCP search and retrieval.*
+*Reference guide for pairing any MCP-capable AI app or coding tool (Claude, Codex/ChatGPT, OpenCode, Command Code, Grok Build (formerly Cursor), or Droid) with hosted MCP search and retrieval.*
 
 [← Home & 5-minute setup](../README.md)
 
@@ -54,7 +54,7 @@ For ready-to-paste examples, see the [Prompt library](research-prompts.md#four-s
 The optional **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill (`v0.13.1`, plain-text Markdown only) adds a tested routing playbook across one or many connected providers:
 
 - **ZIP upload (Claude Web/Desktop/Cowork & GUI apps):** Download the latest verified ZIP from [GitHub Releases](https://github.com/goolamabbas/multi-provider-research/releases/latest), enable **Create and edit files** under **Settings → Capabilities**, and upload via **Customize → Skills → `+` → `+ Create skill` → `Upload a skill`**.
-- **Local agents & CLIs** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Cursor, Droid, Windsurf): paste:
+- **Local agents & CLIs** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Grok Build, Droid, Windsurf): paste:
 
 ```text
 Install the multi-provider-research skill for all my projects by following https://raw.githubusercontent.com/goolamabbas/multi-provider-research/main/install.md

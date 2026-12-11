@@ -40,7 +40,7 @@ You can start **free** on **Claude Free** (directory connectors + one custom MCP
 - **OpenCode (free models, no account) & OpenCode Go (US$10/month; from $9/mo annual):** [Desktop app](https://opencode.ai/desktop) (macOS, Windows, Linux) plus TUI/CLI; free models with no account, or [OpenCode Go](https://opencode.ai/docs/console/go) at US$10/month (3/6/12-month plans save 5–10%; Go Plus $40/mo or $36/mo annual; Go Teams $20/member/mo starting at 1 member).
 - **Command Code Go (US$1/month) & GOAT (US$10/month):** [Desktop app](https://commandcode.ai/docs/desktop) and CLI; [Go](https://commandcode.ai/docs/plans/go) ($1/mo + fee, up to $10/mo of per-model usage—$6–$10 per model across 70 models) and [GOAT](https://commandcode.ai/docs/plans/goat) ($10/mo + fee, up to $100/mo across 86 models) globally via cards, UPI, Alipay, WeChat Pay, and crypto ([payment methods](https://commandcode.ai/docs/resources/payment-methods)).
 
-*(Cursor's earlier ₹649/month India Start plan is closed to new customers under xAI's The X Subscription; Cursor remains supported via MCP in the [connection guide](connecting-providers.md#quick-setup-by-assistant).)*
+*(Cursor's earlier ₹649/month India Start plan is closed to new customers under xAI's The X Subscription; Grok Build (formerly Cursor) remains supported via MCP in the [connection guide](connecting-providers.md#quick-setup-by-assistant).)*
 
 *Claude/ChatGPT Free connector rules checked 9 December 2026; OpenCode and Command Code workspace plans checked 11 December 2026—confirm current prices and terms before subscribing.*
 
