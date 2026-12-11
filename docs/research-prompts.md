@@ -120,10 +120,13 @@ Use [my connected search provider] to explain why two recent reports cite differ
 
 ### Discover prospective B2B accounts
 
-Built for structured company search ([Exa](choosing-providers.md#exa)) or broad discovery, separating verified facts from inferred fit.
+Built for structured company records, job postings, and calibrated fit checks ([Exa](choosing-providers.md#exa) `category:company`, Library jobs, and Decisions), separating verifiable public signals from non-public details you still need to confirm on an intro call.
 
 ```text
-Use [my connected search provider] to find 10 businesses in [region or market] that match [customer criteria] for [our product]. For each, link primary evidence of fit, approximate size or funding if available, and one recent dated development. Suggest likely buying roles separately from verified facts, and do not guess private contact details.
+Use [Exa Search & Decisions / my connected search provider] to find 10 businesses in [region or market] that fit [my ideal customer criteria, e.g. B2B fintechs with 50–300 staff expanding into Europe] for [our product]. Check public company profiles, product pages, recent announcements, and current job postings (which often reveal tech stack, compliance priorities, or team gaps). For each account:
+1. Link primary public evidence of fit, approximate size, growth, or funding if available, and one recent dated signal.
+2. Score how strongly public evidence supports each must-have requirement, and mark private or unverified criteria clearly instead of guessing.
+3. Keep verified public facts separate from likely buying roles and 2–3 non-public questions to confirm on an intro call. Do not guess private contact details.
 ```
 
 ### Check local places and current hours

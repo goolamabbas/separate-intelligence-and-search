@@ -90,7 +90,7 @@ const html = `<!doctype html>
 <header class="masthead wrap"><a class="brand" href="#"><span class="brand-mark" aria-hidden="true">↗</span> Separate intelligence & search</a><nav aria-label="Main navigation"><a href="#budget">Any AI budget</a><a href="#optional-skill">Optional skill</a><a href="${guide}">Detailed guide</a></nav></header>
 <main id="main">
 <section class="hero wrap"><div class="eyebrow"><span></span> FOR RESEARCHERS, BUILDERS &amp; POWER USERS · BY YUSUF GOOLAMABBAS</div><h1>Keep your AI.<br>Upgrade <em>how it searches.</em></h1><div class="hero-bottom"><p>${escape(audience)}</p><div class="actions"><a class="button" href="#start">Wire hosted MCP in 5 minutes <span aria-hidden="true">→</span></a><span class="cta-note">Free starter tiers · Works across every MCP app</span><a class="text-link" href="#idea">See what external search unlocks <span aria-hidden="true">↓</span></a></div></div>
-<div class="skip-callout"><strong>When to skip this guide:</strong> Quick everyday lookups (like finding local coffee roasters)? Built-in Claude search already found <strong>9–12 of 18+</strong> on a local shopping test (<a href="https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/claude-code-baseline-2026-12-08">baselines</a>). If that covers your work, skip this guide—or use <a href="${guide}connecting-providers/#start-simple-1-click-directory-connectors">1-click connectors</a>.</div>
+<div class="skip-callout"><strong>When to skip this guide:</strong> Quick everyday lookups (like finding local coffee roasters)? Built-in Claude search already found <strong>9–12 of 18+</strong> on a local shopping test (<a href="https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/claude-code-baseline-2026-12-08">baselines</a>). If that covers your work—or if you live solely in non-MCP chats like Gemini Web or Microsoft Copilot—skip this guide (or try <a href="${guide}connecting-providers/#start-simple-1-click-directory-connectors">1-click connectors</a>).</div>
 </section>
 <section class="section wrap idea idea-text" id="idea"><div><span class="eyebrow">WHAT EXTERNAL SEARCH UNLOCKS</span><h2>Built-in search handles quick lookups.<br>It hits a wall on real research.</h2><div class="prose">${render(introFraming)}</div>
 <div class="question-grid" aria-label="Four classes of research questions unlocked by hosted MCP search">
@@ -143,7 +143,7 @@ ${urlCardsHtml}
 </div>
 </div>
 </div>
-</div><div class="step prompt-step"><div class="step-title"><span class="step-number">02</span><span><h3>Run one verification test</h3><p>Confirm the tool activity indicator names your connected search provider—not built-in web search or an unexpected paid agent run.</p></span></div>
+</div><div class="step prompt-step"><div class="step-title"><span class="step-number">02</span><span><h3>Run one verification test</h3><p>Start a <strong>fresh chat</strong> so built-in search doesn’t carry over, confirm the tool indicator names your connected provider (not built-in search or a paid agent run), and swap in your own topic once verified.</p></span></div>
 <div class="tab-group prompt-tabs" data-tab-group="prompts">
 <div class="tab-bar tab-bar-dark" role="tablist" aria-label="Choose a verification prompt">
 <button type="button" class="tab-btn" role="tab" id="tab-prompt-startups" aria-selected="true" aria-controls="panel-prompt-startups" data-tab-target="panel-prompt-startups">Screen companies by criteria</button>
