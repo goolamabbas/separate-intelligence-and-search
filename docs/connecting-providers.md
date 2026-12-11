@@ -4,7 +4,7 @@
 
 Add hosted MCP URLs directly, run one verification test, and confirm your provider handled the search. The optional routing skill is not required.
 
-**Checked:** 9 December 2026. **Privacy & billing note:** Providers receive only the search terms or URLs your assistant sends. Start with public topics and check whether your route uses a free tier or bills an API account ([Costs and access](https://goolamabbas.github.io/separate-intelligence-and-search/guide/costs/#provider-allowances-and-access)).
+**Checked:** 11 December 2026. **Privacy & billing note:** Providers receive only the search terms or URLs your assistant sends. Start with public topics and check whether your route uses a free tier or bills an API account ([Costs and access](https://goolamabbas.github.io/separate-intelligence-and-search/guide/costs/#provider-allowances-and-access)).
 
 [Choosing research tools for your AI assistant](README.md)
 
@@ -20,7 +20,7 @@ Lead with **hosted MCP URLs** whenever your app supports custom remote MCP. Para
 | **Exa** | `https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa` *(append `&login` for OAuth + credits; add `,agent_tools` only if you want Agent)* | Bare URL is keyless Search/Fetch only; 1-click/OAuth adds billable `agent_run` while omitting `web_search_advanced_exa`. Scoped URL works keyless (direct IPv4) or signed in (**$10/mo credits + $10 bonus, no card**). | [Exa MCP](https://exa.ai/docs/reference/exa-mcp) |
 | **Parallel** | `https://mcp.parallel.ai/mcp` (`?login` for OAuth) | **No account / no key** for Search, PDF/JS Fetch, free public registries, `fast` Image Search, and `fast` Places. Sign in for `web_research`, Shopping, Flights, and Hotels ($5/mo credits with card). | [Parallel MCP](https://docs.parallel.ai/integrations/mcp/quickstart) |
 | **Keenable** | `https://api.keenable.ai/mcp` (`/mcp-oauth` browser sign-in; `/mcp-public` keyless Codex/Antigravity) | No-account ("keyless"): shared per-IP hourly limits. Free account (no card): **100,000 req/mo**, no hourly cap. | [Keenable MCP](https://docs.keenable.ai/mcp-server) |
-| **Octen** | `https://mcp.octen.ai/mcp` (`?toolsets=search` for search/extract only) | Account sign-in or API key. **$5 free signup balance**. | [Octen MCP](https://docs.octen.ai/integrations/octen-mcp-server) |
+| **Octen** | `https://mcp.octen.ai/mcp` (`?toolsets=search` for search/extract only; `?toolsets=agent` for Search Agent) | Account sign-in or API key. **$5 free signup balance**. | [Octen MCP](https://docs.octen.ai/integrations/octen-mcp-server) |
 | **Perplexity** | `https://api.perplexity.ai/mcp` | OAuth or API key on a **funded API org** (consumer Pro excluded). | [Perplexity MCP](https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server) |
 | **X (optional)** | `https://api.x.com/mcp?read_only=true` or `xurl` | Read-only MCP omits write tools; requires X OAuth scopes and paid developer billing. | [X MCP](https://docs.x.com/tools/mcp) · [xurl](https://github.com/xdevplatform/xurl) |
 
@@ -103,7 +103,7 @@ On **ChatGPT Free and Go** (where ChatGPT Web does not support custom remote MCP
 ### Provider CLIs & custom tool lists
 
 - **Provider CLIs:** Pair MCP with [Parallel CLI](https://docs.parallel.ai/integrations/cli) (`FindAll`), `keenable configure-mcp --all`, or [Octen CLI](https://docs.octen.ai/integrations/octen-cli) (`octen configure-mcp --all`).
-- **Custom tool lists:** Quote URLs with `?` or `&` in shells (`Exa ?tools=...`, `Parallel ?tools=...` / `x-parallel-mcp-config`, `Octen ?toolsets=search`). Keep API keys in env vars—never in prompts or repos.
+- **Custom tool lists:** Quote URLs with `?` or `&` in shells (`Exa ?tools=...`, `Parallel ?tools=...` / `x-parallel-mcp-config`, `Octen ?toolsets=search` or `?toolsets=agent`). Keep API keys in env vars—never in prompts or repos.
 - <span id="verify-ultra-controls-before-starting"></span>**Budget controls:** Before high-effort delegated runs (Exa Agent Ultra, Parallel Deep Research), check whether your MCP exposes enforced budget/stop controls—prompt text is not an enforced API cap.
 
 <span id="mcp-self-audit"></span>
