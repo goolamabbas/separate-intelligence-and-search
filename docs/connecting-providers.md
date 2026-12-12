@@ -4,7 +4,7 @@
 
 Add hosted MCP URLs directly, run one verification test, and confirm your provider handled the search. The optional routing skill is not required.
 
-**Checked:** 11 December 2026. **Privacy & billing note:** Providers receive only the search terms or URLs your assistant sends. Start with public topics and check whether your route uses a free tier or bills an API account ([Costs and access](https://goolamabbas.github.io/separate-intelligence-and-search/guide/costs/#provider-allowances-and-access)).
+**Checked:** 12 December 2026. **Privacy & billing note:** Providers receive only the search terms or URLs your assistant sends. Start with public topics and check whether your route uses a free tier or bills an API account ([Costs and access](https://goolamabbas.github.io/separate-intelligence-and-search/guide/costs/#provider-allowances-and-access)).
 
 [Choosing research tools for your AI assistant](README.md)
 
@@ -44,7 +44,7 @@ Lead with **hosted MCP URLs** whenever your app supports custom remote MCP. Para
 Desktop apps (no terminal needed):
 - **Command Code** ([desktop app](https://commandcode.ai/docs/desktop) + CLI): Account menu → **Settings → MCP**, paste a hosted URL, and test. *(Hides MCP tools in `plan` mode.)*
 - **OpenCode** ([desktop app](https://opencode.ai/desktop) + TUI/CLI): Use free models (no account) or Go; run `/mcps` to manage MCP servers. *(OpenCode also supports native single-provider `/connect` search—see [OpenCode Web Search](https://opencode.ai/docs/websearch/)—but use MCP for PDFs, portals, or multi-provider work as in our [A/B/C/D case study](https://goolamabbas.github.io/separate-intelligence-and-search/guide/clean-energy-case-study/).)*
-- **Grok Build (formerly Cursor), VS Code, Droid, Windsurf, Goose, Antigravity, Cline (and any Streamable HTTP MCP client):** Add the hosted URLs in your app’s MCP config (`~/.cursor/mcp.json`, `.vscode/mcp.json`, `~/.factory/mcp.json`, or Antigravity’s MCP settings / `mcp_config.json`, using Keenable `/mcp-public` for keyless access).
+- **Grok Build (formerly Cursor), VS Code, Droid, Windsurf, Goose, Google Antigravity, Cline (and any Streamable HTTP MCP client):** Add the hosted URLs in your app’s MCP config (`~/.cursor/mcp.json`, `.vscode/mcp.json`, `~/.factory/mcp.json`, or Antigravity’s `~/.gemini/config/mcp_config.json`, using Keenable `/mcp-public` for keyless access).
 
 Terminal one-liners:
 
@@ -77,6 +77,7 @@ opencode mcp add exa --global --url 'https://mcp.exa.ai/mcp?tools=web_search_exa
 2. **403 / 429 on keyless Exa:** Keyless Exa requires direct IPv4 and shared limits; switch to `&login` or a free API key ($10/mo credits, no card).
 3. **Missing tools after config edits:** Restart your app and check whether `?tools=...` replaced default tools.
 4. **ChatGPT custom MCP & Work vs. Chat tabs:** ChatGPT reserves directory names like `Exa`—name custom plugins distinctly (e.g., `Exa Advanced`) and pick them with `@` in a fresh chat. ChatGPT Desktop's **Work** tab reads `~/.codex/config.toml` (`bearer_token_env_var`); **Chat** uses cloud **Plugins**.
+5. **Google Antigravity App — hidden MCP Servers / OAuth UI, separate CLI tokens & permissions:** In **Settings → General → Interface Layout**, **Knowledge Work** hides **MCP Servers** under **Customizations → Installed** (even though `~/.gemini/config/mcp_config.json` still runs in the background). Switch temporarily to **Software Engineering** ([layout docs](https://antigravity.google/docs/settings#interface-layout)), open **Customizations → Installed → MCP Servers**, click **Authenticate** on OAuth servers (such as Exa `&login` or Parallel; [MCP OAuth docs](https://antigravity.google/docs/mcp#authenticate-a-server)), then switch back—no restart needed. Note that the Antigravity App and `agy` CLI share `~/.gemini/config/mcp_config.json` (headers do not expand shell env vars) but store OAuth tokens separately (`~/.gemini/antigravity/mcp_oauth_tokens.json` vs. `~/.gemini/antigravity-cli/mcp_oauth_tokens.json`), so authenticate OAuth servers once on each surface. To auto-allow MCP tools (precedence: **Deny > Ask > Allow**; [permissions docs](https://antigravity.google/docs/permissions)), add `mcp(*)` or per-server rules like `mcp(exa/*)` in **Settings → General → Global Permissions → Allow list** (App) or `~/.gemini/antigravity-cli/settings.json` (`permissions.allow`, CLI).
 
 ## Verify it actually ran
 
@@ -143,4 +144,4 @@ For project-based agents using the optional `multi-provider-research` skill:
 ## Official setup documentation
 
 - [Exa MCP](https://exa.ai/docs/reference/exa-mcp) · [Parallel MCP](https://docs.parallel.ai/integrations/mcp/quickstart) · [Keenable MCP](https://docs.keenable.ai/mcp-server) · [Octen MCP](https://docs.octen.ai/integrations/octen-mcp-server) · [Perplexity MCP](https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server)
-- [xurl (X CLI)](https://github.com/xdevplatform/xurl) · [Codex MCP](https://developers.openai.com/codex/mcp) · [Claude Code MCP](https://code.claude.com/docs/en/mcp) · [Command Code MCP](https://commandcode.ai/docs/mcp) · [OpenCode MCP](https://opencode.ai/docs/mcp-servers/)
+- [xurl (X CLI)](https://github.com/xdevplatform/xurl) · [Codex MCP](https://developers.openai.com/codex/mcp) · [Claude Code MCP](https://code.claude.com/docs/en/mcp) · [Command Code MCP](https://commandcode.ai/docs/mcp) · [OpenCode MCP](https://opencode.ai/docs/mcp-servers/) · [Antigravity MCP](https://antigravity.google/docs/mcp#authenticate-a-server)
