@@ -13,8 +13,7 @@ on:
       - docs/assets/**
       - site/**
       - scripts/**
-      - assets/intelligence-and-search.png
-      - assets/og-card.png
+      - assets/**
       - package.json
       - package-lock.json
       - .github/workflows/pages.yml
