@@ -128,7 +128,7 @@ const PROVIDERS = [
   {
     name: 'Exa',
     anchor: 'exa',
-    summary: 'Semantic discovery, company/people YoY indexes, transcripts, Search-integrated Decisions.',
+    summary: 'Semantic discovery, company/people YoY indexes, transcripts, search results with built-in judgments.',
     badge: '$10/mo free credits',
     paid: false,
   },
