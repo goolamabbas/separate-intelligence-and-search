@@ -8,7 +8,7 @@ You do not need the optional `multi-provider-research` skill outside **Using the
 
 Three habits that improve almost every prompt below—whether you write prompts by hand or pair them with the optional skill:
 
-- **Share your goal, not just keywords:** Tell your assistant *why* you're asking and what you'll do with the answer (such as building a cost table for your team rather than reading general background). Modern AI search splits the catalog lookup (`query`) from the librarian-style brief (`objective`)—so your goal sharpens ranking and excerpt selection at no extra cost, and exclusions like *"skip commentary blogs"* belong in that goal rather than in the raw search terms.
+- **Share your goal alongside the search terms.** Tell your assistant what you need to decide and what evidence would help. It can use that goal to plan several searches, even when a tool has no separate field for the search objective.
 - **Describe the source you want, not the junk to avoid:** In semantic search, putting *"avoid content farms"* or *"no listicles"* into the search terms pulls in those exact words and attracts the pages you meant to skip. Name the target source positively instead—for example, *"official pricing pages, SEC filings, or firsthand engineering write-ups."* Ask for a specific primary or official answer page on regulations, filings, or agency stats—but skip asking for an *"official"* page on local venues, product reviews, or how-tos, where it often surfaces a generic brand homepage instead of the specific review, menu, or guide you actually need.
 - **Be explicit about which clock matters:** Saying *"recent"* or *"current"* leaves your assistant guessing among three separate search controls:
 
@@ -120,7 +120,7 @@ Use [my connected search provider] to explain why two recent reports cite differ
 
 ### Discover prospective B2B accounts
 
-Built for structured company records, job postings, and calibrated fit checks ([Exa](choosing-providers.md#exa) `category:company`, Library jobs, and Decisions), separating verifiable public signals from non-public details you still need to confirm on an intro call.
+Built for structured company records, job postings, and fit checks against your criteria ([Exa](choosing-providers.md#exa) `category:company`, Library jobs, and Decisions), separating verifiable public signals from non-public details you still need to confirm on an intro call.
 
 ```text
 Use [Exa Search & Decisions / my connected search provider] to find 10 businesses in [region or market] that fit [my ideal customer criteria, e.g. B2B fintechs with 50–300 staff expanding into Europe] for [our product]. Check public company profiles, product pages, recent announcements, and current job postings (which often reveal tech stack, compliance priorities, or team gaps). For each account:
@@ -215,56 +215,54 @@ I want a deep multi-source investigation using [Exa Agent Ultra / Parallel Deep 
 
 ## Calibrated decisions (judgment over evidence)
 
-Calibrated decision layers shift the question from **"tell me about X"** to **"given live web evidence, classify, qualify, or score X with confidence I can act on."** Instead of dumping raw snippets into your assistant and hoping it notices thin or conflicting sources, you describe the criteria in plain English (no JSON required) and get back calibrated probabilities—or explicit refusals—so your assistant acts on high-confidence matches, drops clear fails, and re-searches or flags the uncertain middle band.
+If you need the license for one project, read its license file. For a dozen projects, asking the same questions about each one can help you decide which to review first. A decision tool can return a probability, a choice or a rating alongside the sources.
 
-Five classes of questions this unlocks:
-- **Entity status & classification:** *"Still independent, acquired, or shut down?"* or *"Does it primarily sell to businesses?"*
-- **Qualification & fit scoring:** *"How central is AI to its positioning (0–3)?"* or *"Which funding stage best matches?"*
-- **Self-checking research loops:** *"How strongly do these results answer my question?"*—automatically re-search or widen domains when confidence is low instead of summarizing thin snippets.
-- **Risk, compliance & hidden-catch signals:** *"Any public litigation or regulatory action in the last 3 years?"* or *"Does this policy have an exception that changes my plan?"*
-- **Threshold-gated shortlist filtering:** *"Only surface candidates with strong fit and complete evidence; flag anything uncertain."*
+Imagine you’re organizing a workshop. **Your assistant has three things to keep separate.**
 
-Requires a [hosted MCP URL](connecting-providers.md#choose-an-access-route) (for deeper Exa Decisions workflows and API pipelines, see the [Exa Decisions guide](https://goolamabbas.github.io/curated-skills/skills/exa-decision/index.html)):
+- **Search objective** — Find rooms worth contacting for a Saturday workshop with step-free access.
+- **Search query** — “Riverside Centre Oak Room Saturday hire rates and step-free access.”
+- **Decision question** — “Does the listing explicitly say the Oak Room has step-free access?”
 
-| Provider & tool | Access & pricing | Best fit |
+Ask about Saturday hire and access together if the room listing is likely to cover both. Read the passages already returned. If the excerpt cuts off after the Saturday rates, open the full listing. If access is still unclear, look for the building’s access guide. Keep the Saturday evidence and its link. A listing tells you what the venue advertises. Confirm the actual route with the operator.
+
+**Who sets the threshold?** You decide how much evidence you need to act. A 50% estimate means the tool gives equal odds to yes and no. A refusal means the tool declined to answer. Neither tells you whether the passage is there. If the text clearly answers the question but the score disagrees, quote the passage and flag the discrepancy. Leave missing evidence open. Require evidence of a mismatch before ruling anyone out.
+
+Choose a [hosted MCP connection](connecting-providers.md#choose-an-access-route) for the kind of check you need. For more detail, see the [Exa Decisions guide](https://goolamabbas.github.io/curated-skills/skills/exa-decision/index.html).
+
+| Provider & tool | Where it works | Best fit |
 | --- | --- | --- |
-| **Exa (`web_search_advanced_exa` `decisions`)** | Scoped Exa hosted MCP (`$0` added to Search) | Filtered Search (domain/date/category/freshness) returning ranked links + up to 100 calibrated answers in one call. |
-| **Perplexity (`perplexity_context` `criteria`)** | `api.perplexity.ai/mcp` (funded API org) | 1–5 yes/no probability checks over 1–50 known URLs without web search. |
+| **Exa Decisions** | Scoped Exa hosted MCP (`$0` added to Search) | Ask up to 100 questions while searching with filters and receiving ranked links. |
+| **Parallel Decisions** | Parallel hosted MCP | Request a probability, a choice among options you supply or a rating on your scale. |
+| **Perplexity Context** | `api.perplexity.ai/mcp` (funded API org) | Ask 1–5 yes/no questions about each of 1–50 known URLs. |
 
 **Live Exa Decisions checks (8 December 2026 — [verification summary](https://github.com/goolamabbas/separate-intelligence-and-search/blob/main/evidence/decisions-2026-12-08/summary.json)):**
-- **Travel check (UK ETA & EU ETIAS — `774 ms`, `$0.007`, `7.9 KB`):** Caught the live **£20** UK ETA fee (`0.88`, verified on `gov.uk/eta`), confirmed UK ETA required (`1.00`) and airside transit exempt (`0.94`), scored EU ETIAS not live (`0.18`), and flagged `1.96/3` source completeness—whereas a Keenable `pro` retrieval-only search led with an undated `europa.eu` page saying *"starting from the last quarter of this year."*
-- **4-tool shortlist (`$0.028` across 32 pages):** Passed Playwright (`1.00 / 1.00 / 2.82`) and Crawl4AI (`1.00 / 1.00 / 2.00`) while auto-rejecting Lightpanda (`0.00` AGPL-3.0) and PhantomJS (`0.00` archived).
+- **Travel check (UK ETA & EU ETIAS — `774 ms`, `$0.007`, `7.9 KB`):** Exa estimated `0.88` for a UK ETA fee of at least £20. A direct check of `gov.uk/eta` confirmed **£20**. Other estimates covered UK ETA required (`1.00`), airside transit exempt (`0.94`) and EU ETIAS enforced (`0.18`). Source completeness scored `1.96/3`. In the same check, a Keenable `pro` search led with an undated `europa.eu` page saying *"starting from the last quarter of this year."*
+- **4-tool shortlist (`$0.028` across 32 pages):** The screening rule passed Playwright (`1.00 / 1.00 / 2.82`) and Crawl4AI (`1.00 / 1.00 / 2.00`, borderline maturity). It excluded Lightpanda for its AGPL-3.0 license (`0.00` for permissive licensing) and PhantomJS for being archived (`0.00` for maintenance).
 
-**(1)** Name each subject with its website, **(2)** ask closed yes/no, choice, or 0–3 rating questions (plus source completeness), and **(3)** state how cautious to be in plain English.
-
-**Without the skill:** Keep the bracketed tool name below. **With `multi-provider-research` (`v0.13.1`):** Omit the tool name and describe the check in plain English.
+**With the optional [multi-provider-research skill](#using-the-optional-routing-skill) (`v0.13.1`)** you can omit the tool name and describe the check in plain English.
 
 ### Screen a shortlist with probability thresholds
 
-Pairs with **[Exa Decisions](choosing-providers.md#exa)** so criteria never drift across items.
+Suppose you set a 90% threshold for likely active maintenance. A project scoring 80% goes to manual review. Calibration is something you can check across many comparable cases. Among projects scored near 80%, roughly eight in ten should turn out to be actively maintained if those estimates are well calibrated.
 
 ```text
-Use Exa Decisions (web_search_advanced_exa) to compare these options: [list 4–6 tools, startups, or vendors with their websites]. For each one, tell me:
-1. How likely it is that [yes/no requirement, e.g. the project is actively maintained in 2026].
-2. How likely it is that [second yes/no requirement, e.g. it uses a commercial-friendly license like MIT, Apache, or BSD rather than AGPL/GPL].
-3. A 0-to-3 rating on [quality check, e.g. production maturity, from 0 = abandoned to 3 = widely adopted standard].
-4. How completely the sources actually answered all three points (0 to 3).
+Use Exa Decisions to compare [projects and their repository links] as of [date]. Apply the same checks to each project.
 
-Only recommend strong, high-confidence matches, rule out clear fails, and flag anything uncertain or incomplete for a targeted follow-up search. Return a compact comparison table with probabilities and top source links.
+1. Estimate the probability that the project is actively maintained. Check releases, merged changes and responses to issues over the past six months.
+2. Read the license file for the version I’m considering. Is the license on my allowed list [list]?
+3. Rate adoption from 0 to 3 using [my scale]. Explain the rating separately.
+
+Put projects first if they meet my maintenance threshold [percentage], the evidence supports that finding and the license qualifies. Exclude only documented failures. Put the rest in a review group. Show the maintenance probability and a dated source for each finding. Keep earlier findings if you need to look up a missing detail.
 ```
 
 ### Check a fast-changing policy or rule for hidden catches
 
-Pairs with **[Exa Decisions](choosing-providers.md#exa)** (or **[Perplexity Context](choosing-providers.md#perplexity)** for 1–5 yes/no checks on known URLs).
+Start with the official text. If you need help deciding which exceptions to investigate, ask for a probability on that specific question.
 
 ```text
-Use Exa Decisions (web_search_advanced_exa) to check the current [month/year] rules for [policy or rule, e.g. UK ETA and EU ETIAS entry requirements for a US tourist visiting London and Paris]. Give me probabilities on these questions strictly as of today:
-1. Is [Requirement A] currently enforced today? (yes/no)
-2. Which official fee tier applies right now: [Option A, Option B, Option C, or Free]?
-3. Does [Exception X] still apply? (yes/no)
-4. How clearly do current official sources answer all three points without conflicting dates? (0 to 3)
+Check [policy] for [my circumstances, jurisdictions and date]. For each jurisdiction, find the official rule, when it takes effect and the exact fee. Link the passage for each finding. Distinguish announced changes from rules in force on my date.
 
-Treat anything uncertain or conflicting as unsettled, run one targeted follow-up on official government or vendor pages for the unsettled points only, and link every primary source.
+Does [exception] apply to me? Use Exa Decisions to estimate the probability and explain what the official wording supports. Check the passages you already have. If a key detail is missing or dates conflict, make one focused follow-up on official sources. Keep the verified facts and flag anything still unresolved.
 ```
 
 ## Using the optional routing skill

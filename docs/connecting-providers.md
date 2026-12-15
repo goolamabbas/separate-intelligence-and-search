@@ -26,7 +26,7 @@ Lead with **hosted MCP URLs** whenever your app supports custom remote MCP. Para
 
 *Billable synthesis note:* Scoped Exa above excludes `agent_tools`; **Octen** (`?toolsets=search` excludes Search Agent) and signed-in **Parallel** (`web_research`) / **Perplexity** (`Ask`/`Reason`/`Research`) also expose billable synthesis tools—scope the URL or name retrieval tools explicitly.
 
-**10-second tool-list check:** Ask *"Which tools are exposed on my connected Exa, Parallel, or Perplexity MCP servers right now? Do not run any billable calls."* Look for `web_search_advanced_exa` (Exa filters & Decisions), `find_verticals` / `search_vertical` (Parallel free public registries), or `perplexity_context`. For multi-app local setups, run the [local MCP self-audit prompt](#mcp-self-audit).
+**10-second tool-list check:** Ask *"Which tools are exposed on my connected Exa, Parallel or Perplexity MCP servers? For decision tools, show the inputs and when the tool allows you to use it. List only, without running any calls."* Look for `web_search_advanced_exa` (Exa filters & Decisions), `find_verticals` / `search_vertical` (Parallel free public registries), `web_decisions` (Parallel Decisions) or `perplexity_context`. For multi-app local setups, run the [local MCP self-audit prompt](#mcp-self-audit).
 
 ## Quick setup by assistant
 

@@ -13,7 +13,7 @@ Same brain, upgraded eyes—four classes of research questions where external MC
 - **Filtered market & entity screening:** Find companies, people, or filings matching multiple criteria (size, date, growth, niche) instead of top blog lists.
 - **Exact counts from official databases:** Query clinical registries, scientific papers, SEC filings, and local places directly instead of scraping mirrors.
 - **Hard-to-read primary sources:** Extract clean text from official PDFs, JS-heavy portals, long specifications, and podcast transcripts.
-- **Date-bounded & confidence-scored checks:** Search strict time windows, inspect archived pages, or score candidates with calibrated probabilities.
+- **Date-bounded checks & shortlists:** Search strict time windows, inspect archived pages, or compare candidates against shared criteria.
 
 | Question class & live test | Built-in search | Hosted MCP | Evidence |
 | --- | --- | --- | --- |
@@ -87,7 +87,7 @@ Once verified, browse the [28 copyable prompts](https://goolamabbas.github.io/se
 
 Once you run external search across one or more AI apps, the free **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill (`v0.13.1`, plain-text Markdown only—zero code, zero telemetry) teaches your assistant which provider and parameters to pick automatically:
 
-- **Routes by capability & translates queries automatically:** Sends company/headcount maps to Exa `category:company`, PDFs/JS portals and free registries to Parallel, point-in-time queries to Keenable, and calibrated checks to Exa Decisions or Perplexity `criteria`—while handling topic-vs.-goal splitting, positive semantic phrasing, and freshness vs. publication-date filters behind the scenes.
+- **Routes by capability & translates queries automatically:** Sends company/headcount maps to Exa `category:company`, PDFs/JS portals and free registries to Parallel, point-in-time queries to Keenable, and scoring requests to Exa Decisions, Parallel Decisions or Perplexity `criteria`—while handling topic-vs.-goal splitting, positive semantic phrasing, and freshness vs. publication-date filters behind the scenes.
 - **Cuts turns, cost, and unexpected credit burn:** Verified on OpenCode `DeepSeek-V4.1-Flash` (`v0.12.15`: `41 s`, `6` turns, `10` calls, `$0.010`, `0` fetch errors, `10/10` YoY) and [`6/6 PASS` behavioral evals](https://github.com/goolamabbas/multi-provider-research/blob/main/VERIFICATION.md) on Codex (`gpt-6.2-sol`, `v0.12.13`) and OpenCode (`deepseek-v4.1-flash`, `v0.12.14`), blocking unconfirmed Agent runs and scheduled monitors/automations.
 
 **[Explore multi-provider-research on GitHub →](https://github.com/goolamabbas/multi-provider-research)**

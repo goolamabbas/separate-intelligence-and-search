@@ -6,7 +6,7 @@
 
 Use the [5-minute hosted MCP setup on the homepage](../README.md#wire-hosted-mcp-directly) to get running; the pages below are the deeper reference for comparing providers, troubleshooting multi-app configs, copying prompts, and estimating costs across `$0–$10/month` open-weight workspaces and `$20–$200/month` frontier plans.
 
-**Guide refreshed:** 11 December 2026. Check each provider's linked docs for live schemas and current rates.
+**Guide refreshed:** 15 December 2026. Check each provider's linked docs for live schemas and current rates.
 
 ## How the guide is organized
 
@@ -30,7 +30,7 @@ Use the [5-minute hosted MCP setup on the homepage](../README.md#wire-hosted-mcp
 Providers offer up to three distinct operation modes:
 
 - **Search and fetch (retrieval):** Returns links, excerpts, structured records, or clean page text for **your chosen model** to read and write the answer. Best default when you want your own assistant doing the reasoning.
-- **Calibrated decisions (judgment over evidence):** Search-integrated (**Exa Decisions**) or known-URL (**Perplexity Context `criteria`**) judgment layers return calibrated probabilities—or explicit refusals—so your assistant knows what live pages support before recommending or searching deeper.
+- **Decisions (judgment over evidence)** — Use a shared set of questions to compare options. [See how to check the evidence](research-prompts.md#calibrated-decisions-judgment-over-evidence) before using a score to prioritize follow-ups.
 - **Agent or research modes (provider-side synthesis):** Runs the provider's own model and multi-step workflow (Exa Agent, Parallel `web_research` / Deep Research, Octen `search_agent`, Perplexity Ask / Reason / Research) for deeper reports or batch enrichment, usually at higher per-run cost.
 
 ![Source preparation and provider-generated analysis are distinct operations; inspect the selected output mode.](assets/source-processing-and-answer-generation.svg)
