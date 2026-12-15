@@ -16,8 +16,8 @@ const QUESTION_CLASSES = [
     body: 'Extract clean text from official PDFs, JS-heavy portals, long specifications, and podcast transcripts.',
   },
   {
-    title: 'Date-bounded & confidence-scored checks',
-    body: 'Search strict time windows, inspect archived pages, or score candidates with calibrated probabilities.',
+    title: 'Date-bounded checks & shortlists',
+    body: 'Search strict time windows, inspect archived pages, or compare candidates against shared criteria.',
   },
 ];
 
