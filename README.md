@@ -25,7 +25,7 @@ Same brain, upgraded eyes—four classes of research questions where external MC
 
 ## Wire hosted MCP directly
 
-This guide compares five web providers (**Exa, Parallel, Keenable, Octen, Perplexity**) plus read-only **X** neutrally. **MCP** (Model Context Protocol) lets you plug the same hosted search URL into every AI app you use—covering **Search**, clean **Fetch** (PDFs & JS portals), and **Calibrated Decisions** (Exa Search-integrated Decisions or Perplexity known-URL yes/no checks).
+This guide compares five web providers (**Exa, Parallel, Keenable, Octen, Perplexity**) plus read-only **X** neutrally. **MCP** (Model Context Protocol) lets you connect a search provider to your AI apps. You can [choose how much to delegate](docs/README.md#who-does-the-thinking). Depending on the provider, ask for source pages, [judgments on specific questions](docs/research-prompts.md#calibrated-decisions-judgment-over-evidence) or a research report.
 
 ### 1. Connect hosted MCP URLs (5 minutes)
 

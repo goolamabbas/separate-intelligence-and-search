@@ -215,15 +215,20 @@ I want a deep multi-source investigation using [Exa Agent Ultra / Parallel Deep 
 
 ## Calibrated decisions (judgment over evidence)
 
-If you need the license for one project, read its license file. For a dozen projects, asking the same questions about each one can help you decide which to review first. A decision tool can return a probability, a choice or a rating alongside the sources.
+**Did the venue change its mind?** We asked Exa twice whether Conway Hall’s Russell Room page offered Saturday hire. Each time, Exa returned a probability for “yes”. We counted an explicit weekend hire option as a yes. In [two searches on 15 December 2026](https://goolamabbas.github.io/curated-skills/skills/exa-decision/#did-the-venue-change-its-mind), we kept the room and the question the same.
 
-Imagine you’re organizing a workshop. **Your assistant has three things to keep separate.**
+- **99%** when we searched for hire hours, Saturday and access. The page listed “Weekends / Bank Holidays” under hire options.
+- **49.5%** when we narrowed the search to access. The excerpt still described the ramp but left out the weekend option.
+
+The second excerpt gave us no reason to discard the first. **Keep the weekend passage and its link.** You still need to confirm availability on your date.
+
+Here’s how to separate the three parts of that task.
 
 - **Search objective** — Find rooms worth contacting for a Saturday workshop with step-free access.
-- **Search query** — “Riverside Centre Oak Room Saturday hire rates and step-free access.”
-- **Decision question** — “Does the listing explicitly say the Oak Room has step-free access?”
+- **Search query** — “Conway Hall London Russell Room hire hours Saturday capacity catering entrance access steps lift restrictions”
+- **Decision question** — “Does the page offer this room for hire on Saturdays?”
 
-Ask about Saturday hire and access together if the room listing is likely to cover both. Read the passages already returned. If the excerpt cuts off after the Saturday rates, open the full listing. If access is still unclear, look for the building’s access guide. Keep the Saturday evidence and its link. A listing tells you what the venue advertises. Confirm the actual route with the operator.
+Ask a separate question about the step-free route. You can ask both questions in one search if the same listing is likely to cover both. Read the passages first. If an excerpt cuts off, open the listing. If the route is still unclear, look for the operator’s access guide. That guide can help you choose a room even if the listing itself says nothing about access.
 
 **Who sets the threshold?** You decide how much evidence you need to act. A 50% estimate means the tool gives equal odds to yes and no. A refusal means the tool declined to answer. Neither tells you whether the passage is there. If the text clearly answers the question but the score disagrees, quote the passage and flag the discrepancy. Leave missing evidence open. Require evidence of a mismatch before ruling anyone out.
 

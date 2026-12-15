@@ -25,15 +25,23 @@ Use the [5-minute hosted MCP setup on the homepage](../README.md#wire-hosted-mcp
 
 ![Research workflow: choose permitted tools, retrieve evidence, then report contributions and gaps.](assets/research-workflow.svg)
 
-### Source retrieval vs. provider-written answers
+<a id="source-retrieval-vs-provider-written-answers"></a>
 
-Providers offer up to three distinct operation modes:
+### Who does the thinking?
 
-- **Search and fetch (retrieval):** Returns links, excerpts, structured records, or clean page text for **your chosen model** to read and write the answer. Best default when you want your own assistant doing the reasoning.
-- **Decisions (judgment over evidence)** — Use a shared set of questions to compare options. [See how to check the evidence](research-prompts.md#calibrated-decisions-judgment-over-evidence) before using a score to prioritize follow-ups.
-- **Agent or research modes (provider-side synthesis):** Runs the provider's own model and multi-step workflow (Exa Agent, Parallel `web_research` / Deep Research, Octen `search_agent`, Perplexity Ask / Reason / Research) for deeper reports or batch enrichment, usually at higher per-run cost.
+You have 30 rooms on your shortlist for a Saturday workshop. Guests need a step-free route from the street to the room. **Which venues should you call first?**
 
-![Source preparation and provider-generated analysis are distinct operations; inspect the selected output mode.](assets/source-processing-and-answer-generation.svg)
+Your assistant can already read the listings and compare them. What changes when a search provider can also make a judgment? With Exa Decisions, for example, **the search results can include a probability for each yes/no question**. A booking app can use that number to sort rooms for review without having to pick a number out of a chat reply.
+
+Depending on your connection, you can choose how much to delegate.
+
+- **Search and fetch.** The provider finds the venue pages. Your assistant reads them for Saturday hire and step-free access.
+- **Decisions.** The provider answers a specific question for each room, such as “Does the listing describe a step-free route?” Your assistant [checks the passages](research-prompts.md#calibrated-decisions-judgment-over-evidence) before recommending a call.
+- **Research agent.** The provider investigates both requirements and returns a comparison. Your assistant checks the sources and flags gaps. This can cost more per run.
+
+![Three ways to compare rooms. The provider can return pages, judgments or a report. Your assistant checks the evidence and you choose whom to call.](assets/source-processing-and-answer-generation.svg)
+
+Suppose one listing says “stairs only” and another says nothing about access. Both could get a low score. **Call the second venue.** A phone call could settle the missing detail. The first listing already rules that room out.
 
 Read the full breakdown in [Choosing providers](choosing-providers.md#retrieval-and-provider-side-synthesis).
 
