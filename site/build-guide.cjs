@@ -57,5 +57,5 @@ const document = `<!doctype html><html lang="en"><head><meta charset="utf-8"><me
 fs.mkdirSync(path.join(output, 'assets'), { recursive: true });
 fs.writeFileSync(path.join(output, 'index.html'), document);
 for (const name of ['guide.css','guide.js']) fs.copyFileSync(path.join(__dirname,name),path.join(output,name));
-for (const name of ['research-workflow.svg','source-processing-and-answer-generation.svg']) fs.copyFileSync(path.join(root,'docs/assets',name),path.join(output,'assets',name));
+for (const name of ['birch-route.svg','research-workflow.svg','source-processing-and-answer-generation.svg']) fs.copyFileSync(path.join(root,'docs/assets',name),path.join(output,'assets',name));
 console.log(`Built main guide: ${headings.length} sections, ${promptCount} prompts, ${tableCount} tables.`);
