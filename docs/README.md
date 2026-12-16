@@ -38,11 +38,11 @@ You’ve got one setup guide open. Tomorrow you’ll have 300. **Which part of t
 
 If one page settles the question, stop there. If several sources disagree and you need someone to follow the leads, a research agent can investigate and return a sourced report. Agree on the cost and stopping point first.
 
-[Understanding Decision Models](https://goolamabbas.github.io/curated-skills/understanding-decision-models/) walks through three tutorial excerpts and the decisions they support.
+[Understanding Decision Models](https://goolamabbas.github.io/curated-skills/understanding-decision-models/) lets you check a local events listing yourself, then compare your judgment with five models. Does “register online” mean you can attend from home?
 
 ### What if you have 30 workshop rooms?
 
-A search provider can return pages for your assistant to read. With Exa Decisions, the same search can also return a probability for each yes/no question over the evidence it found. A booking app can use those numbers to order its review queue.
+A search provider can return pages for your assistant to read. With [Exa Decisions](https://goolamabbas.github.io/curated-skills/skills/exa-decision/#try-a-room-search), the same search can also return a probability for each yes/no question over the evidence it found. A booking app can use those numbers to order its review queue.
 
 A listing that says “stairs only” and one that describes a ramp just to reception could both score poorly for a complete step-free route. **Check the passage before ruling a room out.** Only the second listing leaves a useful question for the venue.
 
