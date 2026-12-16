@@ -215,12 +215,12 @@ I want a deep multi-source investigation using [Exa Agent Ultra / Parallel Deep 
 
 ## Calibrated decisions (judgment over evidence)
 
-**Did the venue change its mind?** We asked Exa twice whether Conway Hall’s Russell Room page offered Saturday hire. Each time, Exa returned a probability for “yes”. We counted an explicit weekend hire option as a yes. In [two searches on 15 December 2026](https://goolamabbas.github.io/curated-skills/skills/exa-decision/#did-the-venue-change-its-mind), we kept the room and the question the same.
+**Did the venue change its mind?** We asked Exa twice whether Conway Hall’s Russell Room page offered Saturday hire. Each probability for “yes” reflects Exa’s judgment over the evidence retrieved in that search. We counted an explicit weekend hire option as a yes. In [two searches on 15 December 2026](https://goolamabbas.github.io/curated-skills/skills/exa-decision/#did-the-venue-change-its-mind), we kept the room and the question the same.
 
 - **99%** when we searched for hire hours, Saturday and access. The page listed “Weekends / Bank Holidays” under hire options.
 - **49.5%** when we narrowed the search to access. The excerpt still described the ramp but left out the weekend option.
 
-The second excerpt gave us no reason to discard the first. **Keep the weekend passage and its link.** You still need to confirm availability on your date.
+We know the weekend option disappeared by comparing the excerpts. A score near 50% alone cannot tell us what was missing. **Keep the weekend passage and its link.** You still need to confirm availability on your date.
 
 Here’s how to separate the three parts of that task.
 

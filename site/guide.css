@@ -234,3 +234,8 @@ table{font-size:14.5px;line-height:1.68}
 .choose-your-path>p:last-child{font-size:13.5px}
 @media(max-width:1000px){.toc>a{font-size:12.5px}}
 @media(max-width:760px){.brand{font-size:13.5px}.header nav{font-size:13px}.mobile-navigation summary,.mobile-navigation .toc>a{font-size:14px}article{font-size:16px;line-height:1.8}table{font-size:13.5px}.prompt-block pre{font-size:13px}}
+
+article details { margin: 1.25em 0; padding: 1em; background: #f0f1eb; border-radius: 5px; }
+article summary { cursor: pointer; color: #165e51; font-weight: 600; }
+article details p:last-child { margin-bottom: 0; }
+img[src$="birch-route.svg"] { max-width: 510px; margin: auto; aspect-ratio: 350 / 81; }
