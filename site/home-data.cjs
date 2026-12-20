@@ -143,7 +143,7 @@ const PROVIDERS = [
     name: 'Keenable',
     anchor: 'keenable',
     summary: 'High-recall long-page passages, date &amp; point-in-time index search (<code>query_time</code>).',
-    badge: '100k free/mo',
+    badge: 'Up to 100k free/mo',
     paid: false,
   },
   {
