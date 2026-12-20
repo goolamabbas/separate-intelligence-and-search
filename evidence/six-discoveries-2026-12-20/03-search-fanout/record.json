@@ -1,0 +1,45 @@
+{
+  "tool": "octen / broad_search",
+  "arguments": {
+    "query": "In Singapore, where can a remote worker buy a one-day coworking pass near City Hall MRT, what will it cost, how far is the walk, and can a day visitor reserve a private booth for a call?",
+    "max_queries": 4,
+    "count": 4
+  },
+  "groups": [
+    {
+      "query": "In Singapore, where can a remote worker buy a one-day coworking pass near City Hall MRT, what will it cost, how far is the walk, and can a day visitor reserve a private booth for a call?",
+      "urls": [
+        "https://gostaytion.com",
+        "https://gostaytion.com/sg",
+        "https://lionsworld.com.sg/co-working-space",
+        "https://oneandco.sg"
+      ]
+    },
+    {
+      "query": "coworking space near City Hall MRT Singapore day pass",
+      "urls": [
+        "https://www.regus.com/en/v2/sg/4316",
+        "https://www.regus.com/en/sg/5320"
+      ]
+    },
+    {
+      "query": "one day coworking pass City Hall Singapore price",
+      "urls": [
+        "https://www.work-buddy.com/blog/coworking-day-pass-singapore",
+        "https://hubblehq.com/coworking/singapore",
+        "https://wework.com/en-GB/l/coworking-space/singapore"
+      ]
+    },
+    {
+      "query": "coworking spaces with private booths City Hall Singapore",
+      "urls": [
+        "https://thegreatroom.co/coworking-spaces-singapore/stamford-place",
+        "https://rubberdesk.com/sg/office/410-north-bridge-road-north-bridge-road/4e2fb44fcf238",
+        "https://sg.news.yahoo.com/justco-opens-24th-centre-singapore-062343480.html",
+        "https://workcentral.com.sg"
+      ]
+    }
+  ],
+  "reported_queries": 4,
+  "reported_latency_ms": 1510
+}

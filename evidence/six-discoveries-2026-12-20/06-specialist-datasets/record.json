@@ -1,0 +1,177 @@
+[
+  {
+    "tool": "Exa Agent",
+    "arguments": {
+      "effort": "auto",
+      "budget": {
+        "maxCostDollars": 1
+      },
+      "dataSources": [
+        {
+          "provider": "financial_datasets"
+        }
+      ],
+      "query": "Using ONLY the Financial Datasets partner via Exa Connect, retrieve consolidated annual income statements for Apple Inc. (NASDAQ: AAPL, US) for the three completed fiscal years FY2026, FY2025, FY2024 as of December 20, 2026. Return exact revenue (net sales) and operating income (operating profit), fiscal year end dates, currency, units and partner provenance. Use a single annual multi-period request if possible, at most four partner calls. No web fallback, estimates or other sources. If coverage is missing leave rows absent and report the actual partner response or error.",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "partnerRecords": {
+            "type": "array",
+            "description": "Only actual Financial Datasets partner income statement records",
+            "items": {
+              "type": "object",
+              "properties": {
+                "periodEnd": {
+                  "type": "string"
+                },
+                "revenue": {
+                  "type": "number"
+                },
+                "operatingIncome": {
+                  "type": "number"
+                },
+                "currency": {
+                  "type": "string"
+                },
+                "units": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "periodEnd",
+                "revenue",
+                "operatingIncome",
+                "currency",
+                "units"
+              ]
+            }
+          },
+          "source": {
+            "type": "string",
+            "description": "Financial Datasets tool, ticker(s) tried, source identifiers, or exact reason for missing records"
+          }
+        },
+        "required": [
+          "partnerRecords",
+          "source"
+        ]
+      }
+    },
+    "partnerRecords": [
+      {
+        "periodEnd": "2026-09-26",
+        "revenue": 478834000000,
+        "operatingIncome": 158063000000,
+        "currency": "USD",
+        "units": "whole dollars"
+      },
+      {
+        "periodEnd": "2025-09-27",
+        "revenue": 416161000000,
+        "operatingIncome": 133050000000,
+        "currency": "USD",
+        "units": "whole dollars"
+      },
+      {
+        "periodEnd": "2024-09-28",
+        "revenue": 391035000000,
+        "operatingIncome": 123216000000,
+        "currency": "USD",
+        "units": "whole dollars"
+      }
+    ],
+    "usage": {
+      "emails": 0,
+      "searches": 0,
+      "dataSources": {
+        "financial_datasets": 1
+      },
+      "phoneNumbers": 0,
+      "agentComputeUnits": 0.211
+    },
+    "costDollars": {
+      "total": 0.0311,
+      "emails": 0,
+      "search": 0,
+      "dataSources": {
+        "financial_datasets": 0.01
+      },
+      "agentCompute": 0.0211,
+      "phoneNumbers": 0
+    }
+  },
+  {
+    "tool": "Exa Agent",
+    "arguments": {
+      "effort": "auto",
+      "budget": {
+        "maxCostDollars": 1
+      },
+      "dataSources": [
+        {
+          "provider": "financial_datasets"
+        }
+      ],
+      "query": "Using ONLY the Financial Datasets partner via Exa Connect, retrieve consolidated annual income statements for Fast Retailing Co., Ltd. (Tokyo Stock Exchange 9983, Japan, 9983.T, consolidated JPY accounts; use Tokyo listing only, no US OTC or ADR substitutes) for the three completed fiscal years FY2026, FY2025, FY2024 as of December 20, 2026. Return exact revenue (net sales) and operating income (operating profit), fiscal year end dates, currency, units and partner provenance. Use a single annual multi-period request if possible, at most four partner calls. No web fallback, estimates or other sources. If coverage is missing leave rows absent and report the actual partner response or error.",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "partnerRecords": {
+            "type": "array",
+            "description": "Only actual Financial Datasets partner income statement records",
+            "items": {
+              "type": "object",
+              "properties": {
+                "periodEnd": {
+                  "type": "string"
+                },
+                "revenue": {
+                  "type": "number"
+                },
+                "operatingIncome": {
+                  "type": "number"
+                },
+                "currency": {
+                  "type": "string"
+                },
+                "units": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "periodEnd",
+                "revenue",
+                "operatingIncome",
+                "currency",
+                "units"
+              ]
+            }
+          },
+          "source": {
+            "type": "string",
+            "description": "Financial Datasets tool, ticker(s) tried, source identifiers, or exact reason for missing records"
+          }
+        },
+        "required": [
+          "partnerRecords",
+          "source"
+        ]
+      }
+    },
+    "partnerRecords": [],
+    "usage": {
+      "emails": 0,
+      "searches": 0,
+      "phoneNumbers": 0,
+      "agentComputeUnits": 0.114
+    },
+    "costDollars": {
+      "total": 0.0114,
+      "emails": 0,
+      "search": 0,
+      "agentCompute": 0.0114,
+      "phoneNumbers": 0
+    },
+    "error_summary": "Agent reported invalid_params for 9983.T. No partner usage recorded."
+  }
+]

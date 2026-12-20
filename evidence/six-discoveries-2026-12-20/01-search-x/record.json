@@ -1,0 +1,27 @@
+{
+  "client": "xurl",
+  "method": "GET",
+  "endpoint": "/2/tweets/search/all",
+  "parameters": {
+    "query": "(from:virattt OR from:findatasets) (MCP OR \"financial datasets\") -is:retweet -is:reply",
+    "max_results": 10,
+    "tweet.fields": "created_at,note_tweet,author_id",
+    "expansions": "author_id",
+    "user.fields": "username"
+  },
+  "returned_posts": [
+    {
+      "date": "2026-12-08",
+      "url": "https://x.com/virattt/status/2130404907286990971"
+    },
+    {
+      "date": "2026-12-09",
+      "url": "https://x.com/virattt/status/2130775467342872614"
+    },
+    {
+      "date": "2026-12-17",
+      "url": "https://x.com/virattt/status/2133672299098189847"
+    }
+  ],
+  "reported_cost_usd": null
+}

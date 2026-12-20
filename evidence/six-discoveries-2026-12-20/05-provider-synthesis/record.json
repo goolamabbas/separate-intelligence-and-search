@@ -1,0 +1,115 @@
+[
+  {
+    "tool": "perplexity / perplexity_search",
+    "arguments": {
+      "query": "On a regular Friday evening in Singapore, can I see both Garden Rhapsody at Supertree Grove and Spectra at Marina Bay Sands in full? Use official show schedules, give a sequence with start and finish times and the minutes available to walk between venues. Distinguish the time available from any estimate of the walk. Flag exceptions and cite the sources. Keep it under 140 words.",
+      "max_results": 6,
+      "max_tokens_per_page": 600,
+      "search_domain_filter": [
+        "gardensbythebay.com.sg",
+        "marinabaysands.com"
+      ]
+    },
+    "source_urls": [
+      "https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html",
+      "https://www.marinabaysands.com/attractions/spectra.html",
+      "https://www.gardensbythebay.com.sg/en/plan-your-visit/gardens-map.html",
+      "https://www.gardensbythebay.com.sg/en/things-to-do/attractions/supertree-grove.html",
+      "https://www.marinabaysands.com/guides/around-mbs/gardens-by-the-bay.html",
+      "https://www.gardensbythebay.com.sg/en/plan-your-visit/itinerary-planner/top-photo-spots.html"
+    ]
+  },
+  {
+    "tool": "perplexity / perplexity_ask",
+    "arguments": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "On a regular Friday evening in Singapore, can I see both Garden Rhapsody at Supertree Grove and Spectra at Marina Bay Sands in full? Use official show schedules, give a sequence with start and finish times and the minutes available to walk between venues. Distinguish the time available from any estimate of the walk. Flag exceptions and cite the sources. Keep it under 140 words."
+        }
+      ],
+      "search_domain_filter": [
+        "gardensbythebay.com.sg",
+        "marinabaysands.com"
+      ]
+    },
+    "source_urls": [
+      "https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html",
+      "https://www.gardensbythebay.com.sg/en/things-to-do/attractions/heritage-gardens.html",
+      "https://www.gardensbythebay.com.sg/en/things-to-do/attractions/supertree-grove.html",
+      "https://www.marinabaysands.com/attractions/spectra.html",
+      "https://www.gardensbythebay.com.sg/en/things-to-do/attractions/supertree-observatory.html",
+      "https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/cloud-forest-featuring-jurassic-world-the-experience.html",
+      "https://www.marinabaysands.com/plan-your-visit/family.html",
+      "https://www.gardensbythebay.com.sg/en/things-to-do/attractions/ocbc-skyway.html",
+      "https://www.gardensbythebay.com.sg/en/plan-your-visit/opening-hours.html",
+      "https://www.gardensbythebay.com.sg/en/things-to-do/attractions/art-sculptures.html"
+    ],
+    "answer": "Yes. On a regular Friday, catch the **7:45–8:00 pm Garden Rhapsody**, then Spectra’s **9:00–9:15 pm** show. Garden Rhapsody runs daily at 7:45 and 8:45 pm; Spectra runs Fridays at 8, 9 and 10 pm, and lasts 15 minutes[1][4].\n\nThat leaves **60 minutes between shows** (8:00–9:00) for the transfer. The walk itself takes additional time; the available official results do not give a walking-time estimate, so allow enough of that hour for your route and positioning.\n\n**Exception:** Gardens by the Bay lists extra Garden Rhapsody times on specified festive-season dates, so check the date-specific schedule[1]."
+  },
+  {
+    "tool": "perplexity / perplexity_ask",
+    "arguments": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "On a regular Friday evening in Singapore, can I see both Garden Rhapsody at Supertree Grove and Spectra at Marina Bay Sands in full? Use official show schedules, give a sequence with start and finish times and the minutes available to walk between venues. Distinguish the time available from any estimate of the walk. Flag exceptions and cite the sources. Keep it under 140 words.\nOne more thing: I can be at either venue by 8 pm, but no earlier. I want at least 25 minutes between the end of one show and the start of the next. I'd like to finish as early as possible. Which should I see first?"
+        }
+      ],
+      "search_domain_filter": [
+        "gardensbythebay.com.sg",
+        "marinabaysands.com"
+      ]
+    },
+    "source_urls": [
+      "https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html",
+      "https://www.gardensbythebay.com.sg/en/plan-your-visit/itinerary-planner/top-photo-spots.html",
+      "https://www.gardensbythebay.com.sg/en/things-to-do/attractions/supertree-observatory.html",
+      "https://www.marinabaysands.com/attractions/spectra.html",
+      "https://www.gardensbythebay.com.sg/en/about-us/media-room/2024.html",
+      "https://www.gardensbythebay.com.sg/en/plan-your-visit/itinerary-planner/art-appreciation.html",
+      "https://www.gardensbythebay.com.sg/en/plan-your-visit/itinerary-planner/best-of-both-worlds.html",
+      "https://www.gardensbythebay.com.sg/en/about-us/media-room/2026.html",
+      "https://www.gardensbythebay.com.sg/en/things-to-do/attractions/supertree-grove.html",
+      "https://www.gardensbythebay.com.sg/en.html"
+    ],
+    "answer": "Yes—on a regular Friday, see **Spectra first**, then Garden Rhapsody. Spectra runs 8:00–8:15 pm; Garden Rhapsody runs 8:45 pm (the Gardens’ official schedule lists its start, but not its duration).[1][4] The interval is **30 minutes**; that’s the time available between shows, not a walking-time estimate. It leaves 15 minutes beyond your requested 25-minute buffer, but whether you can walk between venues in that time depends on your pace and route.\n\nReversing the order would mean finishing Garden Rhapsody at 8:45 and catching Spectra at 9:00—only 15 minutes later, below your buffer. Spectra’s Friday schedule also includes a 10:00 pm show, but choosing it would finish later.[4] Festive-season Garden Rhapsody dates have additional shows, so check the exception dates if “regular Friday” doesn’t apply.[1]"
+  },
+  {
+    "tool": "perplexity / perplexity_context",
+    "arguments": {
+      "urls": [
+        "https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html",
+        "https://www.marinabaysands.com/attractions/spectra.html"
+      ],
+      "formats": [
+        "markdown"
+      ]
+    },
+    "source_urls": [
+      "https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html",
+      "https://www.marinabaysands.com/attractions/spectra.html"
+    ],
+    "reported_cost_usd": 0.002
+  },
+  {
+    "tool": "perplexity / perplexity_search",
+    "arguments": {
+      "query": "\"Garden Rhapsody\" \"minutes\" duration Supertree Grove 15 minutes how long show lasts",
+      "search_domain_filter": [
+        "gardensbythebay.com.sg",
+        "visitsingapore.com"
+      ],
+      "max_results": 6,
+      "max_tokens_per_page": 380
+    },
+    "source_urls": [
+      "https://www.gardensbythebay.com.sg/en/about-us/media-room/2012.html",
+      "https://www.gardensbythebay.com.sg/en/about-us/media-room/2021.html",
+      "https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html",
+      "https://www.gardensbythebay.com.sg/en/things-to-do/attractions/supertree-grove.html",
+      "https://www.gardensbythebay.com.sg/en/about-us/media-room/2020.html",
+      "https://www.gardensbythebay.com.sg/en/about-us/media-room/2024.html"
+    ]
+  }
+]

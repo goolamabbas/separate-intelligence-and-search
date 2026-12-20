@@ -2,9 +2,9 @@
 
 *Your assistant finds a venue with a ramp. You need a step-free route to a Saturday workshop. Would you book it?*
 
-[← Home & 5-minute setup](../README.md)
+> Earlier reference material. For the current story and connection instructions, [read the Living Guide](https://goolamabbas.github.io/separate-intelligence-and-search/).
 
-[Connect a search tool in five minutes](../README.md#wire-hosted-mcp-directly) · [Who does the thinking?](#who-does-the-thinking) · [Guide contents](#how-the-guide-is-organized)
+[Connect a search tool](../README.md#wire-hosted-mcp-directly) · [Who does the thinking?](#who-does-the-thinking) · [Guide contents](#how-the-guide-is-organized)
 
 You have time for one call. Which of these two fictional venues gets it?
 
