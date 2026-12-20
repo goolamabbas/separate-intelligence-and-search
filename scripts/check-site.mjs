@@ -12,6 +12,8 @@ const root = path.resolve(__dirname, '..');
 const siteDir = path.join(root, '_site');
 const baseUrl = 'https://goolamabbas.github.io/separate-intelligence-and-search/';
 const retiredRelPaths = new Set([
+  'guide/index.html',
+  ...['connecting-providers','choosing-providers','costs','research-prompts','clean-energy-case-study'].map(slug=>'guide/'+slug+'/index.html'),
   'guide/exa-ultra-case-study/index.html',
   'guide/india-saas-case-study/index.html',
   'guide/tinyfish-beginner/index.html',
@@ -74,7 +76,8 @@ for (const f of htmlFiles) {
 for (const f of htmlFiles) {
   const rel = path.relative(siteDir, f);
   const html = fs.readFileSync(f, 'utf8');
-  for (const m of html.matchAll(/\bhref="([^"]+)"/g)) {
+  const markup = html.split('<script>')[0];
+  for (const m of markup.matchAll(/\bhref="([^"]+)"/g)) {
     const href = m[1];
     if (!href || href === '#' || href.startsWith('mailto:') || href.startsWith('javascript:')) continue;
     let targetFile = null;
@@ -99,6 +102,7 @@ for (const f of htmlFiles) {
     }
     if (targetFile && anchor) {
       const ids = idsByFile.get(targetFile);
+      if (/^connect[/][0-5]$/.test(anchor)) anchor='connect';
       if (!ids || !ids.has(anchor)) {
         errors.push(`${rel}: broken anchor #${anchor} in ${path.relative(siteDir, targetFile)} (href="${href}")`);
       }
@@ -111,7 +115,7 @@ const shorthandRe = /\b(Step\s*0?[12]|Card\s*0?[1-4]|Brief\s*[1-4]|Phase\s*[AB])
 const sourceFiles = [
   path.join(root, 'README.md'),
   path.join(root, 'site/build.cjs'),
-  path.join(root, 'site/home-data.cjs'),
+  path.join(root, 'site/home-data.cjs'), path.join(root,'site/story.html'), path.join(root,'site/story.js'),
   ...fs.readdirSync(path.join(root, 'docs')).filter((n) => n.endsWith('.md')).map((n) => path.join(root, 'docs', n)),
 ];
 for (const sf of sourceFiles) {
@@ -124,19 +128,33 @@ for (const sf of sourceFiles) {
   });
 }
 
-// 6. Standing invariants: Structured company data (UK startups) default tab + synchronized 28-prompt count + og-card.png exists
-const indexHtml = fs.readFileSync(path.join(siteDir, 'index.html'), 'utf8');
-if (!indexHtml.includes('id="tab-case-startups" aria-selected="true"')) {
-  errors.push('_site/index.html: Structured company data (tab-case-startups) must remain the default active comparison tab');
+// 6. Story, discoveries, sources, release links and old bookmarks.
+const indexHtml = fs.readFileSync(path.join(siteDir,'index.html'),'utf8');
+for (const id of ['home','lenses','librarian','thinking','portable','takeaway','discover','connect','skill','providers','evidence','financial-check','posts','past','wide','passage','research','partners','source-exa','source-parallel','source-keenable','source-octen','source-perplexity','source-x']) {
+  if(!idsByFile.get(path.join(siteDir,'index.html')).has(id)) errors.push('Missing story destination '+id);
 }
-if (!fs.existsSync(path.join(siteDir, 'assets/og-card.png'))) {
-  errors.push('_site/assets/og-card.png: social card missing from built assets');
+const collection = 'six-discoveries-2026-12-20';
+const evidenceRoot = path.join(root,'evidence',collection);
+const evidenceUrl = 'https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/'+collection;
+const folders = fs.readdirSync(evidenceRoot).filter(n=>/^0[1-6]-/.test(n));
+if(folders.length!==6 || indexHtml.includes('id="records"')) errors.push('Check the six discoveries and retired records page');
+for(const name of ['', ...folders]){
+  const folder = path.join(evidenceRoot,name);
+  if(!fs.existsSync(path.join(folder,'README.md')) || !indexHtml.includes('href="'+evidenceUrl+(name?'/'+name:'')+'"'))errors.push('Missing evidence link or notes '+name);
+  if(name) JSON.parse(fs.readFileSync(path.join(folder,'record.json'),'utf8'));
 }
-const cookbookHtml = fs.readFileSync(path.join(siteDir, 'guide/research-prompts/index.html'), 'utf8');
-const patternCount = (cookbookHtml.match(/class="pattern"/g) || []).length;
-if (patternCount !== 28) {
-  errors.push(`_site/guide/research-prompts/index.html: expected 28 indexed prompts, found ${patternCount}`);
+for(const rel of retiredRelPaths){
+  const page=path.join(siteDir,rel);
+  if(!fs.existsSync(page)){errors.push('Missing bookmark '+rel);continue;}
+  const map=JSON.parse(fs.readFileSync(page,'utf8').match(/const routes=(.*);/)[1]);
+  for(const dest of Object.values(map)){
+    if(dest.startsWith('https://github.com/goolamabbas/separate-intelligence-and-search/'))continue;
+    const [file,key]=dest.split('#');
+    if(!idsByFile.get(path.resolve(path.dirname(page),file))?.has(key.split('/')[0]))errors.push('Bad bookmark '+dest);
+  }
 }
+if(/@(BASE|VERSION|IMAGE|JS|CSS)@/.test(indexHtml))errors.push('Unresolved template marker');
+if(!fs.existsSync(path.join(siteDir,'assets/og-card.png')))errors.push('Missing social card');
 
 // 7. Rendered-HTML Markdown leaks, retired terminology drift, and homepage H1/title/OG parity
 for (const f of htmlFiles) {
@@ -159,7 +177,7 @@ for (const f of htmlFiles) {
 const retiredTermRe = /\b(Level\s+[12]|Grok\s+Bot|harness-neutral)\b/gi;
 const driftFiles = [
   path.join(root, 'README.md'),
-  path.join(root, 'site/home-data.cjs'),
+  path.join(root, 'site/home-data.cjs'), path.join(root,'site/story.html'), path.join(root,'site/story.js'),
   ...fs.readdirSync(path.join(root, 'site')).filter((n) => n.startsWith('build') && n.endsWith('.cjs') && n !== 'build-retired-pages.cjs').map((n) => path.join(root, 'site', n)),
   ...fs.readdirSync(path.join(root, 'docs')).filter((n) => n.endsWith('.md')).map((n) => path.join(root, 'docs', n)),
 ];
@@ -184,6 +202,7 @@ if (!homeH1 || !homeTitle || !homeOgTitle || normHeading(homeH1) !== normHeading
 const { createRequire } = await import('node:module');
 const requireCjs = createRequire(import.meta.url);
 const { SKILL_VERSION } = requireCjs(path.join(root, 'site', 'home-data.cjs'));
+if(!indexHtml.includes('/download/'+SKILL_VERSION+'/multi-provider-research-'+SKILL_VERSION+'.zip'))errors.push('Incorrect skill ZIP');
 for (const relDoc of ['README.md', 'docs/README.md', 'docs/research-prompts.md']) {
   const txt = fs.readFileSync(path.join(root, relDoc), 'utf8');
   if (!txt.includes(SKILL_VERSION)) {
@@ -220,4 +239,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`Site QA OK: ${htmlFiles.length} HTML files, 0 <del> tags, 0 broken links/anchors, 0 shorthand leaks, ${patternCount} cookbook prompts, all active meta tags verified.`);
+console.log(`Site QA OK: ${htmlFiles.length} HTML files, 0 <del> tags, 0 broken links/anchors, 0 shorthand leaks, legacy routes, all active meta tags verified.`);

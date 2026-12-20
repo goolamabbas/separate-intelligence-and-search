@@ -1,0 +1,46 @@
+[
+  {
+    "tool": "exa / web_search_advanced_exa",
+    "arguments": {
+      "query": "The Great Room Singapore Stamford Place coworking day pass",
+      "type": "auto",
+      "includeDomains": [
+        "thegreatroom.co"
+      ],
+      "numResults": 4,
+      "enableHighlights": true,
+      "highlightsQuery": "Where is Stamford Place? Find its exact street address and the directions from City Hall MRT, including any walking time and entrance instructions."
+    },
+    "returned_urls": [
+      "https://thegreatroom.co/coworking-spaces-singapore/stamford-place",
+      "https://store.sg.thegreatroom.co/",
+      "https://thegreatroom.co/the-great-day-pass-otp",
+      "https://offers.thegreatroom.co/stamford-place"
+    ],
+    "selected_url": "https://thegreatroom.co/coworking-spaces-singapore/stamford-place",
+    "excerpt": "three MRT stations nearby (City Hall, Bras Basah, Bencoolen)",
+    "reported_cost_usd": 0.007
+  },
+  {
+    "tool": "exa / web_search_advanced_exa",
+    "arguments": {
+      "query": "The Great Room Singapore Stamford Place coworking day pass",
+      "type": "auto",
+      "includeDomains": [
+        "thegreatroom.co"
+      ],
+      "numResults": 4,
+      "enableHighlights": true,
+      "highlightsQuery": "Can a day pass holder reserve a private phone booth? Look for booking rules, time limits and charges for phone booths or meeting rooms, and who can use them."
+    },
+    "returned_urls": [
+      "https://thegreatroom.co/coworking-spaces-singapore/stamford-place",
+      "https://store.sg.thegreatroom.co/",
+      "https://thegreatroom.co/the-great-day-pass-otp",
+      "https://offers.thegreatroom.co/stamford-place"
+    ],
+    "selected_url": "https://thegreatroom.co/coworking-spaces-singapore/stamford-place",
+    "excerpt": "access to communal areas, private phone booths",
+    "reported_cost_usd": 0.007
+  }
+]
