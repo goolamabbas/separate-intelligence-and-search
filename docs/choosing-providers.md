@@ -14,7 +14,7 @@ This guide compares five web search providers—[Exa](https://exa.ai/), [Paralle
 | --- | --- | --- |
 | Primary engineering write-ups, technical forums, company/people/job lists, filings/earnings/macro, legal/health/science, places/transit/flights, or podcasts | **Exa** | Semantic search plus 27 structured Exa Library collections inside ordinary Search; $10/month free credits, no card. |
 | Clean web/PDF excerpts, live public registries, consumer lookups (Places/Shopping/Flights/Hotels), or batch enrichment | **Parallel** | No-account ("keyless") MCP; strong PDF/JS fetch, free live registries + `fast` Places, authed Shopping/Flights/Hotels, and FindAll / Task Group batch tools. |
-| High-recall web search, long-document passages, clean PDF/JS fetch, or point-in-time index queries | **Keenable** | Dynamic passage selection across long pages, PDF/JS fetch, `query_time` historical index search, and 100k free monthly requests (no card). |
+| High-recall web search, long-document passages, clean PDF/JS fetch, or point-in-time index queries | **Keenable** | Dynamic passage selection across long pages, PDF/JS fetch, `query_time` historical index search, and up to 100,000 free requests a month. |
 | Multi-angle discovery, harder fact lookups, current news, business cards & SEC filings, local places, UI/slide design references, or image search | **Octen** | Dedicated tools for Broad, Premier, News, Business (SEC filings), Place, Design (screenshots, styles, HTML), Image, fast URL lookup (Pulse), and optional Search Agent. |
 | Quick cited answer/reasoning, or archived URL snapshots (`snapshot_as_of`) | **Perplexity** | Combines raw Search + URL Context reading (including archived snapshots) with optional Ask, Reason, and Research synthesis. |
 | Compare candidates against the same criteria or prioritize uncertain cases for review | **Exa**, **Parallel** or **Perplexity** | [Exa Decisions](https://goolamabbas.github.io/curated-skills/skills/exa-decision/#try-a-room-search) works inside filtered Search, Parallel Decisions handles a standalone scoring request and Perplexity Context checks known URLs. |
@@ -55,7 +55,7 @@ This guide compares five web search providers—[Exa](https://exa.ai/), [Paralle
 ### Exa Agent, Connect partners, and Ultra (optional)
 
 - **Exa Agent** runs multi-step research and structured JSON list-building (requires sign-in or API key).
-- **Exa Connect** adds metered third-party datasets inside Agent: **Similarweb** (web traffic), **Fiber.ai** (B2B firmographics), **Financial Datasets** (US public filings), **Baselayer** (US business verification), **Particle** (podcast analytics), **Polymarket** (prediction odds; $0 partner fee), **Macrobond** (macro time series; $0 partner fee), **Affiliate.com** (shopping), and **Jinko** (bookable airfare/hotels, distinct from Exa Flights schedules above).
+- **Exa Connect** adds metered third-party datasets inside Agent: **Similarweb** (web traffic), **Fiber.ai** (B2B firmographics), **Financial Datasets** (US public filings), **Baselayer** (US business verification), **Particle** (podcast analytics), **Polymarket** (prediction odds; $0 partner fee), **Macrobond** (macro time series; $0 partner fee), **Affiliate.com** (shopping), and **Jinko** (cached flight fares for comparing dates, with availability and final prices to verify separately).
 - **Agent Ultra:** Highest-effort mode for comprehensive list-building ($20 default cap unless an API budget cap is set; see our [archived 26 Sep Exa Ultra run](https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/archive/exa-ultra-case-study) for a $11.66 / 92-search example).
 
 **Official docs:** [Exa MCP](https://exa.ai/docs/reference/exa-mcp) · [Best Practices](https://exa.ai/docs/search/best-practices) · [Library](https://exa.ai/library) · [Data Index](https://exa.ai/docs/search/data/overview) · [Pricing](https://exa.ai/pricing) · [Agent](https://exa.ai/docs/agent/quickstart) · [Connect](https://exa.ai/docs/agent/connect/overview)
@@ -80,7 +80,7 @@ This guide compares five web search providers—[Exa](https://exa.ai/), [Paralle
 
 **Best for:** High-recall general web search, dynamic passages from long documents, clean PDF/JS fetch, point-in-time (`query_time`) index queries, and generous free monthly volume.
 
-**Access:** Claude Connectors (`Keenable Web Search`), ChatGPT Plugins, Grok Build/VS Code 1-click, or no-account ("keyless") MCP (shared per-IP hourly limits). Free account (no card) unlocks **100,000 free requests/month** with no hourly cap.
+**Access:** Claude Connectors (`Keenable Web Search`), ChatGPT Plugins, Grok Build/VS Code 1-click, or no-account ("keyless") MCP (shared per-IP hourly limits). Most organisations get **100,000 free requests a month**. Some email domains, including Proton and Tuta, start at 1,000 until you save a payment card.
 
 ### Where Keenable stands out
 
