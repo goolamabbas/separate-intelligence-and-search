@@ -1,6 +1,6 @@
 // Single source of truth for homepage structured data and live skill version.
 // Checked for version parity across README.md and docs/ by scripts/check-site.mjs.
-const SKILL_VERSION = 'v0.14.3';
+const SKILL_VERSION = 'v0.14.4';
 
 const QUESTION_CLASSES = [
   {
