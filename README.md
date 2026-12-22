@@ -8,7 +8,7 @@ I used to think only the developers who built an AI app could choose its search 
 
 ## Wire hosted MCP directly
 
-Choose one source you already use. Check that your app can connect to the provider’s remote MCP server, inspect the tools it offers and confirm which account pays. You can stop there.
+I recommend connecting one provider through MCP by signing in or using an API key. Check which tools and free allowances your account includes. Where a provider allows keyless access, the optional skill can use it on a best-effort basis. You can start with one connection and stop there.
 
 [Compare six providers](https://goolamabbas.github.io/separate-intelligence-and-search/#providers) · [Connect a provider](https://goolamabbas.github.io/separate-intelligence-and-search/#connect) · [Explore six discoveries](https://goolamabbas.github.io/separate-intelligence-and-search/#discover)
 
@@ -16,7 +16,7 @@ Choose one source you already use. Check that your app can connect to the provid
 
 I wrote [multi-provider-research](https://github.com/goolamabbas/multi-provider-research) to help my assistant choose among the tools it can reach. It works with one connection or several.
 
-[Installation options](https://goolamabbas.github.io/separate-intelligence-and-search/#skill) · [Release v0.14.6](https://github.com/goolamabbas/multi-provider-research/releases/tag/v0.14.6)
+[Installation options](https://goolamabbas.github.io/separate-intelligence-and-search/#skill) · [Release v0.14.7](https://github.com/goolamabbas/multi-provider-research/releases/tag/v0.14.7)
 
 ## Research records
 
