@@ -176,7 +176,8 @@ function setup() {
   $("setupNote").textContent = isX ? "Read-only MCP and OAuth" : "Codex · OpenCode · Command Code";
   $("setupHint").textContent = isX
     ? "You’ll need an X developer account and a registered app."
-    : "Use your existing " + name + " account. These commands are for a macOS or Linux shell.";
+    : "I recommend connecting your " + name + " account by signing in or using an API key. " +
+      "These commands use a macOS or Linux shell.";
   $("access").innerHTML = intro;
   $("address").innerHTML = copy(url, "Copy server address", true);
   $("refs").innerHTML = link($(panelId(selectedProvider)).dataset.docs, name + " MCP documentation ↗");

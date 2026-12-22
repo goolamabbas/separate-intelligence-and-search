@@ -2,7 +2,7 @@
 
 *Your assistant finds a venue with a ramp. You need a step-free route to a Saturday workshop. Would you book it?*
 
-> Earlier reference material. For the current story and connection instructions, [read the Living Guide](https://goolamabbas.github.io/separate-intelligence-and-search/).
+> Earlier reference material. For the current story and connection instructions, [read the Living Guide](https://goolamabbas.github.io/separate-intelligence-and-search/). I recommend signing in or using an API key when you [connect a provider](https://goolamabbas.github.io/separate-intelligence-and-search/#connect).
 
 [Connect a search tool](../README.md#wire-hosted-mcp-directly) · [Who does the thinking?](#who-does-the-thinking) · [Guide contents](#how-the-guide-is-organized)
 
@@ -94,7 +94,7 @@ For ready-to-paste examples, see the [Prompt library](research-prompts.md#four-s
 
 ## Add the optional research skill
 
-The optional **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill (`v0.14.6`, plain-text Markdown only) adds a tested routing playbook across one or many connected providers:
+The optional **[multi-provider-research](https://github.com/goolamabbas/multi-provider-research)** skill (`v0.14.7`, plain-text Markdown only) adds a tested routing playbook across one or many connected providers:
 
 - **ZIP upload (Claude Web/Desktop/Cowork & GUI apps):** Download the latest verified ZIP from [GitHub Releases](https://github.com/goolamabbas/multi-provider-research/releases/latest), enable **Create and edit files** under **Settings → Capabilities**, and upload via **Customize → Skills → `+` → `+ Create skill` → `Upload a skill`**.
 - **Local agents & CLIs** (OpenCode, Command Code, Claude Code, Codex, ChatGPT Desktop, Grok Build, Google Antigravity, Droid, Windsurf): paste:

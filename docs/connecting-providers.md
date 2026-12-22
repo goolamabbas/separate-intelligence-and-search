@@ -2,7 +2,7 @@
 
 [← Home & 5-minute setup](../README.md)
 
-Add hosted MCP URLs directly, run one verification test, and confirm your provider handled the search. The optional routing skill is not required.
+For the [current setup instructions](https://goolamabbas.github.io/separate-intelligence-and-search/#connect), I recommend signing in or using an API key. Your account may include free usage. The keyless examples below are best-effort alternatives where available. Check which provider handled your first search. The routing skill is optional.
 
 **Checked:** 12 December 2026. **Privacy & billing note:** Providers receive only the search terms or URLs your assistant sends. Start with public topics and check whether your route uses a free tier or bills an API account ([Costs and access](https://goolamabbas.github.io/separate-intelligence-and-search/guide/costs/#provider-allowances-and-access)).
 
