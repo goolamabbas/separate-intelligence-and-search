@@ -138,13 +138,19 @@ const apps = [
     "https://commandcode.ai/docs/mcp",
   ],
 ];
+const setupGuide = JSON.parse($("connectionGuide").textContent);
+let manual = false;
 function setup() {
   let [name, url, intro, consent, expect] = providers[selectedProvider],
     n = name.toLowerCase(),
     isX = n === "x",
     isExa = n === "exa";
-  $("cli").hidden = isX;
-  $("xroute").hidden = !isX;
+  $("assistantSetup").hidden = manual;
+  $("address").hidden = !manual;
+  $("cli").hidden = !manual || isX;
+  $("xroute").hidden = !manual || !isX;
+  $("toolsHeading").textContent = manual ? "1. Check the tools" : "What you can use";
+  $("verifyHeading").textContent = (manual ? "4. " : "") + "See what your assistant can use";
   $("exaOptions").hidden = !isExa;
   if (isExa) {
     let b = $("bundle").selectedIndex;
@@ -157,12 +163,10 @@ function setup() {
       "<p>" +
       [
         "Find pages and read URLs. This selection leaves out advanced search and Agent.",
-        "Find and read pages, then use filters or targeted highlights when they help. Agent is excluded.",
-        '<b>Starting an Agent run costs money.</b> This adds two tools to advanced search. One starts a research job and the other checks its progress or retrieves the result. <a href="#partners">Connect partners</a> are chosen per job and can add charges.',
+        "Choose this if you want filters and targeted highlights without giving your assistant access to paid Agent runs.",
+        'I recommend all five. You can search, read pages, pick out relevant passages and ask Exa Agent to investigate a question for you.</p><p><b>Starting an Agent run costs money.</b> If you want to keep Agent off, choose one of the first two options.</p><p>Exa lists <a href="https://exa.ai/pricing/">Developer or higher</a> for partner data through <a href="#partners">Exa Connect</a>. Each partner call costs extra.',
       ][b] +
-      "</p><p>" +
-      intro +
-      "</p>";
+      "</p>" + (manual ? "<p>" + intro + "</p>" : "");
     expect =
       "Look for " +
       spec
@@ -173,14 +177,41 @@ function setup() {
       ".";
   }
   $("setupLabel").textContent = "Connect " + name;
-  $("setupNote").textContent = isX ? "Read-only MCP and OAuth" : "Codex · OpenCode · Command Code";
+  $("setupNote").textContent = "Ask your assistant or follow the steps";
   $("setupHint").textContent = isX
-    ? "You’ll need an X developer account and a registered app."
-    : "I recommend connecting your " + name + " account by signing in or using an API key. " +
-      "These commands use a macOS or Linux shell.";
-  $("access").innerHTML = intro;
+    ? "You’ll need an X developer account and a registered app for read-only access."
+    : "I recommend signing in to your " + name + " account or using an API key." +
+      (manual ? " These commands use a macOS or Linux shell." : "");
+  const docs = $(panelId(selectedProvider)).dataset.docs;
+  const goal = isExa ? [
+    "Include only search and fetch.",
+    "Include search, fetch and advanced search. Leave out Agent.",
+    "Include search, fetch, advanced search and both Agent tools. Ask me before starting any Agent run or using Exa Connect.",
+  ][$("bundle").selectedIndex] : {
+    keenable: "I want to search and read pages using my account.",
+    parallel: "I want to search and read pages. Tell me whether paid research is available.",
+    octen: "Use the search tool group, including broad search and extraction.",
+    perplexity: "I want search and page reading. Tell me which answer and research tools are available.",
+    x: "Use my registered developer app for read-only access. Check that posting is unavailable.",
+  }[n];
+  const guideURL = new URL("connect.md", document.querySelector('link[rel="canonical"]').href);
+  const live = location.href.startsWith(new URL(".", guideURL).href);
+  const request = "Help me connect my " + name + " account to this app through MCP. " + goal +
+    "\n\nCheck for an existing connection and read the current instructions for this app and " + name + " (" + docs + "). " +
+    "Ask before making changes or spending money. Back up my settings and keep keys out of chat. Verify which tools this app can see without running a search.";
+  const shortRequest = live ? request + "\n\nFollow the setup guide at " + guideURL.href : request;
+  $("connectionRequest").innerHTML = copy(shortRequest, "Copy setup request");
+  $("setupText").textContent = request + "\n\n" + setupGuide;
+  $("setupGuide").open = false;
+  $("access").innerHTML = manual || isExa ? intro : ({
+    keenable: "Use your account allowance to find pages and read the ones you choose.",
+    parallel: "You can search and read pages. Signing in may also give you access to paid research.",
+    octen: "One broad search can send several queries. Each may cost money.",
+    perplexity: "You can ask for sources or a written answer. API usage is billed separately.",
+    x: "Reading posts can use X API credits, even with read-only access.",
+  })[n];
   $("address").innerHTML = copy(url, "Copy server address", true);
-  $("refs").innerHTML = link($(panelId(selectedProvider)).dataset.docs, name + " MCP documentation ↗");
+  $("refs").innerHTML = link(docs, name + " MCP documentation ↗");
   let [command, scope, signin, ref] = apps[$("app").selectedIndex];
   $("setup").innerHTML = isX
     ? ""
@@ -199,6 +230,10 @@ function setup() {
   );
   $("expect").innerHTML = expect;
 }
+tabs("method", (i) => {
+  manual = i === 1;
+  setup();
+});
 $("bundle").onchange = $("app").onchange = setup;
 function updateTabLinks() {
   for (const tab of providerTabs) {
