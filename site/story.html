@@ -190,10 +190,12 @@
             <p>
               I checked all six figures against Apple’s annual filing. They matched.
               I tried the same thing with Fast Retailing, a company listed in Tokyo.
-              That request came back without any figures.
+              The first time, I got no figures for Fast Retailing. Three days later, I repeated both
+              requests and got all six figures for each company.
             </p>
             <p>
-              Exa reported just over four cents in usage for both attempts combined.
+              Exa reported just over four cents for the first pair of requests and just over six cents
+              for the second pair.
               I’d been able to try the database without spending $20 up front.
             </p>
             <p>
@@ -895,53 +897,64 @@
                 It specified Financial Datasets as the only source and ruled out filling gaps from the web.
                 Each run had a $1 cap.
               </p>
-              <div class="duo">
+              <p>
+                I sent the same two requests through Codex on 20 and 23 December. In between,
+                I added a payment card and bought more Exa credits. I don’t know whether either
+                change made a difference.
+              </p>
+              <div class="controls" data-switch="company">
+                <button>Apple</button><button>Fast Retailing</button>
+              </div>
+              <div aria-live="polite" class="ticker">
                 <div>
-                  <div class="controls" data-switch="company">
-                    <button>Apple</button><button>Fast Retailing</button>
-                  </div>
-                  <div aria-live="polite" class="ticker">
-                    <div>
-                      <small>AAPL · US</small>
-                      <h3>Six figures</h3>
-                      <p>
-                        All six matched
-                        <a
-                          href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
-                          >Apple’s annual filing</a
-                        >. Exa recorded one partner call.
-                      </p>
-                    </div>
-                    <div>
-                      <small>9983.T · Japan</small>
-                      <h3>No figures</h3>
-                      <p>
-                        The agent reported an unsupported ticker. Exa recorded no partner usage. I could read
-                        the figures on
-                        <a href="https://www.fastretailing.com/eng/ir/financial/past_5yrs.html"
-                          >Fast Retailing’s website</a
-                        >.
-                      </p>
-                    </div>
-                  </div>
+                  <small>AAPL · US</small>
+                  <h3>Apple’s figures matched both times</h3>
+                  <p>
+                    Both times, I got three years of sales and operating income.
+                    All six figures matched
+                    <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">Apple’s annual filing</a>.
+                  </p>
                 </div>
+                <div>
+                  <small>9983.T · Japan</small>
+                  <h3>Fast Retailing’s figures came back on the second try</h3>
+                  <p>
+                    On 20 December, Exa Agent reported a problem with the stock symbol.
+                    Exa recorded no call to Financial Datasets. On 23 December, Exa recorded
+                    one call. All six figures matched
+                    <a href="https://www.fastretailing.com/eng/ir/financial/past_5yrs.html">Fast Retailing’s published results</a>.
+                  </p>
+                </div>
+              </div>
+              <div class="duo">
                 <figure class="receipt">
-                  <figcaption>
-                    Two requests through Exa Connect <span>20 December 2026 · USD</span>
-                  </figcaption>
+                  <figcaption>Exa Connect via MCP <span>20 December 2026 · USD</span></figcaption>
                   <div>
                     <p><strong>Apple</strong><span>Three years of figures</span></p>
                     <b>$0.0311</b>
                   </div>
                   <div>
-                    <p><strong>Fast Retailing</strong><span>Ticker rejected on this run</span></p>
+                    <p><strong>Fast Retailing</strong><span>No figures returned</span></p>
                     <b>$0.0114</b>
                   </div>
                   <div><strong>Total reported cost</strong><b>$0.0425</b></div>
                 </figure>
+                <figure class="receipt">
+                  <figcaption>Exa Connect via MCP <span>23 December 2026 · USD</span></figcaption>
+                  <div>
+                    <p><strong>Apple</strong><span>Three years of figures</span></p>
+                    <b>$0.0304</b>
+                  </div>
+                  <div>
+                    <p><strong>Fast Retailing</strong><span>Three years of figures</span></p>
+                    <b>$0.0307</b>
+                  </div>
+                  <div><strong>Total reported cost</strong><b>$0.0611</b></div>
+                </figure>
               </div>
               <details class="trace">
                 <summary>Read the two instructions Codex sent to Exa Agent</summary>
+                <p>I kept the 20 December cutoff in both requests when I repeated them on 23 December.</p>
                 <small>Apple</small>
                 <p>
                   Using ONLY the Financial Datasets partner via Exa Connect, retrieve consolidated annual
@@ -967,12 +980,12 @@
               <details class="trace" id="financial-check">
                 <summary>Check the figures and charges</summary>
                 <p>
-                  Both Exa Agent runs used Financial Datasets as the only permitted partner. Neither reported
-                  a web search.
+                  Financial Datasets was the only partner I allowed. Exa reported no web searches.
+                  Each successful request used one Financial Datasets call.
                 </p>
                 <table>
                   <caption>
-                    Apple · USD millions
+                    Apple · USD millions · Both dates
                   </caption>
                   <thead>
                     <tr>
@@ -999,45 +1012,49 @@
                     </tr>
                   </tbody>
                 </table>
+                <table>
+                  <caption>Fast Retailing · JPY millions · 23 December only</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Year ended</th>
+                      <th scope="col">Revenue</th>
+                      <th scope="col">Operating profit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">31 Aug 2026</th><td>3,963,389</td><td>743,128</td></tr>
+                    <tr><th scope="row">31 Aug 2025</th><td>3,400,539</td><td>564,265</td></tr>
+                    <tr><th scope="row">31 Aug 2024</th><td>3,103,836</td><td>500,904</td></tr>
+                  </tbody>
+                </table>
                 <p>
-                  <strong>Apple.</strong> The six figures matched the consolidated statements of operations in
-                  <a
-                    href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
-                    >Apple’s 2026 Form 10-K</a
-                  >. Exa reported $0.0211 for computation and $0.01 for one Financial Datasets call.
-                </p>
-                <p>
-                  <strong>Fast Retailing.</strong> Exa reported $0.0114 for computation and no partner usage.
-                  The agent reported a ticker error. I couldn’t tell where the request was rejected.
-                  <a href="https://exa.ai/docs/agent/connect/financialdatasets">Exa documents US coverage</a>.
-                  I didn’t test a direct Financial Datasets account.
+                  I checked the figures against
+                  <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">Apple’s annual filing</a>
+                  and <a href="https://www.fastretailing.com/eng/ir/financial/past_5yrs.html">Fast Retailing’s results</a>.
+                  On 23 December I also sent the same requests directly to Exa’s API. I got the same
+                  twelve figures. Exa reported $0.0282 for Apple and $0.0310 for Fast Retailing.
+                  Those separate checks are excluded from the MCP totals above.
                 </p>
                 <p class="note">
-                  The $20 direct offer was for 1,000 requests. The $0.0425 covered two specific Agent runs.
-                  These figures tell me what it cost to try the connection, not which service would cost less
-                  over time.
+                  The $20 offer covered 1,000 requests. I wanted to try the database without buying
+                  the whole pack. I didn’t compare the long-term cost of the two services.
                 </p>
               </details>
               <div class="lesson">
                 <p>
-                  Virat had
-                  <a href="https://x.com/virattt/status/2130775467342872614">announced Japanese coverage</a>.
-                  For a little over four cents, I’d found Apple’s figures through Exa. The same connection
-                  didn’t turn up the figures I wanted for Fast Retailing.
+                  Virat had <a href="https://x.com/virattt/status/2130775467342872614">announced Japanese coverage</a>.
+                  After the first attempt, I <a href="https://x.com/yusufg/status/2134544177199546415">asked him</a>
+                  whether I could get those records through Exa Connect. Three days later I had my
+                  answer for one Japanese company.
                 </p>
                 <p>Next time, before I open another account, I’ll try one record I actually need.</p>
-                <p>
-                  I was curious enough to
-                  <a href="https://x.com/yusufg/status/2134544177199546415">ask the founder directly</a>
-                  whether the Japanese data might eventually become available through Exa Connect.
-                </p>
                 <p class="aside">
                   <a href="#source-exa">Explore Exa’s tools</a>
                 </p>
                 <p class="evidence-link">
                   <a
                     href="https://github.com/goolamabbas/separate-intelligence-and-search/tree/main/evidence/six-discoveries-2026-12-20/06-specialist-datasets"
-                    >Inspect the financial records and reported charges ↗</a
+                    >Inspect the original 20 December requests, results and charges ↗</a
                   >
                 </p>
               </div>
@@ -1363,7 +1380,7 @@
             </p>
             <p>
               For financial statements, I tried another Connect partner.
-              <a href="#partners">See why I got figures for Apple but drew a blank for Fast Retailing.</a>
+              <a href="#partners">See what happened when I asked for Apple’s and Fast Retailing’s figures twice.</a>
             </p>
           </section>
         </section>
@@ -1791,7 +1808,7 @@
       </article>
     </main>
     <aside class="shell disclosure" aria-label="Last update and funding">
-      <strong>Last updated <time datetime="2026-12-22">22 December 2026</time></strong>
+      <strong>Last updated <time datetime="2026-12-23">23 December 2026</time></strong>
       <p>I pay for my own usage and receive no payment from these providers. Including a provider here doesn’t
         imply that I endorse it or that it endorses this guide.</p>
       <p>Features, prices and access can change. I revisit them from time to time.</p>
