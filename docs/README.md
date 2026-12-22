@@ -2,7 +2,7 @@
 
 *Your assistant finds a venue with a ramp. You need a step-free route to a Saturday workshop. Would you book it?*
 
-> Earlier reference material. For the current story and connection instructions, [read the Living Guide](https://goolamabbas.github.io/separate-intelligence-and-search/). I recommend signing in or using an API key when you [connect a provider](https://goolamabbas.github.io/separate-intelligence-and-search/#connect).
+> Earlier reference material. For the current story and connection instructions, [read the Living Guide](https://goolamabbas.github.io/separate-intelligence-and-search/). You can ask your assistant for help or follow the manual steps. I recommend signing in or using an API key when you [connect a provider](https://goolamabbas.github.io/separate-intelligence-and-search/#connect).
 
 [Connect a search tool](../README.md#wire-hosted-mcp-directly) · [Who does the thinking?](#who-does-the-thinking) · [Guide contents](#how-the-guide-is-organized)
 

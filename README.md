@@ -8,7 +8,7 @@ I used to think only the developers who built an AI app could choose its search 
 
 ## Wire hosted MCP directly
 
-I recommend connecting one provider through MCP by signing in or using an API key. Check which tools and free allowances your account includes. Where a provider allows keyless access, the optional skill can use it on a best-effort basis. You can start with one connection and stop there.
+You can [ask your assistant to help with setup](connect.md) or follow the manual steps in the guide. I recommend connecting one provider through MCP by signing in or using an API key. Check which tools and free allowances your account includes. Where a provider allows keyless access, the optional skill can use it on a best-effort basis. You can start with one connection and stop there.
 
 [Compare six providers](https://goolamabbas.github.io/separate-intelligence-and-search/#providers) · [Connect a provider](https://goolamabbas.github.io/separate-intelligence-and-search/#connect) · [Explore six discoveries](https://goolamabbas.github.io/separate-intelligence-and-search/#discover)
 

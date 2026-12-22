@@ -35,6 +35,13 @@ function walkHtml(dir) {
 }
 
 const errors = [];
+const setupGuide = fs.readFileSync(path.join(root, 'connect.md'), 'utf8');
+const inlineGuide = fs.readFileSync(path.join(siteDir, 'index.html'), 'utf8')
+  .match(/<script type="application\/json" id="connectionGuide">(.+?)<\/script>/s);
+if (fs.readFileSync(path.join(siteDir, 'connect.md'), 'utf8') !== setupGuide ||
+    !inlineGuide || JSON.parse(inlineGuide[1]) !== setupGuide) {
+  errors.push('Assistant setup instructions differ between connect.md, site and offline guide');
+}
 const htmlFiles = walkHtml(siteDir);
 const idsByFile = new Map();
 

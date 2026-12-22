@@ -2150,6 +2150,9 @@ footer {
   font: 16px/1.55 var(--sans);
   color: var(--muted);
 }
+.disclosure p {
+  margin: 10px 0 0;
+}
 .run-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2192,5 +2195,37 @@ footer {
   }
   .run-pair div {
     padding: 12px 16px;
+  }
+}
+
+#setupGuide summary {
+  font-size: 16px;
+}
+#setupText {
+  white-space: pre-wrap;
+  font: 16px/1.55 var(--sans);
+  margin-bottom: 16px;
+}
+#setupGuide button {
+  font-size: 15px;
+  padding: 10px 14px;
+}
+#setupGuide [role=status] {
+  margin-left: 8px;
+}
+#connectionRequest .copyblock {
+  background: #edf4ef;
+  font-size: 16px;
+}
+@media (max-width: 550px) {
+  #connect [data-switch="method"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #connect [data-switch="method"] button {
+    white-space: normal;
+    padding-inline: 5px;
+    font-size: 14px;
+    height: 100%;
   }
 }

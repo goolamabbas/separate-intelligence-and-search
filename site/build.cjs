@@ -9,6 +9,8 @@ const read = (name) => fs.readFileSync(path.join(__dirname, name), "utf8");
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(path.join(root, "assets"), path.join(out, "assets"), { recursive: true });
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
+const setupGuide = fs.readFileSync(path.join(root, "connect.md"), "utf8");
+fs.writeFileSync(path.join(out, "connect.md"), setupGuide);
 // A downloaded copy keeps the illustration, controls and all the reading paths.
 const story = read("story.html")
   .replaceAll("@VERSION@", SKILL_VERSION)
@@ -18,7 +20,8 @@ const story = read("story.html")
     "@IMAGE@",
     "data:image/webp;base64," + fs.readFileSync(path.join(root, "assets/brain-vs-eyes.webp"), "base64"),
   )
-  .replace("/* @JS@ */", () => read("story.js"));
+  .replace("/* @JS@ */", () => read("story.js"))
+  .replace("/* @CONNECT@ */", () => JSON.stringify(setupGuide).replaceAll("<", "\\u003c"));
 fs.writeFileSync(path.join(out, "index.html"), story);
 
 // Keep old bookmarks usable. Only fixed destinations may leave this site.

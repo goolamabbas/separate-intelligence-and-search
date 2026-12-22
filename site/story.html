@@ -1096,7 +1096,7 @@
             <small>Getting started</small>
             <h2>Start with one. <i>Add others when you need them.</i></h2>
             <p>
-              I’d start with a search provider you already use. When you connect it through MCP,
+              I’d start with a search provider you already use. You can ask your assistant to help you connect it or follow the steps yourself. When you connect it through MCP,
               I recommend signing in or using an API key. Your account may include enough free searches for what you need.
             </p>
             <p>
@@ -1126,7 +1126,7 @@
       </article>
       <article id="providers" class="leaf">
         <div class="leafnav">
-          <a href="#directory">← Provider directory</a><small>Provider guide · 20 December 2026</small>
+          <a href="#directory">← Provider directory</a><small>Provider guide</small>
         </div>
         <div class="profile-heading">
           <h2>What can I do with <i>the provider I have?</i></h2>
@@ -1150,22 +1150,36 @@
             <span id="setupLabel">Connect a provider</span><span class="setup-note" id="setupNote"></span>
           </summary>
           <p class="setup-hint" id="setupHint"></p>
+          <div class="row" role="group" aria-label="Setup method" data-switch="method">
+            <button>Ask your assistant</button>
+            <button>Connect it yourself</button>
+          </div>
           <div class="steps">
             <section>
-              <h3>1. Check the tools</h3>
+              <h3 id="toolsHeading">What you can use</h3>
               <div id="exaOptions">
                 <label for="bundle">Exa tools</label
                 ><select id="bundle">
                   <option>Search and fetch</option>
-                  <option selected>Search, fetch and advanced search</option>
-                  <option>All five tools, including paid Agent runs</option>
+                  <option>Search, fetch and advanced search</option>
+                  <option selected>All five tools (recommended)</option>
                 </select>
               </div>
               <div aria-live="polite" id="access"></div>
-              <div id="address"></div>
+              <div id="address" hidden></div>
               <p class="small" id="refs"></p>
             </section>
-            <section id="cli">
+            <section id="assistantSetup">
+              <h3>Copy this into your app</h3>
+              <p>I let my assistant handle the settings. I sign in myself. If your app can’t change its settings, choose “Connect it yourself” above.</p>
+              <div id="connectionRequest" aria-live="polite"></div>
+              <details id="setupGuide">
+                <summary>Read the instructions for your assistant</summary>
+                <div id="setupText"></div>
+                <button class="copier" type="button">Copy full instructions</button><span role="status"></span>
+              </details>
+            </section>
+            <section id="cli" hidden>
               <h3>2. Add the server</h3>
               <label for="app">Command-line app</label
               ><select id="app">
@@ -1192,8 +1206,10 @@
               </p>
             </section>
             <section>
-              <h3>4. See what your assistant can use</h3>
-              <p>Start a fresh chat. Ask this before running a search.</p>
+              <h3 id="verifyHeading">See what your assistant can use</h3>
+              <p>I always check what my assistant can actually use after connecting a provider.
+                If you use both a desktop app and a terminal, check each one separately.</p>
+              <p>Open a fresh chat and ask this before running a search.</p>
               <div id="checks"></div>
               <p id="expect"></p>
               <p>For your first search, ask for this provider by name. If your app shows which tools ran,
@@ -1217,8 +1233,9 @@
               each cost $0.70 before credits.
             </p>
             <p>
-              For <a href="https://exa.ai/docs/agent/connect/overview">Exa Connect</a>, choose
-              <strong>All five tools</strong> in the setup above and sign in. A run can include several
+              I recommend <strong>all five tools</strong> so you can try advanced search and use Exa Agent.
+              For partner data through <a href="https://exa.ai/docs/agent/connect/overview">Exa Connect</a>,
+              Exa lists the Developer plan or higher. A run can include several
               partner calls on top of Exa’s own charges. I capped each run at $1. The two runs together cost
               <strong>$0.86</strong>.
             </p>
@@ -1726,13 +1743,15 @@
         </div>
       </article>
     </main>
-    <aside class="shell disclosure" aria-label="Funding and last review">
-      I pay for my own usage and receive no payment from these providers. Including a provider here doesn’t
-      imply that I endorse it or that it endorses this guide. This guide reflects the capabilities and pricing
-      I could verify as of 20 December 2026. Things change, and I revisit them from time to time.
+    <aside class="shell disclosure" aria-label="Last update and funding">
+      <strong>Last updated <time datetime="2026-12-22">22 December 2026</time></strong>
+      <p>I pay for my own usage and receive no payment from these providers. Including a provider here doesn’t
+        imply that I endorse it or that it endorses this guide.</p>
+      <p>Features, prices and access can change. I revisit them from time to time.</p>
     </aside>
     <footer class="shell"><span>Yusuf Goolamabbas</span><a href="#home">Back to the beginning ↑</a></footer>
 
+    <script type="application/json" id="connectionGuide">/* @CONNECT@ */</script>
     <script>
       /* @JS@ */
     </script>
