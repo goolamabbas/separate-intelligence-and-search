@@ -329,7 +329,9 @@ features.forEach((tile) => {
       panel.querySelectorAll(selector).forEach((child, j) => (child.hidden = i !== j));
     }
     if (name === "company")
-      panel.querySelectorAll(".receipt > div").forEach((row, j) => row.classList.toggle("picked", i === j));
+      panel.querySelectorAll(".receipt").forEach((receipt) => {
+        receipt.querySelectorAll(":scope > div").forEach((row, j) => row.classList.toggle("picked", i === j));
+      });
   });
 });
 expand(null);
