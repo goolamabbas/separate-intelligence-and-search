@@ -16,7 +16,7 @@ Choose one source you already use. Check that your app can connect to the provid
 
 I wrote [multi-provider-research](https://github.com/goolamabbas/multi-provider-research) to help my assistant choose among the tools it can reach. It works with one connection or several.
 
-[Installation options](https://goolamabbas.github.io/separate-intelligence-and-search/#skill) · [Release v0.14.4](https://github.com/goolamabbas/multi-provider-research/releases/tag/v0.14.4)
+[Installation options](https://goolamabbas.github.io/separate-intelligence-and-search/#skill) · [Release v0.14.5](https://github.com/goolamabbas/multi-provider-research/releases/tag/v0.14.5)
 
 ## Research records
 
