@@ -1424,6 +1424,11 @@ footer {
   grid-area: demo;
   font: 21px/1.54 var(--ser);
 }
+#source-parallel .p-demo p + h3 {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
 .p-demo strong,
 .p-demo b {
   color: var(--teal);
