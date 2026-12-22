@@ -1178,7 +1178,8 @@ footer {
 .leaf h3 {
   margin-top: 32px;
 }
-.leaf .pair {
+.leaf .pair,
+#getting-started .pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
   background: var(--white);
@@ -1228,7 +1229,8 @@ footer {
   overflow-wrap: anywhere;
 }
 @media (max-width: 550px) {
-  .leaf .pair {
+  .leaf .pair,
+  #getting-started .pair {
     display: block;
   }
   .pair div + div {
