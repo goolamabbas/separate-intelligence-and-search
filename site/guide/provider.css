@@ -1,0 +1,51 @@
+.xguide{width:min(100%,880px)}
+.xguide h1{font-size:clamp(42px,5.45vw,72px)}
+.xguide p{max-width:68ch}
+.xguide #features{scroll-margin-top:20px;border-bottom:2px solid var(--ink)}
+.xguide #features>*{display:grid;grid-template-columns:1.72fr 1fr 20px;align-items:center;gap:16px;padding:15px 10px;line-height:1.38}
+.xguide #features>div{font-weight:700;border-bottom:2px solid var(--ink)}
+.xguide #features>a{border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.xguide #features>a:hover,.xguide #features>a:focus-visible{background:#e1ece4}
+.xguide #features b,.xguide #features a span:last-child{color:var(--green);font-weight:630}
+.xguide .actions{margin-bottom:26px}
+.xguide .fine{font-size:16px;color:#455e64}
+.xguide .sectionnav{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;font-weight:630;font-size:15px;margin-bottom:16px}
+.xguide .expense{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:24px;padding:19px 23px;border-left:4px solid #bc7327;background:#f6e9d2;margin:22px 0;font-size:16px}
+.xguide .expense b{font:normal 30px Georgia;display:block;margin-top:6px;color:#5b3f1c}
+.xguide .expense small{font-size:12px;color:#755126}
+.xguide .entry{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0;margin:0}
+.xguide .entry:last-child{border:none}
+.xguide .else{font-size:17px}
+.xguide #figures{scroll-margin-top:24px}
+.xguide .way{display:none}
+.xguide section+section{margin-top:34px}
+.xguide .prompt{border-color:#9cb4b1}
+.xguide details blockquote{font:17px/1.55 system-ui;letter-spacing:0;padding-left:1em;border-left:2px solid var(--line)}
+.xguide .prompt blockquote{font-size:21px}
+.xguide .sectionnav .refs{margin:0}
+.xguide .refs a{padding:6px 0}
+.xguide .prompt blockquote:has(+button){max-width:64ch}
+@media(max-width:625px){
+.xguide #features>*{grid-template-columns:1.42fr 1fr 13px;padding:13px 1px;gap:9px;font-size:15px}
+.xguide .expense{grid-template-columns:1fr;gap:10px;padding:15px}
+.xguide .entry{display:grid;gap:3px}
+.xguide .sectionnav small{font-size:12px}
+.xguide .prompt blockquote{font-size:19px}
+.xguide .prompt{padding-left:14px}
+.xguide .sectionnav a{font-size:14px}
+.xguide .row button{font-size:14px}
+}
+.xguide section:target .way{display:none}.xguide .sectionnav small{letter-spacing:.04em}
+.xguide dl{font-size:17px;margin:18px 0}
+.xguide dt{font-weight:650;color:var(--green);margin-top:14px}
+.xguide dd{margin:3px 0 0}
+.xguide pre{font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#fffdf7;padding:16px}
+.xguide details details{border-bottom:none;padding-bottom:0}
+.xguide .prompt [hidden]{display:none}
+.xguide .fall{max-width:430px;margin:24px auto;padding:20px;background:#e4ede7;border-radius:14px}
+.xguide .fall figcaption{font-size:16px}
+.xguide .answer .prompt{margin-top:0}
+.xguide .answer .prompt blockquote{font-size:19px}
+.xguide .answer .fine{margin-top:12px}
+.xguide .answer small+strong{margin-top:10px}
+.xguide h3[id]{scroll-margin-top:18px}

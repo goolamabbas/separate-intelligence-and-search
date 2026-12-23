@@ -1,0 +1,13 @@
+<script>tabs("scope", (i) => {
+  $("request").innerHTML = copy(
+    "Install the multi-provider-research skill for " +
+      (i ? "all my projects" : "this project only") +
+      " by following https://raw.githubusercontent.com/goolamabbas/multi-provider-research/main/install.md",
+    "Copy install request",
+  );
+});
+$("trial").innerHTML = copy(
+  "Use the multi-provider-research skill. Based on the search tools you can see in this chat, suggest three things I might not have thought to try. For each, tell me when it would be useful and whether it could cost me anything. If you’re unsure about access or pricing, say so. Don’t run any searches or spend anything yet.",
+  "Copy first question",
+);
+</script>

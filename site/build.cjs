@@ -11,18 +11,67 @@ fs.cpSync(path.join(root, "assets"), path.join(out, "assets"), { recursive: true
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
 const setupGuide = fs.readFileSync(path.join(root, "connect.md"), "utf8");
 fs.writeFileSync(path.join(out, "connect.md"), setupGuide);
-// A downloaded copy keeps the illustration, controls and all the reading paths.
-const story = read("story.html")
-  .replaceAll("@VERSION@", SKILL_VERSION)
-  .replaceAll("@BASE@", base)
-  .replace("/* @CSS@ */", () => read("story.css"))
-  .replaceAll(
-    "@IMAGE@",
-    "data:image/webp;base64," + fs.readFileSync(path.join(root, "assets/brain-vs-eyes.webp"), "base64"),
-  )
-  .replace("/* @JS@ */", () => read("story.js"))
-  .replace("/* @CONNECT@ */", () => JSON.stringify(setupGuide).replaceAll("<", "\\u003c"));
-fs.writeFileSync(path.join(out, "index.html"), story);
+// The order of these names is part of the old #connect/0 … #connect/5 contract.
+const providers = ["exa", "keenable", "parallel", "octen", "perplexity", "x"];
+const descriptions = {
+  index: "Choose the sources your AI assistant can reach. Explore six providers, connect one and decide who does the thinking.",
+  skill: "See how Codex chose two search services for one question. Try the optional multi-provider-research skill.",
+  connect: "Connect a search provider to your AI assistant and check which tools it can use.",
+  exa: "Explore library lending rules, specialist databases and earlier versions of web pages with Exa.",
+  keenable: "Check insurance exclusions, older information and museum visits with Keenable.",
+  octen: "Find presentation slides, compare photographs and check original filings with Octen.",
+  parallel: "Compare airfares, check product details and explore research with Parallel.",
+  perplexity: "Compare two plans for an evening in Singapore and see what Perplexity can work out for you.",
+  x: "Find original posts on X, follow replies and check when a conversation started.",
+};
+const evidence = git + "tree/main/evidence/six-discoveries-2026-12-20";
+const bookmarks = {
+  home: "#main", lenses: "#main", librarian: "#purpose", portable: "#podcast",
+  takeaway: "#discover", providers: "#discover", budget: "#discover",
+  "who-does-the-thinking": "#museums", "recorded-comparisons": evidence,
+  evidence, records: evidence, posts: "x.html#launch", past: "skill.html#python",
+  wide: evidence + "/03-search-fanout", passage: evidence + "/04-dynamic-highlights",
+  research: "perplexity.html#friday", partners: "exa.html#figures",
+  "financial-check": "exa.html#figures", baggage: "keenable.html#bags",
+  start: "connect.html", connect: "connect.html", skill: "skill.html",
+  "quick-install": "skill.html#install", "add-the-optional-research-skill": "skill.html",
+};
+providers.forEach((name, i) => {
+  bookmarks["source-" + name] = name + ".html";
+  bookmarks["connect/" + i] = "connect.html#" + name;
+});
+const guide = name => read("guide/" + name);
+const layout = guide("layout.html");
+const head = guide("head.html");
+for (const asset of ["reader.js", "style.css", "provider.css"]) {
+  fs.copyFileSync(path.join(__dirname, "guide", asset), path.join(out, asset));
+}
+fs.cpSync(path.join(__dirname, "guide/media"), out, { recursive: true });
+for (const [name, description] of Object.entries(descriptions)) {
+  const provider = providers.includes(name);
+  const title = provider ? "What can I do with " + (name === "x" ? "X" : name[0].toUpperCase()+name.slice(1)) + "?"
+    : {index: "Keep your AI. Upgrade how it searches.", skill: "Optional research skill", connect: "Connect a provider"}[name];
+  const file = name + ".html";
+  const extra = name === "skill" || name === "connect" ? guide(name + ".extra.html") : "";
+  const legacy = name === "index" ? `<script>
+    const bookmarks = ${JSON.stringify(bookmarks)};
+    function openBookmark() {
+      const key = location.hash.slice(1);
+      if (Object.hasOwn(bookmarks, key)) location.replace(bookmarks[key]);
+    }
+    window.addEventListener("hashchange", openBookmark);
+    openBookmark();
+  </script>` : "";
+  const html = head.replaceAll("@TITLE@", title).replaceAll("@DESCRIPTION@", description)
+    .replaceAll("@URL@", name === "index" ? base : base + file).replaceAll("@BASE@", base)
+    .replace("@PROVIDER_CSS@", provider ? '<link rel="stylesheet" href="provider.css">' : "")
+    + "</head><body>" + layout.replace("@DEFAULT@", provider ? "#" + name : "")
+      .replace("@CONTENT@", () => guide(file)).replace("@EXTRA@", () => extra + legacy)
+      .replaceAll("@VERSION@", SKILL_VERSION)
+      .replace("@CONNECT@", () => JSON.stringify(setupGuide).replaceAll("<", "\\u003c"))
+    + "</body></html>";
+  fs.writeFileSync(path.join(out, file), html);
+}
 
 // Keep old bookmarks usable. Only fixed destinations may leave this site.
 const budget = "run-a-deep-multi-source-investigation-with-a-budget-check";
@@ -63,7 +112,12 @@ for (const [slug, [defaultKey, keys = {}]] of Object.entries(routes)) {
   const dir = path.join(out, "guide", slug);
   fs.mkdirSync(dir, { recursive: true });
   const up = slug ? "../../" : "../";
-  const target = (k) => (k.startsWith(git) ? k : up + "index.html#" + k);
+  const target = (k) => {
+    const dest = bookmarks[k] || "#" + k;
+    if (k.startsWith(git)) return k;
+    if (dest.startsWith(git)) return dest;
+    return up + (dest.startsWith("#") ? "index.html" : "") + dest;
+  };
   if (["choosing-providers", "costs", "connecting-providers"].includes(slug)) {
     ["exa", "keenable", "parallel", "octen", "perplexity", "x"].forEach((name, i) => {
       keys[name] = slug === "connecting-providers" ? "connect/" + i : "source-" + name;

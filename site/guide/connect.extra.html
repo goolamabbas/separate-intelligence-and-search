@@ -1,0 +1,170 @@
+<script type="application/json" id="connectionGuide">@CONNECT@</script><script>const documentation={"Exa": "https://exa.ai/docs/reference/exa-mcp", "Keenable": "https://docs.keenable.ai/mcp-server", "Octen": "https://docs.octen.ai/integrations/octen-mcp-server", "Parallel": "https://docs.parallel.ai/integrations/mcp/quickstart", "Perplexity": "https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server", "X": "https://docs.x.com/tools/mcp"};const providers = [
+  [
+    "Exa",
+    "https://mcp.exa.ai/mcp",
+    "Exa uses the tools listed after <code>tools=</code>. <code>&amp;login</code> opens browser sign-in.",
+    "Choose the Exa team whose credits you want to use.",
+    "",
+  ],
+  [
+    "Keenable",
+    "https://api.keenable.ai/mcp-oauth",
+    "Search for pages and read known URLs. The <code>/mcp-oauth</code> address requests sign-in so you can use your account allowance.",
+    "Confirm which Keenable account will supply your allowance.",
+    "Look for search_web_pages and fetch_page_content.",
+  ],
+  [
+    "Parallel",
+    "https://mcp.parallel.ai/mcp?login",
+    "Search and read pages. Signing in with <code>?login</code> can also make paid research available. ",
+    "Choose the Parallel account to bill after included usage.",
+    "Look for web_search and web_fetch. Check whether web_research is also enabled.",
+  ],
+  [
+    "Octen",
+    "https://mcp.octen.ai/mcp?toolsets=search",
+    "The <code>search</code> group includes search and extraction. Broad searches can generate several billable queries.",
+    "On the consent page, check the Octen account and API key the connection will use.",
+    "Look for broad_search and extract.",
+  ],
+  [
+    "Perplexity",
+    "https://api.perplexity.ai/mcp",
+    "This connection offers search, page reading and provider-written answers. Research can incur additional model and tool charges. Perplexity uses separate API credits for these tools. You can buy credits without a paid app subscription. Pro and Max do not cover these calls.",
+    "Choose the API organisation to bill before approving access.",
+    "Look for perplexity_search and perplexity_context. Check which answer and research tools are enabled.",
+  ],
+  [
+    "X",
+    "https://api.x.com/mcp?read_only=true",
+    "The <code>read_only</code> setting excludes write tools. Reading posts can still spend X API credits. ",
+    "",
+    "Check that search is available and that posting and other write tools are absent.",
+  ],
+];
+// The legacy numbered setup links follow the original provider order.
+const providerTabs = all("#providerTabs a");
+let selectedProvider = 0;
+function panelId(index) {
+  return "source-" + providers[index][0].toLowerCase();
+}
+const apps = [
+  [
+    "codex mcp add NAME --url ",
+    "Codex normally saves this in your user configuration, available across projects.",
+    "If the browser doesn’t open, run <code>codex mcp login NAME</code>. Use <code>/mcp</code> in Codex to check the connection.",
+    "https://developers.openai.com/codex/mcp",
+  ],
+  [
+    "opencode mcp add NAME --url ",
+    "Run this in your project. OpenCode writes to the project configuration. Add <code>--global</code> before <code>--url</code> for all projects.",
+    "Open <code>/mcps</code> in OpenCode, select the server and sign in if prompted.",
+    "https://opencode.ai/docs/mcp-servers/",
+  ],
+  [
+    "cmd mcp add --transport http NAME ",
+    "Run this in your project. The default is private to you in that project. Insert <code>--scope user</code> before the server name for all projects.",
+    "Open <code>/mcp</code> in Command Code, choose the server and authenticate if prompted.",
+    "https://commandcode.ai/docs/mcp",
+  ],
+];
+const setupGuide = JSON.parse($("connectionGuide").textContent);
+let manual = false;
+function setup() {
+  let [name, url, intro, consent, expect] = providers[selectedProvider],
+    n = name.toLowerCase(),
+    isX = n === "x",
+    isExa = n === "exa";
+  $("assistantSetup").hidden = manual;
+  $("address").hidden = !manual;
+  $("cli").hidden = !manual || isX;
+  $("xroute").hidden = !manual || !isX;
+  $("toolsHeading").textContent = manual ? "1. Check the tools" : "What you can use";
+  $("verifyHeading").textContent = (manual ? "4. " : "") + "See what your assistant can use";
+  $("exaOptions").hidden = !isExa;
+  if (isExa) {
+    let b = $("bundle").selectedIndex;
+    let spec =
+      "web_search_exa,web_fetch_exa" +
+      (b ? ",web_search_advanced_exa" : "") +
+      (b === 2 ? ",agent_tools" : "");
+    url += "?tools=" + spec + "&login";
+    intro =
+      "<p>" +
+      [
+        "Find pages and read URLs. This selection leaves out advanced search and Agent.",
+        "Choose this if you want filters and targeted highlights without giving your assistant access to paid Agent runs.",
+        'I chose all five for the library and partner investigations. For the Sydney example, the middle option is enough. You can search, read pages, pick out relevant passages and ask Exa Agent to investigate a question for you.</p><p><b>Starting an Agent run costs money.</b> A request to ask first leaves Agent available. To keep Agent off, choose one of the first two options.</p><p>Exa lists <a href="https://exa.ai/pricing/">Developer or higher</a> for partner data through <a href="exa.html#partners">Exa Connect</a>. Each partner call costs extra.',
+      ][b] +
+      "</p>" + (manual ? "<p>" + intro + "</p>" : "");
+    expect =
+      "Look for " +
+      spec
+        .replace("agent_tools", "agent_run,agent_run_status")
+        .split(",")
+        .map((v) => "<code>" + v + "</code>")
+        .join(", ") +
+      ".";
+  }
+  $("setupLabel").textContent = "Connect " + name;
+  $("setupNote").textContent = "Ask your assistant or follow the steps";
+  $("setupHint").textContent = isX
+    ? "You’ll need an X developer account and a registered app for read-only access."
+    : "I recommend signing in to your " + name + " account or using an API key." +
+      (manual ? " These commands use a macOS or Linux shell." : "");
+  const docs = documentation[name];
+  const goal = isExa ? [
+    "Include only search and fetch.",
+    "Include search, fetch and advanced search. Leave out Agent.",
+    "Include search, fetch, advanced search and both Agent tools. Ask me before starting any Agent run or using Exa Connect.",
+  ][$("bundle").selectedIndex] : {
+    keenable: "I want to search and read pages using my account.",
+    parallel: "I want to search and read pages. Tell me whether paid research is available.",
+    octen: "Use the search tool group, including broad search and extraction.",
+    perplexity: "I want search and page reading. Tell me which answer and research tools are available.",
+    x: "Use my registered developer app for read-only access. Check that posting is unavailable.",
+  }[n];
+  const guideURL = new URL("connect.md", document.querySelector('link[rel="canonical"]').href);
+  const live = location.href.startsWith(new URL(".", guideURL).href);
+  const request = "Help me connect my " + name + " account to this app through MCP. " + goal +
+    "\n\nCheck for an existing connection and read the current instructions for this app and " + name + " (" + docs + "). " +
+    "Ask before making changes or spending money. Back up my settings and keep keys out of chat. Verify which tools this app can see without running a search.";
+  const shortRequest = live ? request + "\n\nFollow the setup guide at " + guideURL.href : request;
+  $("connectionRequest").innerHTML = copy(shortRequest, "Copy setup request");
+  $("setupText").textContent = request + "\n\n" + setupGuide;
+  $("setupGuide").open = false;
+  $("access").innerHTML = manual || isExa ? intro : ({
+    keenable: "Use your account allowance to find pages and read the ones you choose.",
+    parallel: "You can search and read pages. Signing in may also give you access to paid research.",
+    octen: "One broad search can send several queries. Each may cost money.",
+    perplexity: "You can ask for sources or a written answer. Perplexity uses separate API credits for these tools. You can buy credits without a paid app subscription. Pro and Max do not cover these calls.",
+    x: "Reading posts can use X API credits, even with read-only access.",
+  })[n];
+  $("address").innerHTML = copy(url, "Copy server address", true);
+  $("refs").innerHTML = link(docs, name + " MCP documentation ↗");
+  let [command, scope, signin, ref] = apps[$("app").selectedIndex];
+  $("setup").innerHTML = isX
+    ? ""
+    : "<p>" +
+      scope +
+      "</p>" +
+      copy(command.replace("NAME", n) + "'" + url + "'", "Copy command", true) +
+      '<p class="small">' +
+      link(ref, $("app").selectedOptions[0].text + " MCP instructions ↗") +
+      "</p>";
+  $("auth").innerHTML = isX ? "" : "<p>" + signin.replace("NAME", n) + " " + consent + "</p>";
+  $("checks").innerHTML = copy(
+    "Which " +
+      name +
+      " tools can you see in this chat? List their names and what each can do. Don’t run any tools or change settings.",
+  );
+  $("expect").innerHTML = expect;
+}
+tabs("method", (i) => {
+  manual = i === 1;
+  setup();
+});
+$("bundle").onchange = $("app").onchange = setup;
+
+function pick(){let n=providers.findIndex(a=>a[0].toLowerCase()===location.hash.slice(1));selectedProvider=n<0?0:n;for(const [i,t] of providerTabs.entries()){if(i===selectedProvider)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}setup();$('backlink').href=providers[selectedProvider][0].toLowerCase()+'.html';$('backlink').textContent='See what I tried with '+providers[selectedProvider][0]+' →'}pick();window.addEventListener('hashchange',pick);
+</script>
