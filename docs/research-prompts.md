@@ -244,7 +244,7 @@ Choose a [hosted MCP connection](connecting-providers.md#choose-an-access-route)
 - **Travel check (UK ETA & EU ETIAS — `774 ms`, `$0.007`, `7.9 KB`):** Exa estimated `0.88` for a UK ETA fee of at least £20. A direct check of `gov.uk/eta` confirmed **£20**. Other estimates covered UK ETA required (`1.00`), airside transit exempt (`0.94`) and EU ETIAS enforced (`0.18`). Source completeness scored `1.96/3`. In the same check, a Keenable `pro` search led with an undated `europa.eu` page saying *"starting from the last quarter of this year."*
 - **4-tool shortlist (`$0.028` across 32 pages):** The screening rule passed Playwright (`1.00 / 1.00 / 2.82`) and Crawl4AI (`1.00 / 1.00 / 2.00`, borderline maturity). It excluded Lightpanda for its AGPL-3.0 license (`0.00` for permissive licensing) and PhantomJS for being archived (`0.00` for maintenance).
 
-**With the optional [multi-provider-research skill](#using-the-optional-routing-skill) (`v0.14.9`)** you can omit the tool name and describe the check in plain English.
+**With the optional [multi-provider-research skill](#using-the-optional-routing-skill) (`v0.15.0`)** you can omit the tool name and describe the check in plain English.
 
 ### Screen a shortlist with probability thresholds
 
