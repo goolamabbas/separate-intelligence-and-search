@@ -1,0 +1,74 @@
+<article><small>Getting started</small><h1>Connect one provider</h1>
+<p>First, ask your assistant “Can I add a custom MCP server in this app? Where would I do that?” Look for that setting before opening a provider account. If you already have an account, choose the provider below. A built-in connector may offer fewer tools. Check the account and price before approving a call.</p><nav id="providerTabs" class="rail"><a id="exa" href="#exa">Exa</a><a id="keenable" href="#keenable">Keenable</a><a id="parallel" href="#parallel">Parallel</a><a id="octen" href="#octen">Octen</a><a id="perplexity" href="#perplexity">Perplexity</a><a id="x" href="#x">X</a></nav><div id="connect">
+          <h2>
+            <span id="setupLabel">Connect a provider</span><span class="setup-note" id="setupNote"></span>
+          </h2>
+          <p class="setup-hint" id="setupHint"></p>
+          <div class="row" role="group" aria-label="Setup method" data-switch="method">
+            <button>Ask your assistant</button>
+            <button>Connect it yourself</button>
+          </div>
+          <div class="steps">
+            <section>
+              <h3 id="toolsHeading">What you can use</h3>
+              <div id="exaOptions">
+                <label for="bundle">Exa tools</label
+                ><select id="bundle">
+                  <option>Search and fetch</option>
+                  <option>Search, fetch and advanced search</option>
+                  <option selected>All five tools (recommended)</option>
+                </select>
+              </div>
+              <div aria-live="polite" id="access"></div>
+              <div id="address" hidden></div>
+              <p class="small" id="refs"></p>
+            </section>
+            <section id="assistantSetup">
+              <h3>Copy this into your app</h3>
+              <p>I let my assistant handle the settings. I sign in myself. If your app can’t change its settings, choose “Connect it yourself” above.</p>
+              <div id="connectionRequest" aria-live="polite"></div>
+              <details id="setupGuide">
+                <summary>Read the instructions for your assistant</summary>
+                <div id="setupText"></div>
+                <button class="copier" type="button">Copy full instructions</button><span role="status"></span>
+              </details>
+            </section>
+            <section id="cli" hidden>
+              <h3>2. Add the server</h3>
+              <label for="app">Command-line app</label
+              ><select id="app">
+                <option>Codex</option>
+                <option>OpenCode</option>
+                <option>Command Code</option>
+              </select>
+              <div id="setup" aria-live="polite"></div>
+              <h3>3. Sign in</h3>
+              <div id="auth"></div>
+            </section>
+            <section id="xroute" hidden>
+              <h3>2. Connect your X app</h3>
+              <p>
+                X requires a registered developer app. A server address alone won’t complete sign-in. Choose a
+                client that accepts a pre-registered OAuth client ID or follow X’s instructions for the local
+                <code>xurl mcp</code> bridge.
+              </p>
+              <p><a href="https://docs.x.com/tools/mcp">Follow X’s setup for your client ↗</a></p>
+              <h3>3. Review the permissions</h3>
+              <p>
+                Use a separate X developer app for each client. Signing in elsewhere with the same app can
+                revoke the first connection. Confirm read-only access and check your developer billing limits.
+              </p>
+            </section>
+            <section>
+              <h3 id="verifyHeading">See what your assistant can use</h3>
+              <p>I always check what my assistant can actually use after connecting a provider.
+                If you use both a desktop app and a terminal, check each one separately.</p>
+              <p>Open a fresh chat and ask this before running a search.</p>
+              <div id="checks"></div>
+              <p id="expect"></p>
+              <p>For your first search, ask for this provider by name. If your app shows which tools ran,
+                check that your assistant used it. Then follow one result back to the original source.</p>
+            </section>
+          </div>
+        </div>
+<p><a id="backlink"></a></p><a href="skill.html">Explore the optional skill →</a></article>

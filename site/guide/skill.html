@@ -1,0 +1,109 @@
+<article><small>Optional · @VERSION@</small><h1>How does my assistant choose?</h1><p class="intro">You can ask for any connected tool by name. What if you don’t know which one to ask for?</p><a href="#install">Skip to installation ↓</a>
+<section id="sense">
+<h2>One question about Octen</h2>
+            <p>
+              Once I’d connected a few search providers, I kept losing track of what each could do.
+              I wrote <strong>multi-provider-research</strong>, an optional skill that gives my assistant
+              instructions for choosing and using the search tools I’ve connected.
+            </p>
+            <p>
+              I wanted to see whether Codex would use the skill on its own and combine two providers
+              if that would help answer my question.
+            </p>
+            <p>
+              I tried this with Octen Sense, a service that lets you ask questions about what a camera sees.
+              I wanted to know whether Octen charged each time I asked a follow-up question.
+              Here’s the question I gave Codex.
+            </p>
+            <blockquote>
+              I'm trying to understand how Octen's pricing documentation changed during December 2026. Could someone reading it on 9 December have established whether follow-up questions to its Sense API were billable? What about 21 December? Show me the evidence supporting your conclusions.
+            </blockquote>
+            <p>
+              I also asked Codex to use the start of each day in UTC, cite its sources and stay within
+              a limit on searches and page reads. I didn’t ask it to use the skill or tell it which
+              search providers to use.
+            </p>
+            <p>
+              Codex read the skill and chose two providers. It used <strong>Keenable</strong> to search
+              for Octen’s documentation as it appeared on each date. That gave Codex the web addresses
+              of the pages to check.
+            </p>
+            <p>
+              Codex then gave <strong>Perplexity</strong> those addresses and asked for saved copies
+              of the pages for each date. Codex compared the wording on the two copies of the pricing page.
+            </p>
+            <div class="pair">
+              <div>
+                <small>9 December 2026</small>
+                <b>No mention of Sense</b>
+                <p>I couldn’t tell from the pricing page whether I’d pay for a follow-up.</p>
+              </div>
+              <div>
+                <small>21 December 2026</small>
+                <b>Follow-ups were billable</b>
+                <p>The page listed a price of $7 per 1,000 successful responses, including answers to follow-up questions.</p>
+              </div>
+            </div>
+            <p>
+              I could see what had changed on the pricing page. I still couldn’t tell when Octen
+              started charging for follow-ups.
+            </p>
+            <p>
+              What I found useful was that I could ask about Octen without knowing that Keenable
+              could find older pages or that Perplexity could retrieve them. Codex worked that out
+              in this chat. You can also use the skill with just one provider.
+            </p>
+            </section>
+<p>This was one earlier run with Codex. I haven’t established that the current version will make the same choice in every app. Would I install the skill just to compare two dates? If I already knew the page address and had Perplexity connected, I’d try asking for both copies myself. Here’s how that worked in an earlier check.</p>
+<section id="python">
+<h2>What did “latest” mean in an old tutorial?</h2>
+<p>Codex asked Perplexity Context for the same Python downloads page twice. I wanted to know what someone following an old tutorial would have seen.</p>
+<div class="flip"><div class="row" role="group" aria-label="Copy of the page"><button aria-pressed="true">By 30 June 2025</button><button aria-pressed="false">20 December 2026</button></div><div aria-live="polite"><div class="answer"><strong>Python 3.13.5</strong>3.14 was still a future release.</div><div class="answer" hidden><strong>Python 3.15.3</strong>The page pointed to a release dated 8 December 2026.</div></div></div>
+<div class="refs"><a href="https://www.python.org/downloads/release/python-3135/">Earlier release ↗</a><a href="https://www.python.org/downloads/">Downloads today ↗</a></div></section>
+<section id="install">
+<h2>Install the optional skill</h2>
+<p>Connect a provider first. A skill adds instructions. It doesn’t create an account, grant access or pay for searches.</p><p class="fine"><a href="https://github.com/goolamabbas/multi-provider-research/blob/@VERSION@/skills/multi-provider-research/SKILL.md">View the source on GitHub ↗</a></p>
+<section class="install">
+          <h3>Ask your assistant to install it</h3>
+          <p>
+            For an app that can install local skills, choose where you want it available. Paste the request
+            into that app.
+          </p>
+          <div class="row" role="group" aria-label="Installation scope" data-switch="scope">
+            <button>This project</button><button>All my projects</button>
+          </div>
+          <div id="request" aria-live="polite"></div>
+          <p class="small">
+            This uses the latest stable release in the current app.
+            <a href="https://github.com/goolamabbas/multi-provider-research/blob/main/install.md"
+              >Read the installation instructions ↗</a
+            >
+          </p>
+        </section>
+        <h3>Does your app accept a skill ZIP?</h3>
+        <p>Upload this file directly in your app’s skills menu and enable the skill.</p>
+        <div class="links">
+          <a
+            class="btn primary"
+            href="https://github.com/goolamabbas/multi-provider-research/releases/download/@VERSION@/multi-provider-research-@VERSION@.zip"
+            >Download @VERSION@ ZIP ↓</a
+          ><a
+            href="https://github.com/goolamabbas/multi-provider-research/releases/download/@VERSION@/SHA256SUMS"
+            >Checksums ↗</a
+          ><a href="https://github.com/goolamabbas/multi-provider-research#manual-installation"
+            >Manual setup ↗</a
+          >
+        </div>
+        <h3>What can you do with what you already have?</h3>
+        <p>Once you’ve installed the skill, try this in a fresh chat.</p>
+        <div id="trial"></div>
+        <p>
+          If the skill is missing, check that you enabled it in the right project. If a provider is missing,
+          check the <a href="connect.html">connection</a>. The skill supplies instructions. Accounts, permissions
+          and spending limits stay with your app and providers.
+        </p>
+        <p>
+          I wrote the skill because I kept losing track of what my search providers could do.
+          Now I can ask my assistant to suggest a tool for the job.
+        </p>
+        </section><a href="connect.html">Connect a provider →</a></article>

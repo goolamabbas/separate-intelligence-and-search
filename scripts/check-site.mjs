@@ -36,7 +36,7 @@ function walkHtml(dir) {
 
 const errors = [];
 const setupGuide = fs.readFileSync(path.join(root, 'connect.md'), 'utf8');
-const inlineGuide = fs.readFileSync(path.join(siteDir, 'index.html'), 'utf8')
+const inlineGuide = fs.readFileSync(path.join(siteDir, 'connect.html'), 'utf8')
   .match(/<script type="application\/json" id="connectionGuide">(.+?)<\/script>/s);
 if (fs.readFileSync(path.join(siteDir, 'connect.md'), 'utf8') !== setupGuide ||
     !inlineGuide || JSON.parse(inlineGuide[1]) !== setupGuide) {
@@ -122,7 +122,7 @@ const shorthandRe = /\b(Step\s*0?[12]|Card\s*0?[1-4]|Brief\s*[1-4]|Phase\s*[AB])
 const sourceFiles = [
   path.join(root, 'README.md'),
   path.join(root, 'site/build.cjs'),
-  path.join(root, 'site/home-data.cjs'), path.join(root,'site/story.html'), path.join(root,'site/story.js'),
+  path.join(root, 'site/home-data.cjs'), ...htmlFiles.filter(f=>!retiredRelPaths.has(path.relative(siteDir,f))), path.join(siteDir,'reader.js'),
   ...fs.readdirSync(path.join(root, 'docs')).filter((n) => n.endsWith('.md')).map((n) => path.join(root, 'docs', n)),
 ];
 for (const sf of sourceFiles) {
@@ -137,8 +137,33 @@ for (const sf of sourceFiles) {
 
 // 6. Story, discoveries, sources, release links and old bookmarks.
 const indexHtml = fs.readFileSync(path.join(siteDir,'index.html'),'utf8');
-for (const id of ['home','lenses','librarian','thinking','portable','takeaway','discover','connect','skill','providers','evidence','financial-check','posts','past','wide','passage','research','partners','source-exa','source-parallel','source-keenable','source-octen','source-perplexity','source-x']) {
-  if(!idsByFile.get(path.join(siteDir,'index.html')).has(id)) errors.push('Missing story destination '+id);
+const bookmarks = JSON.parse(indexHtml.match(/const bookmarks = (.*);/)[1]);
+function checkDestination(dir, url) {
+  if (url.startsWith('https://github.com/goolamabbas/separate-intelligence-and-search/')) return;
+  const [file, key] = url.split('#');
+  const ids = idsByFile.get(path.resolve(dir, file || 'index.html'));
+  if (!ids || (key && !ids.has(key))) errors.push('Bad bookmark '+url);
+}
+for (const dest of Object.values(bookmarks)) checkDestination(siteDir, dest);
+for (const id of ['launch','thinking','tokyo','podcast','museums','history','purpose','discover','directory','getting-started','optional-skill']) {
+  checkDestination(siteDir, '#'+id);
+}
+for (const name of ['exa','keenable','octen','parallel','perplexity','x']) {
+  checkDestination(siteDir, name+'.html#features');
+  checkDestination(siteDir, 'connect.html#'+name);
+  if (bookmarks['source-'+name] !== name+'.html') errors.push('Missing provider route '+name);
+}
+for (const file of htmlFiles) {
+  if (retiredRelPaths.has(path.relative(siteDir,file))) continue;
+  const html = fs.readFileSync(file,'utf8');
+  const canonical = baseUrl + (path.basename(file)==='index.html' ? '' : path.basename(file));
+  if (!html.includes('rel="canonical" href="'+canonical+'"') ||
+      !html.includes('property="og:url" content="'+canonical+'"')) errors.push('Wrong share URL '+file);
+  for (const field of ['title', 'description', 'image', 'image:alt']) {
+    const og = html.match(new RegExp('property="og:'+field+'"\\s+content="([^"]+)"'))?.[1];
+    if (!og || !html.includes('name="twitter:'+field+'" content="'+og+'"')) errors.push('Preview mismatch '+field+' in '+file);
+  }
+  if (/Private preview|localhost:|127[.]0[.]0[.]1:|noindex|@(BASE|URL|VERSION|IMAGE|JS|CSS|CONNECT|CONTENT|EXTRA)@/i.test(html)) errors.push('Private or unresolved content '+file);
 }
 const collection = 'six-discoveries-2026-12-20';
 const evidenceRoot = path.join(root,'evidence',collection);
@@ -147,18 +172,14 @@ const folders = fs.readdirSync(evidenceRoot).filter(n=>/^0[1-6]-/.test(n));
 if(folders.length!==6 || indexHtml.includes('id="records"')) errors.push('Check the six discoveries and retired records page');
 for(const name of ['', ...folders]){
   const folder = path.join(evidenceRoot,name);
-  if(!fs.existsSync(path.join(folder,'README.md')) || !indexHtml.includes('href="'+evidenceUrl+(name?'/'+name:'')+'"'))errors.push('Missing evidence link or notes '+name);
+  if(!fs.existsSync(path.join(folder,'README.md')) || bookmarks.evidence !== evidenceUrl)errors.push('Missing evidence link or notes '+name);
   if(name) JSON.parse(fs.readFileSync(path.join(folder,'record.json'),'utf8'));
 }
 for(const rel of retiredRelPaths){
   const page=path.join(siteDir,rel);
   if(!fs.existsSync(page)){errors.push('Missing bookmark '+rel);continue;}
   const map=JSON.parse(fs.readFileSync(page,'utf8').match(/const routes=(.*);/)[1]);
-  for(const dest of Object.values(map)){
-    if(dest.startsWith('https://github.com/goolamabbas/separate-intelligence-and-search/'))continue;
-    const [file,key]=dest.split('#');
-    if(!idsByFile.get(path.resolve(path.dirname(page),file))?.has(key.split('/')[0]))errors.push('Bad bookmark '+dest);
-  }
+  for(const dest of Object.values(map)) checkDestination(path.dirname(page), dest);
 }
 if(/@(BASE|VERSION|IMAGE|JS|CSS)@/.test(indexHtml))errors.push('Unresolved template marker');
 if(!fs.existsSync(path.join(siteDir,'assets/og-card.png')))errors.push('Missing social card');
@@ -184,7 +205,7 @@ for (const f of htmlFiles) {
 const retiredTermRe = /\b(Level\s+[12]|Grok\s+Bot|harness-neutral)\b/gi;
 const driftFiles = [
   path.join(root, 'README.md'),
-  path.join(root, 'site/home-data.cjs'), path.join(root,'site/story.html'), path.join(root,'site/story.js'),
+  path.join(root, 'site/home-data.cjs'), ...htmlFiles.filter(f=>!retiredRelPaths.has(path.relative(siteDir,f))), path.join(siteDir,'reader.js'),
   ...fs.readdirSync(path.join(root, 'site')).filter((n) => n.startsWith('build') && n.endsWith('.cjs') && n !== 'build-retired-pages.cjs').map((n) => path.join(root, 'site', n)),
   ...fs.readdirSync(path.join(root, 'docs')).filter((n) => n.endsWith('.md')).map((n) => path.join(root, 'docs', n)),
 ];
@@ -209,7 +230,7 @@ if (!homeH1 || !homeTitle || !homeOgTitle || normHeading(homeH1) !== normHeading
 const { createRequire } = await import('node:module');
 const requireCjs = createRequire(import.meta.url);
 const { SKILL_VERSION } = requireCjs(path.join(root, 'site', 'home-data.cjs'));
-if(!indexHtml.includes('/download/'+SKILL_VERSION+'/multi-provider-research-'+SKILL_VERSION+'.zip'))errors.push('Incorrect skill ZIP');
+if(!fs.readFileSync(path.join(siteDir,'skill.html'),'utf8').includes('/download/'+SKILL_VERSION+'/multi-provider-research-'+SKILL_VERSION+'.zip'))errors.push('Incorrect skill ZIP');
 for (const relDoc of ['README.md', 'docs/README.md', 'docs/research-prompts.md']) {
   const txt = fs.readFileSync(path.join(root, relDoc), 'utf8');
   if (!txt.includes(SKILL_VERSION)) {
