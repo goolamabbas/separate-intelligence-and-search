@@ -16,7 +16,7 @@ You can [ask your assistant to help with setup](connect.md) or follow the manual
 
 I wrote [multi-provider-research](https://github.com/goolamabbas/multi-provider-research) to help my assistant choose among the tools it can reach. It works with one connection or several.
 
-[Installation options](https://goolamabbas.github.io/separate-intelligence-and-search/#skill) · [Release v0.16.2](https://github.com/goolamabbas/multi-provider-research/releases/tag/v0.16.2)
+[Installation options](https://goolamabbas.github.io/separate-intelligence-and-search/#skill) · [Release v0.16.3](https://github.com/goolamabbas/multi-provider-research/releases/tag/v0.16.3)
 
 ## Research records
 
