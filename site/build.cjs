@@ -21,7 +21,7 @@ const descriptions = {
   keenable: "Check insurance exclusions, older information and museum visits with Keenable.",
   octen: "Find presentation slides, compare photographs and check original filings with Octen.",
   parallel: "Compare airfares, check product details and explore research with Parallel.",
-  perplexity: "Compare two plans for an evening in Singapore and see what Perplexity can work out for you.",
+  perplexity: "Check whether you can reuse a museum image and compare two ways to plan an evening in Singapore with Perplexity.",
   x: "Find original posts on X, follow replies and check when a conversation started.",
 };
 const evidence = git + "tree/main/evidence/six-discoveries-2026-12-20";
