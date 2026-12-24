@@ -45,8 +45,21 @@
 <p>I wanted to find a story about music bringing back memories for someone with dementia. I added a complication. Neither music nor dementia could appear in the episode title.</p>
 <div class="prompt"><small>What I asked Codex</small><blockquote>Use Exa to find an English-language podcast before 2025 where someone describes music bringing back memories for someone with dementia. Neither music nor dementia should appear in the title. Check the passage with the publisher and tell me whether the song is named.</blockquote><button class="copier">Copy question</button> <span role="status"></span></div>
 <p>Codex used Exa’s web search and page reading tools and found <a href="https://www.abc.net.au/listen/programs/allinthemind/playing-for-time/7271454">Playing for time ↗</a> from ABC Radio National. The passage described a woman responding to familiar music. It didn’t name a song.</p>
-<div class="expense"><div><small>Exa reported</small><b>$0.032</b></div><div>Four searches and four page reads across three reading requests.</div></div><h3>What if I ask Exa to look inside a podcast database?</h3>
-       <p>Through <b>Exa Connect</b>, I could ask Agent to consult a specialist database called Particle. In a separate test I asked it to start there and check the story against the publisher’s transcript.</p>
+<div class="expense"><div><small>Exa reported</small><b>$0.032</b></div><div>Four searches and four page reads across three reading requests.</div></div><h3 id="consult">If I give Exa Agent access to a database, will it use it?</h3>
+<p>I used <b>Exa Connect</b> to give Agent access to Particle, a podcast database. Then I asked about music and memory. When I checked Exa’s usage report, I found <b>zero Particle lookups</b>.</p>
+<p>I tried again. This time I added the second paragraph below.</p>
+<div class="prompt"><small>My second request to Exa Agent</small><blockquote style="white-space:pre-line">Find an English-language podcast published before 2025 in which someone describes how familiar music brought back memories for a person with dementia. Neither music nor dementia should appear in the episode title. Show me the relevant passage from the transcript and where I can listen.
+
+Please explicitly consult Particle through Exa Connect for this question. Identify which findings came from Particle, distinguish any web sources, and say if you could not obtain a result from Particle.</blockquote><button class="copier">Copy question</button> <span role="status"></span></div>
+<p>This time Exa reported <b>seven Particle lookups and two web searches</b>. Agent found a 7NEWS bulletin I’d missed. At 10:43 in the <a href="https://exa.ai/library/podcast/4459378jmvz/episode/qdtm2dlfr0m">transcript ↗</a>, someone agreed that the music took them back. They didn’t say <em>what</em> they remembered in that exchange.</p>
+<details><summary>Did Agent use the other databases I selected?</summary><div>
+<p>I gave Agent access to a database for each of four questions. I chose Particle for podcasts, Financial Datasets for company figures and Fiber for two questions about hiring and the company itself. Exa recorded no database lookups in any of the four runs.</p>
+<p>I repeated three of those questions, one per database. I asked Agent to consult the database and explain what it contributed. Exa recorded a lookup in all three runs. I didn’t repeat the vacancy question because Fiber through Exa Connect only provides company information.</p>
+<p>That’s one repeat per database. I changed two things together. I asked Agent to use the database and to explain where the evidence came from.</p></div></details>
+<p>If a particular source matters to me, I now name it in my question and ask my assistant to check Exa’s usage report.</p>
+<div class="expense"><div><small>Podcast comparison</small><b>$0.2691</b></div><div>Exa reported $0.0797 for the first run and $0.1894 for the second, including $0.105 for Particle.</div></div>
+<h3>What could I check in the publisher’s transcript?</h3>
+<p>In a separate test I asked Agent to start with Particle and check the story against the publisher’s transcript.</p>
        <p>Agent came back with a 2024 episode of TED Talks Daily called <i>Can AI preserve your most precious memories?</i> The title gave me little reason to expect a story about music.</p>
        <p>In <a href="https://www.ted.com/talks/pau_aleikum_garcia_can_ai_preserve_your_most_precious_memories/transcript">TED’s transcript</a>, Pau Aleikum Garcia described a social worker using music and old photographs to bring back memories. I couldn’t identify a specific recording.</p>
        <p>Agent credited <a href="https://exa.ai/library/podcast/4l27dvnhlvb/episode/4dj0dd62wty">Particle’s transcript</a> for the lead. Exa recorded one Particle lookup and six web searches. I could verify the story in TED’s transcript. I couldn’t tell from the usage report which source supplied the passage.</p>
@@ -66,7 +79,17 @@
        </tbody></table>
 <p>All six figures matched <a href="https://www.fastretailing.com/eng/ir/financial/past_5yrs.html">Fast Retailing’s published results ↗</a>.</p>
 <p>I asked Exa whether I could tell which figures came from Financial Datasets. Exa confirmed that its report shows which database it consulted and what the lookup cost. It doesn’t identify the source of each figure.</p>
-<div class="expense"><div><small>Exa reported</small><b>$0.034</b></div><div>The database lookup cost $0.01 and Exa Agent’s work cost $0.024. I didn’t have to buy a separate pack of credits from Financial Datasets.</div></div></div>
+<div class="expense"><div><small>Exa reported</small><b>$0.034</b></div><div>The database lookup cost $0.01 and Exa Agent’s work cost $0.024. I didn’t have to buy a separate pack of credits from Financial Datasets.</div></div>
+<h3 id="ordinary-figures">Did I need a database to find those six figures?</h3>
+<p>I tried Exa’s ordinary web search. All six figures were together in one table in Fast Retailing’s <a href="https://www.fastretailing.com/eng/ir/library/pdf/yearendreport202608_eng.pdf">year-end report ↗</a>, under “Financial Highlights”. The report was the second result.</p>
+<p>I repeated that search with the same words and added an explanation of what I wanted, which Exa calls a <b>search objective</b>. The same report came first. I could already get the figures either way.</p>
+<details><summary>What stayed the same, and what did I add?</summary><div>
+<p>I asked Exa for ten results each time using these search words.</p>
+<blockquote>site:fastretailing.com Consolidated financial results year ended August 31 2026 October 2026 revenue operating profit millions yen</blockquote>
+<p>For the second search I added this objective.</p>
+<blockquote>Find Fast Retailing’s consolidated annual revenue and operating profit in millions of yen for the three fiscal years ended August 2024 through 2026. Prioritise the issuer’s financial tables and final results with exact figures, dates and units. Exclude forecasts, interim periods and segment-only figures.</blockquote></div></details>
+<p>If I just wanted the figures, I’d start with the company’s own report. I’d ask for Financial Datasets by name if I wanted to check what <em>that database</em> had on the Tokyo listing.</p>
+<div class="expense"><div><small>Two web searches</small><b>$0.014</b></div><div>Exa reported $0.007 for each search. The table appeared in the text Exa returned.</div></div></div>
 <div class="refs"><a href="https://exa.ai/docs/agent/connect/financialdatasets">Financial Datasets via Exa ↗</a></div>
 <details><summary>Do I get everything the original database offers?</summary><div>
 <p>Not always. I asked Exa Agent to use Fiber to find individual job openings at Exa. I got a summary of the company’s hiring activity and a link to its careers page. I didn’t get any job listings.</p>
@@ -95,6 +118,7 @@
 <details><summary>What did I ask Codex?</summary><div>
 <div class="prompt"><small>Performance</small><blockquote>Use Exa to check the Sydney Opera House rules. I’m coming straight from the airport to a performance. Can I bring a large suitcase or will I need to store it somewhere?</blockquote><button class="copier">Copy question</button> <span role="status"></span></div>
 <div class="prompt"><small>Stair-Free Tour</small><blockquote>I&#x27;m going on the Stair-Free Tour at the Sydney Opera House. I&#x27;ll be coming straight from the airport with a suitcase. Can I leave it there during the tour? Show me the original wording that supports your answer.</blockquote><button class="copier">Copy question</button> <span role="status"></span></div></div></details>
+<div class="expense"><div><small>Two ticket questions</small><b>$0.029</b></div><div>The performance question cost $0.022 for three searches and a page read. The tour question cost $0.007 for one search.</div></div>
 <details><summary>What did Codex send to Exa for the performance?</summary><div>
 <p>Codex gave Exa these search words.</p><blockquote>site:sydneyoperahouse.com luggage suitcases cloaking storage circular quay performances</blockquote>
 <p>It also explained what I needed. Exa calls this the search objective.</p><blockquote>Find official visitor rules for large suitcases and recommended storage</blockquote></div></details>
@@ -103,7 +127,16 @@
 <p>I then tried each objective twice.</p><blockquote>One visitor cannot use stairs. Prioritize the official guided tour page explaining a step-free route, booking and when it runs. Exclude third-party travel guides.</blockquote>
 <p>The Stair-Free Tour came first both times.</p><blockquote>I have tickets to a performance and a large suitcase straight from the airport. Prioritize official baggage rules and where to store it. Exclude third-party travel guides.</blockquote>
 <p>Safety and security came first both times. Exa reported $0.035 for five searches. I estimate another $0.003 for reading the pages.</p></div></details>
-<div class="expense"><div><small>Combined cost</small><b>$0.029</b></div><div>The performance question cost $0.022 for three searches and a page read. The tour question cost $0.007 for one search.</div></div>
+<h3 id="preference">How would I ask about my suitcase now?</h3>
+<p>Instead of saying “avoid travel blogs”, I’d ask for the Opera House’s own rules. Then I’d give my assistant one more job.</p>
+<div class="prompt"><small>A question to try</small><blockquote>I’m going straight from the airport to a performance at the Sydney Opera House with a large suitcase. Use Exa to find the Opera House’s own cloakroom rules. Before you answer, check that the rule applies to a performance ticket and show me who decides whether to accept my suitcase.</blockquote><button class="copier">Copy question</button> <span role="status"></span></div>
+<p>Exa could find the right page and my assistant could still quote the rule for the wrong ticket. That’s why I ask it to check.</p>
+<details><summary>What happened when I changed the wording in the podcast search?</summary><div>
+<p>I tried five searches twice, keeping the search words the same in each pair. In one version I asked Exa to exclude episode titles containing “music” or “dementia”. In the other I described what I hoped to find.</p>
+<blockquote>Prefer episodes with a title about a different subject, where the relevant story comes up during the conversation.</blockquote>
+<p>Of 50 result titles in each version, 23 contained at least one of those words with the exclusion and 17 with the preference. Some results weren’t episodes. I’d still ask my assistant to check the episode title itself.</p>
+<p>Those ten searches cost $0.07 in total at $0.007 each.</p></div></details>
+
 <div class="sectionnav">
 <div class="refs"><a href="https://exa.ai/docs/search/best-practices">Exa search advice ↗</a><a href="https://exa.ai/docs/admin/pricing">Pricing ↗</a></div><a href="#features">Exa index ↑</a></div></section>
 <section id="start">
