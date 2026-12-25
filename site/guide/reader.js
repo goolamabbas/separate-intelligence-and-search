@@ -72,3 +72,32 @@ if(show){
  move(0)
  document.querySelectorAll('#slides .photo + .flip button').forEach((b,i)=>b.addEventListener('click',()=>move(i)))
 }
+
+// The Perplexity examples replay saved answers. Keep earlier bookmarks usable.
+if (document.querySelector('article.perplexity')) {
+  function revealExample() {
+    const id = location.hash.slice(1)
+    const target = $(id === 'start' ? 'setup' : id)
+    if (!target?.matches('details')) return
+    target.open = true
+    target.querySelector('summary').focus({preventScroll:true})
+    target.scrollIntoView()
+  }
+  window.addEventListener('hashchange', revealExample)
+  window.addEventListener('load', revealExample)
+  for (const a of all('.perplexity a[href^="#"]')) {
+    a.addEventListener('click', () => {
+      if (location.hash === a.hash) revealExample()
+    })
+  }
+  for (const choice of all('.perplexity .choice')) {
+    const field = choice.closest('fieldset')
+    function sync() {
+      for (const panel of field.querySelectorAll('[data-for]')) {
+        panel.hidden = !$(panel.dataset.for).checked
+      }
+    }
+    field.addEventListener('change', sync)
+    sync()
+  }
+}
