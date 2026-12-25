@@ -1,0 +1,39 @@
+#choose{max-width:780px;margin:0 auto}
+#choose h1{font:normal clamp(36px,4.6vw,60px)/1.05 Georgia;letter-spacing:-.045em;margin:.25em 0}
+#choose .lead{font:normal clamp(19px,2vw,23px)/1.4 Georgia;margin:.6em 0 1em}
+#choose #providerTabs{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:0 0 16px;scroll-margin-top:14px}
+#providerTabs a{font-size:16px;text-align:center;padding:12px 4px;line-height:1.2}
+#providerTabs a[aria-current]{background:#12463f;color:white;border-color:#12463f}
+#choose h2{font:normal clamp(30px,4vw,43px)/1.09 Georgia;letter-spacing:-.03em;margin:10px 0}
+#choose h3{font:normal 29px/1.15 Georgia;margin-bottom:10px}
+.introCase{border-radius:16px;padding:clamp(18px,4vw,34px);background:#e4efe6}
+.introCase small{font:bold 13px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#18564a}
+.introCase p{margin:14px 0 20px;line-height:1.5}
+.introCase .also{border-top:1px solid #acc7b7;padding-top:15px;margin:20px 0 0;font-size:16px}
+.explore{display:inline-block;background:#12463f;color:#fffdf8;text-decoration:none;font:bold 16px/1.35 system-ui;padding:12px 18px;border-radius:24px}
+.explore:hover{background:#06302c}
+#story .return{display:block;margin:0 0 14px;font-weight:620;font-size:16px}
+#choose #connect{background:none;border:0;box-shadow:none;padding:0;margin:36px 0}
+#choose p{max-width:68ch}
+#choose #access{padding:16px;background:#f9e7ce;color:#643812;border-left:4px solid #b96925;font-size:17px}
+#choose #cost{font-size:16px;margin:15px 0 27px}
+#choose details{margin:0;border-bottom:0;padding:16px 0}
+#choose summary{font-size:17px}
+#choose #connectionRequest{margin:17px 0 27px}
+#choose #again{border-top:1px solid var(--line);padding:22px 0;font-weight:650}
+#choose .exit{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:16px}
+#choose button,#choose select{white-space:normal;max-width:100%}
+@media(max-width:680px){#choose #providerTabs{grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}#providerTabs a{font-size:15px;padding:11px 2px}#choose .introCase p{font-size:16px}.explore{font-size:15px;padding:12px 14px}header{margin-bottom:18px}#choose .lead{font-size:18px}#choose .copyblock{padding:14px}}
+
+@media(max-width:440px){
+#choose h1{font-size:32px;margin:0}
+#choose .lead{font-size:17px;margin:7px 0 12px}
+#choose .introCase{padding:15px}
+#choose .introCase h2{font-size:27px;margin:6px 0}
+#choose .introCase p{margin:9px 0 12px;line-height:1.4}
+#choose .introCase .also{margin:14px 0 0}
+#choose #providerTabs{margin-bottom:9px}
+header{padding:10px 0;margin-bottom:13px}
+}
+
+#shortText{width:100%;font:16px/1.45 system-ui;color:inherit;padding:10px;margin:10px 0}#manual{border-bottom:1px solid var(--line)}

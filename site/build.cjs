@@ -16,11 +16,11 @@ const providers = ["exa", "keenable", "parallel", "octen", "perplexity", "x"];
 const descriptions = {
   index: "Choose the sources your AI assistant can reach. Explore six providers, connect one and decide who does the thinking.",
   skill: "See how Codex chose two search services for one question. Try the optional multi-provider-research skill.",
-  connect: "Connect a search provider to your AI assistant and check which tools it can use.",
+  connect: "Explore what six search services can do, then ask your assistant to connect one or follow the setup instructions yourself.",
   exa: "Explore library lending rules, specialist databases and earlier versions of web pages with Exa.",
   keenable: "Check insurance exclusions, older information and museum visits with Keenable.",
   octen: "Find presentation slides, compare photographs and check original filings with Octen.",
-  parallel: "Compare airfares, check product details and explore research with Parallel.",
+  parallel: "Look inside a camera bag, compare airfares and check original research with Parallel.",
   perplexity: "Check whether you can reuse a museum image and compare two ways to plan an evening in Singapore with Perplexity.",
   x: "Find original posts on X, follow replies and check when a conversation started.",
 };
@@ -41,9 +41,17 @@ providers.forEach((name, i) => {
   bookmarks["connect/" + i] = "connect.html#" + name;
 });
 const guide = name => read("guide/" + name);
+const setupRoutes = {
+  exa: "?try=guitar#exa",
+  keenable: "?try=bags#keenable",
+  octen: "?try=slides#octen",
+  parallel: "?try=pictures#parallel",
+  perplexity: "?try=hokusai#perplexity",
+  x: "?try=dhh#x",
+};
 const layout = guide("layout.html");
 const head = guide("head.html");
-for (const asset of ["reader.js", "style.css", "provider.css", "museum.css", "perplexity.css"]) {
+for (const asset of ["reader.js", "style.css", "provider.css", "museum.css", "perplexity.css", "field.css", "field.js", "choose.css", "choose.js"]) {
   fs.copyFileSync(path.join(__dirname, "guide", asset), path.join(out, asset));
 }
 fs.cpSync(path.join(__dirname, "guide/media"), out, { recursive: true });
@@ -65,10 +73,12 @@ for (const [name, description] of Object.entries(descriptions)) {
   const styles = provider ? ["provider"] : [];
   if (name === "index") styles.push("museum");
   if (name === "perplexity") styles.push("perplexity");
+  styles.push("field");
+  if (name === "connect") styles.push("choose");
   const html = head.replaceAll("@TITLE@", title).replaceAll("@DESCRIPTION@", description)
     .replaceAll("@URL@", name === "index" ? base : base + file).replaceAll("@BASE@", base)
     .replace("@PROVIDER_CSS@", styles.map(sheet => `<link rel="stylesheet" href="${sheet}.css">`).join("\n  "))
-    + "</head><body>" + layout.replace("@DEFAULT@", provider ? "#" + name : "")
+    + "</head><body>" + layout.replace("@DEFAULT@", setupRoutes[name] || "")
       .replace("@CONTENT@", () => guide(file)).replace("@EXTRA@", () => extra + legacy)
       .replaceAll("@VERSION@", SKILL_VERSION)
       .replace("@CONNECT@", () => JSON.stringify(setupGuide).replaceAll("<", "\\u003c"))
