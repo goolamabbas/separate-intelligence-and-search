@@ -1,6 +1,6 @@
 # Connect one search provider
 
-Use this with the provider and tools the reader selected. If you can’t change local settings, explain how the reader can follow the manual instructions in the guide.
+Use this with the provider the reader selected. Respect existing restrictions and get explicit consent before widening access. If you can’t change local settings, explain how the reader can follow the manual instructions in the guide.
 
 ## Before changing anything
 
@@ -16,9 +16,9 @@ Use this with the provider and tools the reader selected. If you can’t change 
 
 ## If the reader chose Exa
 
-The guide recommends all five tools. Respect a smaller selection. An explicit tool list replaces Exa’s defaults. Start with `web_search_exa` and `web_fetch_exa`. Add `web_search_advanced_exa` for advanced search. Only for all five, also include `agent_tools` and verify that both `agent_run` and `agent_run_status` appear. Check [Exa’s MCP instructions](https://exa.ai/docs/get-started/exa-mcp) for the current authentication method.
+I recommend all five Exa tools, including for Snapshot and ordinary searches. Use https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa,agent_tools&login and verify web_search_exa, web_fetch_exa, web_search_advanced_exa, agent_run and agent_run_status. Verify the input needed for the task, including Snapshot on advanced search for historical requests. Check [Exa’s instructions](https://exa.ai/docs/get-started/exa-mcp). Keep existing restrictions until the user explicitly approves any widening.
 
-Do not start an Agent run to check the connection. A visible Agent tool does not establish access to Exa Connect partners. Explain the separate plan and partner charges. Ask before any run or partner use.
+Agent runs cost money. Partner lookups may cost extra. Get separate approval for the operation and spend before each Agent run or partner lookup. A prompt cannot enforce a spending cap. Never run a job to test setup.
 
 ## Check the result
 

@@ -1,51 +1,29 @@
-<article><small>Getting started</small><h1>Connect one provider</h1>
-<p>First, ask your assistant “Can I add a custom MCP server in this app? Where would I do that?” Look for that setting before opening a provider account. If you already have an account, choose the provider below. A built-in connector may offer fewer tools. Check the account and price before approving a call.</p><nav id="providerTabs" class="rail"><a id="exa" href="#exa">Exa</a><a id="keenable" href="#keenable">Keenable</a><a id="parallel" href="#parallel">Parallel</a><a id="octen" href="#octen">Octen</a><a id="perplexity" href="#perplexity">Perplexity</a><a id="x" href="#x">X</a></nav><div id="connect">
-          <h2>
-            <span id="setupLabel">Connect a provider</span><span class="setup-note" id="setupNote"></span>
-          </h2>
-          <p class="setup-hint" id="setupHint"></p>
-          <div class="row" role="group" aria-label="Setup method" data-switch="method">
-            <button>Ask your assistant</button>
-            <button>Connect it yourself</button>
-          </div>
-          <div class="steps">
-            <section>
-              <h3 id="toolsHeading">What you can use</h3>
-              <div id="exaOptions">
-                <label for="bundle">Exa tools</label
-                ><select id="bundle">
-                  <option>Search and fetch</option>
-                  <option>Search, fetch and advanced search</option>
-                  <option selected>All five tools (recommended)</option>
-                </select>
-              </div>
-              <div aria-live="polite" id="access"></div>
-              <div id="address" hidden></div>
-              <p class="small" id="refs"></p>
-            </section>
-            <section id="assistantSetup">
-              <h3>Copy this into your app</h3>
-              <p>I let my assistant handle the settings. I sign in myself. If your app can’t change its settings, choose “Connect it yourself” above.</p>
-              <div id="connectionRequest" aria-live="polite"></div>
-              <details id="setupGuide">
-                <summary>Read the instructions for your assistant</summary>
-                <div id="setupText"></div>
-                <button class="copier" type="button">Copy full instructions</button><span role="status"></span>
-              </details>
-            </section>
-            <section id="cli" hidden>
-              <h3>2. Add the server</h3>
-              <label for="app">Command-line app</label
+<article id="choose">
+<h1>Where would I start?</h1>
+<p class="lead">Choose a service to see what I tried. No account needed to read along.</p>
+<nav aria-label="Choose a provider" id="providerTabs" class="rail"><a id="exa" href="#exa">Exa</a><a id="keenable" href="#keenable">Keenable</a><a id="parallel" href="#parallel">Parallel</a><a id="octen" href="#octen">Octen</a><a id="perplexity" href="#perplexity">Perplexity</a><a id="x" href="#x">X</a></nav>
+<div id="story" aria-live="polite" aria-atomic="true"></div>
+<div id="connect">
+<h2 id="setupLabel"></h2>
+<p id="setupHint"></p>
+<div id="access" aria-live="polite"></div>
+<p id="cost"></p>
+<div id="assistantSetup">
+<p>Paste this request into your assistant so it can check your setup, ask before changing anything, let you sign in and verify the tools without spending money.</p>
+<div id="connectionRequest"><button id="sendCopy" type="button" class="btn">Copy setup request</button> <span role="status" id="status"></span></div>
+<div id="fallback" hidden><label for="shortText">Select and copy the request below</label><textarea id="shortText" readonly rows="9"></textarea></div></div>
+<details id="manual"><summary>Connect it yourself</summary>
+<p>Check for an existing connection first. Back up settings privately before changing them. If your app can add a remote MCP server, enter this address and follow the sign-in steps. Otherwise use the instructions below.</p>
+<h3 id="toolsHeading">1. Check the server address</h3><p id="technical"></p><div id="address"></div>
+<div id="cli"><h3>2. Add the server</h3><label for="app">Command-line app</label
               ><select id="app">
                 <option>Codex</option>
                 <option>OpenCode</option>
                 <option>Command Code</option>
               </select>
               <div id="setup" aria-live="polite"></div>
-              <h3>3. Sign in</h3>
-              <div id="auth"></div>
-            </section>
-            <section id="xroute" hidden>
+              <h3>3. Sign in</h3><div id="auth"></div></div>
+<div id="xroute">
               <h3>2. Connect your X app</h3>
               <p>
                 X requires a registered developer app. A server address alone won’t complete sign-in. Choose a
@@ -58,17 +36,8 @@
                 Use a separate X developer app for each client. Signing in elsewhere with the same app can
                 revoke the first connection. Confirm read-only access and check your developer billing limits.
               </p>
-            </section>
-            <section>
-              <h3 id="verifyHeading">See what your assistant can use</h3>
-              <p>I always check what my assistant can actually use after connecting a provider.
-                If you use both a desktop app and a terminal, check each one separately.</p>
-              <p>Open a fresh chat and ask this before running a search.</p>
-              <div id="checks"></div>
-              <p id="expect"></p>
-              <p>For your first search, ask for this provider by name. If your app shows which tools ran,
-                check that your assistant used it. Then follow one result back to the original source.</p>
-            </section>
-          </div>
-        </div>
-<p><a id="backlink"></a></p><a href="skill.html">Explore the optional skill →</a></article>
+            </div><p id="refs"></p><p>In a fresh chat, ask your assistant to list the available tools without running them. <span id="expect"></span></p></details>
+<div id="again"></div>
+</div>
+<p class="exit"><a href="index.html#discover">All six questions</a><a href="skill.html">Using several providers?</a></p>
+</article>
