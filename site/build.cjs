@@ -43,7 +43,7 @@ providers.forEach((name, i) => {
 const guide = name => read("guide/" + name);
 const layout = guide("layout.html");
 const head = guide("head.html");
-for (const asset of ["reader.js", "style.css", "provider.css"]) {
+for (const asset of ["reader.js", "style.css", "provider.css", "museum.css", "perplexity.css"]) {
   fs.copyFileSync(path.join(__dirname, "guide", asset), path.join(out, asset));
 }
 fs.cpSync(path.join(__dirname, "guide/media"), out, { recursive: true });
@@ -62,9 +62,12 @@ for (const [name, description] of Object.entries(descriptions)) {
     window.addEventListener("hashchange", openBookmark);
     openBookmark();
   </script>` : "";
+  const styles = provider ? ["provider"] : [];
+  if (name === "index") styles.push("museum");
+  if (name === "perplexity") styles.push("perplexity");
   const html = head.replaceAll("@TITLE@", title).replaceAll("@DESCRIPTION@", description)
     .replaceAll("@URL@", name === "index" ? base : base + file).replaceAll("@BASE@", base)
-    .replace("@PROVIDER_CSS@", provider ? '<link rel="stylesheet" href="provider.css">' : "")
+    .replace("@PROVIDER_CSS@", styles.map(sheet => `<link rel="stylesheet" href="${sheet}.css">`).join("\n  "))
     + "</head><body>" + layout.replace("@DEFAULT@", provider ? "#" + name : "")
       .replace("@CONTENT@", () => guide(file)).replace("@EXTRA@", () => extra + legacy)
       .replaceAll("@VERSION@", SKILL_VERSION)
