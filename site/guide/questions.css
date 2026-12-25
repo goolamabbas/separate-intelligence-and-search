@@ -1,0 +1,7 @@
+main #features{display:block;margin:1.3rem 0 1.6rem;padding:0;border:0;border-bottom:2px solid #223737;scroll-margin-top:12px}
+main #features>*{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr) 1rem;align-items:center;gap:1rem;padding:.72rem .3rem;margin:0;font:inherit;font-size:1rem;line-height:1.35;text-decoration:none;color:#202f32;text-align:left;border:0;border-top:1px solid #ccd6cf}
+main #features>div{border:0;border-bottom:2px solid #223737;font-weight:700}
+main #features>a:hover,main #features>a:focus-visible{background:#e4f1eb}
+main #features b,main #features a span:last-child{color:#116258;font-weight:600}
+main .backlist{display:block;width:fit-content;margin:1rem 0;font-size:.95rem}
+@media(max-width:570px){main #features>*{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) .85rem;gap:.55rem;padding:.65rem 0;font-size:.94rem;overflow-wrap:anywhere}}

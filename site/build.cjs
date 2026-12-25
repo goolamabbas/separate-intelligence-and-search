@@ -51,7 +51,7 @@ const setupRoutes = {
 };
 const layout = guide("layout.html");
 const head = guide("head.html");
-for (const asset of ["reader.js", "style.css", "provider.css", "museum.css", "perplexity.css", "field.css", "field.js", "choose.css", "choose.js"]) {
+for (const asset of ["reader.js", "style.css", "provider.css", "museum.css", "perplexity.css", "field.css", "field.js", "questions.css", "choose.css", "choose.js"]) {
   fs.copyFileSync(path.join(__dirname, "guide", asset), path.join(out, asset));
 }
 fs.cpSync(path.join(__dirname, "guide/media"), out, { recursive: true });
@@ -74,6 +74,7 @@ for (const [name, description] of Object.entries(descriptions)) {
   if (name === "index") styles.push("museum");
   if (name === "perplexity") styles.push("perplexity");
   styles.push("field");
+  if (provider) styles.push("questions");
   if (name === "connect") styles.push("choose");
   const html = head.replaceAll("@TITLE@", title).replaceAll("@DESCRIPTION@", description)
     .replaceAll("@URL@", name === "index" ? base : base + file).replaceAll("@BASE@", base)
